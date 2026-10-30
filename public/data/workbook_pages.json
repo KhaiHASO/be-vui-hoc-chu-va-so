@@ -1,0 +1,1518 @@
+[
+  {
+    "title": "Bìa Sách: Vở Học Sinh Chữ Đẹp 1 - Tập Một",
+    "category": "start",
+    "categoryLabel": "Nét Cơ Bản & Khởi Đầu",
+    "lessons": [
+      "Bìa Trước"
+    ],
+    "focusLetters": [
+      "Tập Viết 1",
+      "Tập Một"
+    ],
+    "aiRole": "Quy chuẩn nhận diện trang bìa và cấu trúc ấn bản số hóa 48 trang.",
+    "pedagogicalNote": "Bìa sách in chuẩn theo Chương trình GDPT 2018 - Nhà xuất bản Giáo dục Việt Nam.",
+    "isGroundTruthHighlight": true,
+    "relatedMasters": [],
+    "quickAction": null,
+    "pageNumber": 1,
+    "imageWebp": "/data/workbook_pages/page_01.webp",
+    "imageJpg": "/data/workbook_pages/page_01.jpg",
+    "pdfUrl": "/docs/HocSinhChuDep1_BanDienTu.pdf"
+  },
+  {
+    "title": "Lời Mở Đầu: Chào Em Vào Lớp Một",
+    "category": "start",
+    "categoryLabel": "Nét Cơ Bản & Khởi Đầu",
+    "lessons": [
+      "Lời Giới Thiệu"
+    ],
+    "focusLetters": [
+      "Lớp Một"
+    ],
+    "aiRole": "Huấn luyện nhận diện chữ tiêu đề và thông tin chủ sở hữu cuốn vở.",
+    "pedagogicalNote": "Trang tâm tình tạo tâm thế hứng khởi, tự tin cho các bé khi bước chân vào môi trường tiểu học.",
+    "isGroundTruthHighlight": false,
+    "relatedMasters": [],
+    "quickAction": null,
+    "pageNumber": 2,
+    "imageWebp": "/data/workbook_pages/page_02.webp",
+    "imageJpg": "/data/workbook_pages/page_02.jpg",
+    "pdfUrl": "/docs/HocSinhChuDep1_BanDienTu.pdf"
+  },
+  {
+    "title": "11 Nét Viết Cơ Bản: Thẳng, Xiên, Móc, Cong, Khuyết",
+    "category": "start",
+    "categoryLabel": "Nét Cơ Bản & Khởi Đầu",
+    "lessons": [
+      "Nét Cơ Bản"
+    ],
+    "focusLetters": [
+      "Nét sổ",
+      "Nét xiên",
+      "Nét móc",
+      "Nét cong",
+      "Nét khuyết"
+    ],
+    "aiRole": "Ground Truth cốt lõi: 11 vector nét cơ bản để AI phân tích cấu trúc nguyên tử của từng con chữ.",
+    "pedagogicalNote": "Nền tảng quan trọng nhất: Bé viết chuẩn 11 nét cơ bản sẽ viết đẹp toàn bộ 29 chữ cái.",
+    "isGroundTruthHighlight": true,
+    "relatedMasters": [
+      "nét sổ",
+      "nét móc xuôi",
+      "nét móc ngược",
+      "nét cong kín",
+      "nét khuyết trên"
+    ],
+    "quickAction": {
+      "type": "strokes",
+      "targetId": "1"
+    },
+    "pageNumber": 3,
+    "imageWebp": "/data/workbook_pages/page_03.webp",
+    "imageJpg": "/data/workbook_pages/page_03.jpg",
+    "pdfUrl": "/docs/HocSinhChuDep1_BanDienTu.pdf"
+  },
+  {
+    "title": "Chữ Số Học Lớp 1: Luyện Viết Số Từ 0 Đến 10",
+    "category": "start",
+    "categoryLabel": "Nét Cơ Bản & Khởi Đầu",
+    "lessons": [
+      "Chữ Số 0 - 10"
+    ],
+    "focusLetters": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10"
+    ],
+    "aiRole": "Bộ mẫu đo đạc độ cao 2 ô ly chuẩn mực của các con số Toán học lớp 1.",
+    "pedagogicalNote": "Chuyển tiếp giữa Tiếng Việt và Toán: rèn nét thẳng, nét lượn sóng và nét cong của chữ số.",
+    "isGroundTruthHighlight": true,
+    "relatedMasters": [],
+    "quickAction": {
+      "type": "writing",
+      "targetLetter": "1"
+    },
+    "pageNumber": 4,
+    "imageWebp": "/data/workbook_pages/page_04.webp",
+    "imageJpg": "/data/workbook_pages/page_04.jpg",
+    "pdfUrl": "/docs/HocSinhChuDep1_BanDienTu.pdf"
+  },
+  {
+    "title": "Bài 1 & Bài 2: Luyện Chữ e, b & Từ Ứng Dụng",
+    "category": "single_letters",
+    "categoryLabel": "Âm Đơn & Chữ Cái",
+    "lessons": [
+      "Bài 1",
+      "Bài 2"
+    ],
+    "focusLetters": [
+      "e",
+      "b",
+      "bé",
+      "bè"
+    ],
+    "aiRole": "Ground Truth chuẩn: Kiểm tra điểm bắt đầu chữ e (dưới ĐK2), độ cao chữ b (2.5 ô ly) và nét nối b-e.",
+    "pedagogicalNote": "Hai chữ cái đầu tiên trong chương trình học vần, giúp bé làm quen nét thắt và nét khuyết trên.",
+    "isGroundTruthHighlight": true,
+    "relatedMasters": [
+      "e",
+      "b",
+      "bé"
+    ],
+    "quickAction": {
+      "type": "writing",
+      "targetLetter": "b"
+    },
+    "pageNumber": 5,
+    "imageWebp": "/data/workbook_pages/page_05.webp",
+    "imageJpg": "/data/workbook_pages/page_05.jpg",
+    "pdfUrl": "/docs/HocSinhChuDep1_BanDienTu.pdf"
+  },
+  {
+    "title": "Bài 3 & Bài 4: Luyện Chữ c, d, đ",
+    "category": "single_letters",
+    "categoryLabel": "Âm Đơn & Chữ Cái",
+    "lessons": [
+      "Bài 3",
+      "Bài 4"
+    ],
+    "focusLetters": [
+      "c",
+      "d",
+      "đ",
+      "cá",
+      "da"
+    ],
+    "aiRole": "AI đối soát độ cong kín của nét cong hở phải (c) và độ cao 2 ô ly của nét móc d, đ.",
+    "pedagogicalNote": "Rèn luyện tay chuyển từ nét cong sang nét thẳng và dấu gạch ngang chữ đ.",
+    "isGroundTruthHighlight": false,
+    "relatedMasters": [
+      "c",
+      "d",
+      "đ",
+      "cá"
+    ],
+    "quickAction": {
+      "type": "writing",
+      "targetLetter": "c"
+    },
+    "pageNumber": 6,
+    "imageWebp": "/data/workbook_pages/page_06.webp",
+    "imageJpg": "/data/workbook_pages/page_06.jpg",
+    "pdfUrl": "/docs/HocSinhChuDep1_BanDienTu.pdf"
+  },
+  {
+    "title": "Bài 5 & Bài 6: Luyện Chữ e, ê, g, gh",
+    "category": "single_letters",
+    "categoryLabel": "Âm Đơn & Chữ Cái",
+    "lessons": [
+      "Bài 5",
+      "Bài 6"
+    ],
+    "focusLetters": [
+      "e",
+      "ê",
+      "g",
+      "gh",
+      "gà",
+      "ghế"
+    ],
+    "aiRole": "Đo đạc nét khuyết dưới của chữ g (2.5 ô ly chúc xuống) và quy tắc chính tả gh đi với e, ê, i.",
+    "pedagogicalNote": "Luyện cơ tay kéo nét khuyết dưới mượt mà, không gãy khúc ở phần thắt đáy.",
+    "isGroundTruthHighlight": false,
+    "relatedMasters": [
+      "ê",
+      "g",
+      "gh",
+      "ghế"
+    ],
+    "quickAction": {
+      "type": "writing",
+      "targetLetter": "g"
+    },
+    "pageNumber": 7,
+    "imageWebp": "/data/workbook_pages/page_07.webp",
+    "imageJpg": "/data/workbook_pages/page_07.jpg",
+    "pdfUrl": "/docs/HocSinhChuDep1_BanDienTu.pdf"
+  },
+  {
+    "title": "Bài 7 & Bài 8: Luyện Chữ h, i, k",
+    "category": "single_letters",
+    "categoryLabel": "Âm Đơn & Chữ Cái",
+    "lessons": [
+      "Bài 7",
+      "Bài 8"
+    ],
+    "focusLetters": [
+      "h",
+      "i",
+      "k",
+      "hổ",
+      "kẻ"
+    ],
+    "aiRole": "Mẫu vector chuẩn cho nét khuyết trên cao 2.5 ô ly và nét thắt tinh tế của chữ k.",
+    "pedagogicalNote": "Rèn nét thẳng đứng trục của nét khuyết để chữ không bị nghiêng ngả.",
+    "isGroundTruthHighlight": true,
+    "relatedMasters": [
+      "h",
+      "i",
+      "k"
+    ],
+    "quickAction": {
+      "type": "writing",
+      "targetLetter": "k"
+    },
+    "pageNumber": 8,
+    "imageWebp": "/data/workbook_pages/page_08.webp",
+    "imageJpg": "/data/workbook_pages/page_08.jpg",
+    "pdfUrl": "/docs/HocSinhChuDep1_BanDienTu.pdf"
+  },
+  {
+    "title": "Bài 9 & Bài 10: Luyện Chữ o, ô, ơ & Dấu Thanh",
+    "category": "single_letters",
+    "categoryLabel": "Âm Đơn & Chữ Cái",
+    "lessons": [
+      "Bài 9",
+      "Bài 10"
+    ],
+    "focusLetters": [
+      "o",
+      "ô",
+      "ơ",
+      "cò",
+      "cô",
+      "cờ"
+    ],
+    "aiRole": "AI kiểm tra hình bầu dục tỉ lệ 3:2 của nét cong kín và vị trí cân đối của mũ ô, râu ơ.",
+    "pedagogicalNote": "Nét cong kín là hòn đá tảng: tròn như quả trứng gà, rộng 1.5 ô ly.",
+    "isGroundTruthHighlight": false,
+    "relatedMasters": [
+      "o",
+      "ô",
+      "ơ"
+    ],
+    "quickAction": {
+      "type": "writing",
+      "targetLetter": "o"
+    },
+    "pageNumber": 9,
+    "imageWebp": "/data/workbook_pages/page_09.webp",
+    "imageJpg": "/data/workbook_pages/page_09.jpg",
+    "pdfUrl": "/docs/HocSinhChuDep1_BanDienTu.pdf"
+  },
+  {
+    "title": "Bài 11 & Bài 12: Chữ k, h, lá hẹ, hồ cá, kì cọ (AI Benchmark)",
+    "category": "single_letters",
+    "categoryLabel": "Âm Đơn & Chữ Cái",
+    "lessons": [
+      "Bài 11",
+      "Bài 12"
+    ],
+    "focusLetters": [
+      "k",
+      "h",
+      "lá hẹ",
+      "hồ cá",
+      "kì cọ"
+    ],
+    "aiRole": "⭐ TRANG TIÊU BIỂU NHẤT CỦA AI: Bộ dữ liệu kiểm thử vàng cho tính năng 1-Click Preset OCR bóc tách cụm từ lá hẹ, kì cọ.",
+    "pedagogicalNote": "Trang thực nghiệm số 1 trong video báo cáo dự thi: phụ huynh soi lỗi nét thắt chữ k và khoảng cách giữa các chữ.",
+    "isGroundTruthHighlight": true,
+    "relatedMasters": [
+      "k",
+      "h",
+      "lá hẹ",
+      "hồ cá",
+      "kì cọ"
+    ],
+    "quickAction": {
+      "type": "grader",
+      "targetLetter": "kì cọ"
+    },
+    "pageNumber": 10,
+    "imageWebp": "/data/workbook_pages/page_10.webp",
+    "imageJpg": "/data/workbook_pages/page_10.jpg",
+    "pdfUrl": "/docs/HocSinhChuDep1_BanDienTu.pdf"
+  },
+  {
+    "title": "Bài 13: Luyện Chữ u, ư & Từ Ngữ Ứng Dụng",
+    "category": "single_letters",
+    "categoryLabel": "Âm Đơn & Chữ Cái",
+    "lessons": [
+      "Bài 13"
+    ],
+    "focusLetters": [
+      "u",
+      "ư",
+      "nụ",
+      "thư"
+    ],
+    "aiRole": "Kiểm tra khoảng cách 2 nét móc ngược của chữ u (rộng 1.5 ô ly) và râu chữ ư.",
+    "pedagogicalNote": "Trẻ dễ mắc lỗi kéo nét móc quá hẹp hoặc quá rộng làm biến dạng chữ u.",
+    "isGroundTruthHighlight": true,
+    "relatedMasters": [
+      "u",
+      "ư"
+    ],
+    "quickAction": {
+      "type": "writing",
+      "targetLetter": "u"
+    },
+    "pageNumber": 11,
+    "imageWebp": "/data/workbook_pages/page_11.webp",
+    "imageJpg": "/data/workbook_pages/page_11.jpg",
+    "pdfUrl": "/docs/HocSinhChuDep1_BanDienTu.pdf"
+  },
+  {
+    "title": "Bài 14 & Bài 15: Luyện Chữ l, m, n",
+    "category": "single_letters",
+    "categoryLabel": "Âm Đơn & Chữ Cái",
+    "lessons": [
+      "Bài 14",
+      "Bài 15"
+    ],
+    "focusLetters": [
+      "l",
+      "m",
+      "n",
+      "lá",
+      "mẹ",
+      "nơ"
+    ],
+    "aiRole": "AI đối soát độ đều nhau giữa 2 bụng chữ n và 3 bụng chữ m (mỗi bụng rộng 1.5 ô ly).",
+    "pedagogicalNote": "Rèn nhịp điệu đều đặn của tay khi chuyển tiếp liên tục các nét móc xuôi và móc hai đầu.",
+    "isGroundTruthHighlight": false,
+    "relatedMasters": [
+      "l",
+      "m",
+      "n"
+    ],
+    "quickAction": {
+      "type": "writing",
+      "targetLetter": "m"
+    },
+    "pageNumber": 12,
+    "imageWebp": "/data/workbook_pages/page_12.webp",
+    "imageJpg": "/data/workbook_pages/page_12.jpg",
+    "pdfUrl": "/docs/HocSinhChuDep1_BanDienTu.pdf"
+  },
+  {
+    "title": "Bài 17 & Bài 18: Luyện Tập Âm Chữ Cơ Bản (Trang 13)",
+    "category": "single_letters",
+    "categoryLabel": "Âm Đơn & Chữ Cái",
+    "lessons": [
+      "Bài 17",
+      "Bài 18"
+    ],
+    "focusLetters": [
+      "p",
+      "q",
+      "r",
+      "s",
+      "t",
+      "v",
+      "x",
+      "y"
+    ],
+    "aiRole": "Bổ sung kho vector đối soát các âm chữ đơn đặc thù (q cao 2 ô ly xuống dưới, r thắt trên, s cong thắt).",
+    "pedagogicalNote": "Hoàn thiện bảng 29 chữ cái tiếng Việt trước khi chuyển sang giai đoạn ghép vần phức hợp.",
+    "isGroundTruthHighlight": false,
+    "relatedMasters": [],
+    "quickAction": {
+      "type": "writing",
+      "targetLetter": "r"
+    },
+    "pageNumber": 13,
+    "imageWebp": "/data/workbook_pages/page_13.webp",
+    "imageJpg": "/data/workbook_pages/page_13.jpg",
+    "pdfUrl": "/docs/HocSinhChuDep1_BanDienTu.pdf"
+  },
+  {
+    "title": "Bài 19 & Bài 20: Luyện Tập Âm Chữ Cơ Bản (Trang 14)",
+    "category": "single_letters",
+    "categoryLabel": "Âm Đơn & Chữ Cái",
+    "lessons": [
+      "Bài 19",
+      "Bài 20"
+    ],
+    "focusLetters": [
+      "p",
+      "q",
+      "r",
+      "s",
+      "t",
+      "v",
+      "x",
+      "y"
+    ],
+    "aiRole": "Bổ sung kho vector đối soát các âm chữ đơn đặc thù (q cao 2 ô ly xuống dưới, r thắt trên, s cong thắt).",
+    "pedagogicalNote": "Hoàn thiện bảng 29 chữ cái tiếng Việt trước khi chuyển sang giai đoạn ghép vần phức hợp.",
+    "isGroundTruthHighlight": false,
+    "relatedMasters": [],
+    "quickAction": {
+      "type": "writing",
+      "targetLetter": "r"
+    },
+    "pageNumber": 14,
+    "imageWebp": "/data/workbook_pages/page_14.webp",
+    "imageJpg": "/data/workbook_pages/page_14.jpg",
+    "pdfUrl": "/docs/HocSinhChuDep1_BanDienTu.pdf"
+  },
+  {
+    "title": "Bài 21 & Bài 22: Luyện Tập Âm Chữ Cơ Bản (Trang 15)",
+    "category": "single_letters",
+    "categoryLabel": "Âm Đơn & Chữ Cái",
+    "lessons": [
+      "Bài 21",
+      "Bài 22"
+    ],
+    "focusLetters": [
+      "p",
+      "q",
+      "r",
+      "s",
+      "t",
+      "v",
+      "x",
+      "y"
+    ],
+    "aiRole": "Bổ sung kho vector đối soát các âm chữ đơn đặc thù (q cao 2 ô ly xuống dưới, r thắt trên, s cong thắt).",
+    "pedagogicalNote": "Hoàn thiện bảng 29 chữ cái tiếng Việt trước khi chuyển sang giai đoạn ghép vần phức hợp.",
+    "isGroundTruthHighlight": false,
+    "relatedMasters": [],
+    "quickAction": {
+      "type": "writing",
+      "targetLetter": "r"
+    },
+    "pageNumber": 15,
+    "imageWebp": "/data/workbook_pages/page_15.webp",
+    "imageJpg": "/data/workbook_pages/page_15.jpg",
+    "pdfUrl": "/docs/HocSinhChuDep1_BanDienTu.pdf"
+  },
+  {
+    "title": "Bài 23 & Bài 24: Luyện Tập Âm Chữ Cơ Bản (Trang 16)",
+    "category": "single_letters",
+    "categoryLabel": "Âm Đơn & Chữ Cái",
+    "lessons": [
+      "Bài 23",
+      "Bài 24"
+    ],
+    "focusLetters": [
+      "p",
+      "q",
+      "r",
+      "s",
+      "t",
+      "v",
+      "x",
+      "y"
+    ],
+    "aiRole": "Bổ sung kho vector đối soát các âm chữ đơn đặc thù (q cao 2 ô ly xuống dưới, r thắt trên, s cong thắt).",
+    "pedagogicalNote": "Hoàn thiện bảng 29 chữ cái tiếng Việt trước khi chuyển sang giai đoạn ghép vần phức hợp.",
+    "isGroundTruthHighlight": false,
+    "relatedMasters": [],
+    "quickAction": {
+      "type": "writing",
+      "targetLetter": "r"
+    },
+    "pageNumber": 16,
+    "imageWebp": "/data/workbook_pages/page_16.webp",
+    "imageJpg": "/data/workbook_pages/page_16.jpg",
+    "pdfUrl": "/docs/HocSinhChuDep1_BanDienTu.pdf"
+  },
+  {
+    "title": "Bài 25 & Bài 26: Luyện Tập Âm Chữ Cơ Bản (Trang 17)",
+    "category": "single_letters",
+    "categoryLabel": "Âm Đơn & Chữ Cái",
+    "lessons": [
+      "Bài 25",
+      "Bài 26"
+    ],
+    "focusLetters": [
+      "p",
+      "q",
+      "r",
+      "s",
+      "t",
+      "v",
+      "x",
+      "y"
+    ],
+    "aiRole": "Bổ sung kho vector đối soát các âm chữ đơn đặc thù (q cao 2 ô ly xuống dưới, r thắt trên, s cong thắt).",
+    "pedagogicalNote": "Hoàn thiện bảng 29 chữ cái tiếng Việt trước khi chuyển sang giai đoạn ghép vần phức hợp.",
+    "isGroundTruthHighlight": false,
+    "relatedMasters": [],
+    "quickAction": {
+      "type": "writing",
+      "targetLetter": "r"
+    },
+    "pageNumber": 17,
+    "imageWebp": "/data/workbook_pages/page_17.webp",
+    "imageJpg": "/data/workbook_pages/page_17.jpg",
+    "pdfUrl": "/docs/HocSinhChuDep1_BanDienTu.pdf"
+  },
+  {
+    "title": "Bài 27 & Bài 28: Luyện Tập Âm Chữ Cơ Bản (Trang 18)",
+    "category": "single_letters",
+    "categoryLabel": "Âm Đơn & Chữ Cái",
+    "lessons": [
+      "Bài 27",
+      "Bài 28"
+    ],
+    "focusLetters": [
+      "p",
+      "q",
+      "r",
+      "s",
+      "t",
+      "v",
+      "x",
+      "y"
+    ],
+    "aiRole": "Bổ sung kho vector đối soát các âm chữ đơn đặc thù (q cao 2 ô ly xuống dưới, r thắt trên, s cong thắt).",
+    "pedagogicalNote": "Hoàn thiện bảng 29 chữ cái tiếng Việt trước khi chuyển sang giai đoạn ghép vần phức hợp.",
+    "isGroundTruthHighlight": false,
+    "relatedMasters": [],
+    "quickAction": {
+      "type": "writing",
+      "targetLetter": "r"
+    },
+    "pageNumber": 18,
+    "imageWebp": "/data/workbook_pages/page_18.webp",
+    "imageJpg": "/data/workbook_pages/page_18.jpg",
+    "pdfUrl": "/docs/HocSinhChuDep1_BanDienTu.pdf"
+  },
+  {
+    "title": "Bài 29 & Bài 30: Vần Ghép & Âm Đôi (Trang 19)",
+    "category": "digraphs",
+    "categoryLabel": "Vần Ghép & Âm Đôi",
+    "lessons": [
+      "Bài 29",
+      "Bài 30"
+    ],
+    "focusLetters": [
+      "ch",
+      "kh",
+      "nh",
+      "th",
+      "ph",
+      "ng",
+      "ngh",
+      "qu",
+      "gi",
+      "tr"
+    ],
+    "aiRole": "Ground Truth đối sánh kỹ thuật nối nét (ligature) giữa 2 hoặc 3 ký tự liên tiếp mà không nhấc bút.",
+    "pedagogicalNote": "Trọng tâm học kỳ I: rèn khoảng cách nối nét chuẩn 0.5 - 0.75 ô ly để chữ không bị dính chùm.",
+    "isGroundTruthHighlight": true,
+    "relatedMasters": [
+      "ch",
+      "nh",
+      "th",
+      "ng"
+    ],
+    "quickAction": {
+      "type": "digraphs"
+    },
+    "pageNumber": 19,
+    "imageWebp": "/data/workbook_pages/page_19.webp",
+    "imageJpg": "/data/workbook_pages/page_19.jpg",
+    "pdfUrl": "/docs/HocSinhChuDep1_BanDienTu.pdf"
+  },
+  {
+    "title": "Bài 31 & Bài 32: Vần Ghép & Âm Đôi (Trang 20)",
+    "category": "digraphs",
+    "categoryLabel": "Vần Ghép & Âm Đôi",
+    "lessons": [
+      "Bài 31",
+      "Bài 32"
+    ],
+    "focusLetters": [
+      "ch",
+      "kh",
+      "nh",
+      "th",
+      "ph",
+      "ng",
+      "ngh",
+      "qu",
+      "gi",
+      "tr"
+    ],
+    "aiRole": "Ground Truth đối sánh kỹ thuật nối nét (ligature) giữa 2 hoặc 3 ký tự liên tiếp mà không nhấc bút.",
+    "pedagogicalNote": "Trọng tâm học kỳ I: rèn khoảng cách nối nét chuẩn 0.5 - 0.75 ô ly để chữ không bị dính chùm.",
+    "isGroundTruthHighlight": false,
+    "relatedMasters": [
+      "ch",
+      "nh",
+      "th",
+      "ng"
+    ],
+    "quickAction": {
+      "type": "digraphs"
+    },
+    "pageNumber": 20,
+    "imageWebp": "/data/workbook_pages/page_20.webp",
+    "imageJpg": "/data/workbook_pages/page_20.jpg",
+    "pdfUrl": "/docs/HocSinhChuDep1_BanDienTu.pdf"
+  },
+  {
+    "title": "Bài 33 & Bài 34: Vần Ghép & Âm Đôi (Trang 21)",
+    "category": "digraphs",
+    "categoryLabel": "Vần Ghép & Âm Đôi",
+    "lessons": [
+      "Bài 33",
+      "Bài 34"
+    ],
+    "focusLetters": [
+      "ch",
+      "kh",
+      "nh",
+      "th",
+      "ph",
+      "ng",
+      "ngh",
+      "qu",
+      "gi",
+      "tr"
+    ],
+    "aiRole": "Ground Truth đối sánh kỹ thuật nối nét (ligature) giữa 2 hoặc 3 ký tự liên tiếp mà không nhấc bút.",
+    "pedagogicalNote": "Trọng tâm học kỳ I: rèn khoảng cách nối nét chuẩn 0.5 - 0.75 ô ly để chữ không bị dính chùm.",
+    "isGroundTruthHighlight": false,
+    "relatedMasters": [
+      "ch",
+      "nh",
+      "th",
+      "ng"
+    ],
+    "quickAction": {
+      "type": "digraphs"
+    },
+    "pageNumber": 21,
+    "imageWebp": "/data/workbook_pages/page_21.webp",
+    "imageJpg": "/data/workbook_pages/page_21.jpg",
+    "pdfUrl": "/docs/HocSinhChuDep1_BanDienTu.pdf"
+  },
+  {
+    "title": "Bài 35 & Bài 36: Vần Ghép & Âm Đôi (Trang 22)",
+    "category": "digraphs",
+    "categoryLabel": "Vần Ghép & Âm Đôi",
+    "lessons": [
+      "Bài 35",
+      "Bài 36"
+    ],
+    "focusLetters": [
+      "ch",
+      "kh",
+      "nh",
+      "th",
+      "ph",
+      "ng",
+      "ngh",
+      "qu",
+      "gi",
+      "tr"
+    ],
+    "aiRole": "Ground Truth đối sánh kỹ thuật nối nét (ligature) giữa 2 hoặc 3 ký tự liên tiếp mà không nhấc bút.",
+    "pedagogicalNote": "Trọng tâm học kỳ I: rèn khoảng cách nối nét chuẩn 0.5 - 0.75 ô ly để chữ không bị dính chùm.",
+    "isGroundTruthHighlight": false,
+    "relatedMasters": [
+      "ch",
+      "nh",
+      "th",
+      "ng"
+    ],
+    "quickAction": {
+      "type": "digraphs"
+    },
+    "pageNumber": 22,
+    "imageWebp": "/data/workbook_pages/page_22.webp",
+    "imageJpg": "/data/workbook_pages/page_22.jpg",
+    "pdfUrl": "/docs/HocSinhChuDep1_BanDienTu.pdf"
+  },
+  {
+    "title": "Bài 37 & Bài 38: Vần Ghép & Âm Đôi (Trang 23)",
+    "category": "digraphs",
+    "categoryLabel": "Vần Ghép & Âm Đôi",
+    "lessons": [
+      "Bài 37",
+      "Bài 38"
+    ],
+    "focusLetters": [
+      "ch",
+      "kh",
+      "nh",
+      "th",
+      "ph",
+      "ng",
+      "ngh",
+      "qu",
+      "gi",
+      "tr"
+    ],
+    "aiRole": "Ground Truth đối sánh kỹ thuật nối nét (ligature) giữa 2 hoặc 3 ký tự liên tiếp mà không nhấc bút.",
+    "pedagogicalNote": "Trọng tâm học kỳ I: rèn khoảng cách nối nét chuẩn 0.5 - 0.75 ô ly để chữ không bị dính chùm.",
+    "isGroundTruthHighlight": true,
+    "relatedMasters": [
+      "ch",
+      "nh",
+      "th",
+      "ng"
+    ],
+    "quickAction": {
+      "type": "digraphs"
+    },
+    "pageNumber": 23,
+    "imageWebp": "/data/workbook_pages/page_23.webp",
+    "imageJpg": "/data/workbook_pages/page_23.jpg",
+    "pdfUrl": "/docs/HocSinhChuDep1_BanDienTu.pdf"
+  },
+  {
+    "title": "Bài 39 & Bài 40: Vần Ghép & Âm Đôi (Trang 24)",
+    "category": "digraphs",
+    "categoryLabel": "Vần Ghép & Âm Đôi",
+    "lessons": [
+      "Bài 39",
+      "Bài 40"
+    ],
+    "focusLetters": [
+      "ch",
+      "kh",
+      "nh",
+      "th",
+      "ph",
+      "ng",
+      "ngh",
+      "qu",
+      "gi",
+      "tr"
+    ],
+    "aiRole": "Ground Truth đối sánh kỹ thuật nối nét (ligature) giữa 2 hoặc 3 ký tự liên tiếp mà không nhấc bút.",
+    "pedagogicalNote": "Trọng tâm học kỳ I: rèn khoảng cách nối nét chuẩn 0.5 - 0.75 ô ly để chữ không bị dính chùm.",
+    "isGroundTruthHighlight": false,
+    "relatedMasters": [
+      "ch",
+      "nh",
+      "th",
+      "ng"
+    ],
+    "quickAction": {
+      "type": "digraphs"
+    },
+    "pageNumber": 24,
+    "imageWebp": "/data/workbook_pages/page_24.webp",
+    "imageJpg": "/data/workbook_pages/page_24.jpg",
+    "pdfUrl": "/docs/HocSinhChuDep1_BanDienTu.pdf"
+  },
+  {
+    "title": "Bài 41 & Bài 42: Vần Ghép & Âm Đôi (Trang 25)",
+    "category": "digraphs",
+    "categoryLabel": "Vần Ghép & Âm Đôi",
+    "lessons": [
+      "Bài 41",
+      "Bài 42"
+    ],
+    "focusLetters": [
+      "ch",
+      "kh",
+      "nh",
+      "th",
+      "ph",
+      "ng",
+      "ngh",
+      "qu",
+      "gi",
+      "tr"
+    ],
+    "aiRole": "Ground Truth đối sánh kỹ thuật nối nét (ligature) giữa 2 hoặc 3 ký tự liên tiếp mà không nhấc bút.",
+    "pedagogicalNote": "Trọng tâm học kỳ I: rèn khoảng cách nối nét chuẩn 0.5 - 0.75 ô ly để chữ không bị dính chùm.",
+    "isGroundTruthHighlight": false,
+    "relatedMasters": [
+      "ch",
+      "nh",
+      "th",
+      "ng"
+    ],
+    "quickAction": {
+      "type": "digraphs"
+    },
+    "pageNumber": 25,
+    "imageWebp": "/data/workbook_pages/page_25.webp",
+    "imageJpg": "/data/workbook_pages/page_25.jpg",
+    "pdfUrl": "/docs/HocSinhChuDep1_BanDienTu.pdf"
+  },
+  {
+    "title": "Bài 43 & Bài 44: Vần Ghép & Âm Đôi (Trang 26)",
+    "category": "digraphs",
+    "categoryLabel": "Vần Ghép & Âm Đôi",
+    "lessons": [
+      "Bài 43",
+      "Bài 44"
+    ],
+    "focusLetters": [
+      "ch",
+      "kh",
+      "nh",
+      "th",
+      "ph",
+      "ng",
+      "ngh",
+      "qu",
+      "gi",
+      "tr"
+    ],
+    "aiRole": "Ground Truth đối sánh kỹ thuật nối nét (ligature) giữa 2 hoặc 3 ký tự liên tiếp mà không nhấc bút.",
+    "pedagogicalNote": "Trọng tâm học kỳ I: rèn khoảng cách nối nét chuẩn 0.5 - 0.75 ô ly để chữ không bị dính chùm.",
+    "isGroundTruthHighlight": false,
+    "relatedMasters": [
+      "ch",
+      "nh",
+      "th",
+      "ng"
+    ],
+    "quickAction": {
+      "type": "digraphs"
+    },
+    "pageNumber": 26,
+    "imageWebp": "/data/workbook_pages/page_26.webp",
+    "imageJpg": "/data/workbook_pages/page_26.jpg",
+    "pdfUrl": "/docs/HocSinhChuDep1_BanDienTu.pdf"
+  },
+  {
+    "title": "Bài 45 & Bài 46: Vần Ghép & Âm Đôi (Trang 27)",
+    "category": "digraphs",
+    "categoryLabel": "Vần Ghép & Âm Đôi",
+    "lessons": [
+      "Bài 45",
+      "Bài 46"
+    ],
+    "focusLetters": [
+      "ch",
+      "kh",
+      "nh",
+      "th",
+      "ph",
+      "ng",
+      "ngh",
+      "qu",
+      "gi",
+      "tr"
+    ],
+    "aiRole": "Ground Truth đối sánh kỹ thuật nối nét (ligature) giữa 2 hoặc 3 ký tự liên tiếp mà không nhấc bút.",
+    "pedagogicalNote": "Trọng tâm học kỳ I: rèn khoảng cách nối nét chuẩn 0.5 - 0.75 ô ly để chữ không bị dính chùm.",
+    "isGroundTruthHighlight": true,
+    "relatedMasters": [
+      "ch",
+      "nh",
+      "th",
+      "ng"
+    ],
+    "quickAction": {
+      "type": "digraphs"
+    },
+    "pageNumber": 27,
+    "imageWebp": "/data/workbook_pages/page_27.webp",
+    "imageJpg": "/data/workbook_pages/page_27.jpg",
+    "pdfUrl": "/docs/HocSinhChuDep1_BanDienTu.pdf"
+  },
+  {
+    "title": "Bài 47 & Bài 48: Vần Ghép & Âm Đôi (Trang 28)",
+    "category": "digraphs",
+    "categoryLabel": "Vần Ghép & Âm Đôi",
+    "lessons": [
+      "Bài 47",
+      "Bài 48"
+    ],
+    "focusLetters": [
+      "ch",
+      "kh",
+      "nh",
+      "th",
+      "ph",
+      "ng",
+      "ngh",
+      "qu",
+      "gi",
+      "tr"
+    ],
+    "aiRole": "Ground Truth đối sánh kỹ thuật nối nét (ligature) giữa 2 hoặc 3 ký tự liên tiếp mà không nhấc bút.",
+    "pedagogicalNote": "Trọng tâm học kỳ I: rèn khoảng cách nối nét chuẩn 0.5 - 0.75 ô ly để chữ không bị dính chùm.",
+    "isGroundTruthHighlight": false,
+    "relatedMasters": [
+      "ch",
+      "nh",
+      "th",
+      "ng"
+    ],
+    "quickAction": {
+      "type": "digraphs"
+    },
+    "pageNumber": 28,
+    "imageWebp": "/data/workbook_pages/page_28.webp",
+    "imageJpg": "/data/workbook_pages/page_28.jpg",
+    "pdfUrl": "/docs/HocSinhChuDep1_BanDienTu.pdf"
+  },
+  {
+    "title": "Bài 49 & Bài 50: Vần Ghép & Âm Đôi (Trang 29)",
+    "category": "digraphs",
+    "categoryLabel": "Vần Ghép & Âm Đôi",
+    "lessons": [
+      "Bài 49",
+      "Bài 50"
+    ],
+    "focusLetters": [
+      "ch",
+      "kh",
+      "nh",
+      "th",
+      "ph",
+      "ng",
+      "ngh",
+      "qu",
+      "gi",
+      "tr"
+    ],
+    "aiRole": "Ground Truth đối sánh kỹ thuật nối nét (ligature) giữa 2 hoặc 3 ký tự liên tiếp mà không nhấc bút.",
+    "pedagogicalNote": "Trọng tâm học kỳ I: rèn khoảng cách nối nét chuẩn 0.5 - 0.75 ô ly để chữ không bị dính chùm.",
+    "isGroundTruthHighlight": false,
+    "relatedMasters": [
+      "ch",
+      "nh",
+      "th",
+      "ng"
+    ],
+    "quickAction": {
+      "type": "digraphs"
+    },
+    "pageNumber": 29,
+    "imageWebp": "/data/workbook_pages/page_29.webp",
+    "imageJpg": "/data/workbook_pages/page_29.jpg",
+    "pdfUrl": "/docs/HocSinhChuDep1_BanDienTu.pdf"
+  },
+  {
+    "title": "Bài 51 & Bài 52: Vần Ghép & Âm Đôi (Trang 30)",
+    "category": "digraphs",
+    "categoryLabel": "Vần Ghép & Âm Đôi",
+    "lessons": [
+      "Bài 51",
+      "Bài 52"
+    ],
+    "focusLetters": [
+      "ch",
+      "kh",
+      "nh",
+      "th",
+      "ph",
+      "ng",
+      "ngh",
+      "qu",
+      "gi",
+      "tr"
+    ],
+    "aiRole": "Ground Truth đối sánh kỹ thuật nối nét (ligature) giữa 2 hoặc 3 ký tự liên tiếp mà không nhấc bút.",
+    "pedagogicalNote": "Trọng tâm học kỳ I: rèn khoảng cách nối nét chuẩn 0.5 - 0.75 ô ly để chữ không bị dính chùm.",
+    "isGroundTruthHighlight": false,
+    "relatedMasters": [
+      "ch",
+      "nh",
+      "th",
+      "ng"
+    ],
+    "quickAction": {
+      "type": "digraphs"
+    },
+    "pageNumber": 30,
+    "imageWebp": "/data/workbook_pages/page_30.webp",
+    "imageJpg": "/data/workbook_pages/page_30.jpg",
+    "pdfUrl": "/docs/HocSinhChuDep1_BanDienTu.pdf"
+  },
+  {
+    "title": "Bài 53 & Bài 54: Vần Ghép & Âm Đôi (Trang 31)",
+    "category": "digraphs",
+    "categoryLabel": "Vần Ghép & Âm Đôi",
+    "lessons": [
+      "Bài 53",
+      "Bài 54"
+    ],
+    "focusLetters": [
+      "ch",
+      "kh",
+      "nh",
+      "th",
+      "ph",
+      "ng",
+      "ngh",
+      "qu",
+      "gi",
+      "tr"
+    ],
+    "aiRole": "Ground Truth đối sánh kỹ thuật nối nét (ligature) giữa 2 hoặc 3 ký tự liên tiếp mà không nhấc bút.",
+    "pedagogicalNote": "Trọng tâm học kỳ I: rèn khoảng cách nối nét chuẩn 0.5 - 0.75 ô ly để chữ không bị dính chùm.",
+    "isGroundTruthHighlight": true,
+    "relatedMasters": [
+      "ch",
+      "nh",
+      "th",
+      "ng"
+    ],
+    "quickAction": {
+      "type": "digraphs"
+    },
+    "pageNumber": 31,
+    "imageWebp": "/data/workbook_pages/page_31.webp",
+    "imageJpg": "/data/workbook_pages/page_31.jpg",
+    "pdfUrl": "/docs/HocSinhChuDep1_BanDienTu.pdf"
+  },
+  {
+    "title": "Bài 55 & Bài 56: Vần Ghép & Âm Đôi (Trang 32)",
+    "category": "digraphs",
+    "categoryLabel": "Vần Ghép & Âm Đôi",
+    "lessons": [
+      "Bài 55",
+      "Bài 56"
+    ],
+    "focusLetters": [
+      "ch",
+      "kh",
+      "nh",
+      "th",
+      "ph",
+      "ng",
+      "ngh",
+      "qu",
+      "gi",
+      "tr"
+    ],
+    "aiRole": "Ground Truth đối sánh kỹ thuật nối nét (ligature) giữa 2 hoặc 3 ký tự liên tiếp mà không nhấc bút.",
+    "pedagogicalNote": "Trọng tâm học kỳ I: rèn khoảng cách nối nét chuẩn 0.5 - 0.75 ô ly để chữ không bị dính chùm.",
+    "isGroundTruthHighlight": false,
+    "relatedMasters": [
+      "ch",
+      "nh",
+      "th",
+      "ng"
+    ],
+    "quickAction": {
+      "type": "digraphs"
+    },
+    "pageNumber": 32,
+    "imageWebp": "/data/workbook_pages/page_32.webp",
+    "imageJpg": "/data/workbook_pages/page_32.jpg",
+    "pdfUrl": "/docs/HocSinhChuDep1_BanDienTu.pdf"
+  },
+  {
+    "title": "Bài 57 & Bài 58: Vần Ghép & Âm Đôi (Trang 33)",
+    "category": "digraphs",
+    "categoryLabel": "Vần Ghép & Âm Đôi",
+    "lessons": [
+      "Bài 57",
+      "Bài 58"
+    ],
+    "focusLetters": [
+      "ch",
+      "kh",
+      "nh",
+      "th",
+      "ph",
+      "ng",
+      "ngh",
+      "qu",
+      "gi",
+      "tr"
+    ],
+    "aiRole": "Ground Truth đối sánh kỹ thuật nối nét (ligature) giữa 2 hoặc 3 ký tự liên tiếp mà không nhấc bút.",
+    "pedagogicalNote": "Trọng tâm học kỳ I: rèn khoảng cách nối nét chuẩn 0.5 - 0.75 ô ly để chữ không bị dính chùm.",
+    "isGroundTruthHighlight": false,
+    "relatedMasters": [
+      "ch",
+      "nh",
+      "th",
+      "ng"
+    ],
+    "quickAction": {
+      "type": "digraphs"
+    },
+    "pageNumber": 33,
+    "imageWebp": "/data/workbook_pages/page_33.webp",
+    "imageJpg": "/data/workbook_pages/page_33.jpg",
+    "pdfUrl": "/docs/HocSinhChuDep1_BanDienTu.pdf"
+  },
+  {
+    "title": "Bài 59 & Bài 60: Vần Ghép & Âm Đôi (Trang 34)",
+    "category": "digraphs",
+    "categoryLabel": "Vần Ghép & Âm Đôi",
+    "lessons": [
+      "Bài 59",
+      "Bài 60"
+    ],
+    "focusLetters": [
+      "ch",
+      "kh",
+      "nh",
+      "th",
+      "ph",
+      "ng",
+      "ngh",
+      "qu",
+      "gi",
+      "tr"
+    ],
+    "aiRole": "Ground Truth đối sánh kỹ thuật nối nét (ligature) giữa 2 hoặc 3 ký tự liên tiếp mà không nhấc bút.",
+    "pedagogicalNote": "Trọng tâm học kỳ I: rèn khoảng cách nối nét chuẩn 0.5 - 0.75 ô ly để chữ không bị dính chùm.",
+    "isGroundTruthHighlight": false,
+    "relatedMasters": [
+      "ch",
+      "nh",
+      "th",
+      "ng"
+    ],
+    "quickAction": {
+      "type": "digraphs"
+    },
+    "pageNumber": 34,
+    "imageWebp": "/data/workbook_pages/page_34.webp",
+    "imageJpg": "/data/workbook_pages/page_34.jpg",
+    "pdfUrl": "/docs/HocSinhChuDep1_BanDienTu.pdf"
+  },
+  {
+    "title": "Bài 61 & Bài 62: Vần Ghép & Âm Đôi (Trang 35)",
+    "category": "digraphs",
+    "categoryLabel": "Vần Ghép & Âm Đôi",
+    "lessons": [
+      "Bài 61",
+      "Bài 62"
+    ],
+    "focusLetters": [
+      "ch",
+      "kh",
+      "nh",
+      "th",
+      "ph",
+      "ng",
+      "ngh",
+      "qu",
+      "gi",
+      "tr"
+    ],
+    "aiRole": "Ground Truth đối sánh kỹ thuật nối nét (ligature) giữa 2 hoặc 3 ký tự liên tiếp mà không nhấc bút.",
+    "pedagogicalNote": "Trọng tâm học kỳ I: rèn khoảng cách nối nét chuẩn 0.5 - 0.75 ô ly để chữ không bị dính chùm.",
+    "isGroundTruthHighlight": true,
+    "relatedMasters": [
+      "ch",
+      "nh",
+      "th",
+      "ng"
+    ],
+    "quickAction": {
+      "type": "digraphs"
+    },
+    "pageNumber": 35,
+    "imageWebp": "/data/workbook_pages/page_35.webp",
+    "imageJpg": "/data/workbook_pages/page_35.jpg",
+    "pdfUrl": "/docs/HocSinhChuDep1_BanDienTu.pdf"
+  },
+  {
+    "title": "Bài 63 & Bài 64: Vần Ghép & Âm Đôi (Trang 36)",
+    "category": "digraphs",
+    "categoryLabel": "Vần Ghép & Âm Đôi",
+    "lessons": [
+      "Bài 63",
+      "Bài 64"
+    ],
+    "focusLetters": [
+      "ch",
+      "kh",
+      "nh",
+      "th",
+      "ph",
+      "ng",
+      "ngh",
+      "qu",
+      "gi",
+      "tr"
+    ],
+    "aiRole": "Ground Truth đối sánh kỹ thuật nối nét (ligature) giữa 2 hoặc 3 ký tự liên tiếp mà không nhấc bút.",
+    "pedagogicalNote": "Trọng tâm học kỳ I: rèn khoảng cách nối nét chuẩn 0.5 - 0.75 ô ly để chữ không bị dính chùm.",
+    "isGroundTruthHighlight": false,
+    "relatedMasters": [
+      "ch",
+      "nh",
+      "th",
+      "ng"
+    ],
+    "quickAction": {
+      "type": "digraphs"
+    },
+    "pageNumber": 36,
+    "imageWebp": "/data/workbook_pages/page_36.webp",
+    "imageJpg": "/data/workbook_pages/page_36.jpg",
+    "pdfUrl": "/docs/HocSinhChuDep1_BanDienTu.pdf"
+  },
+  {
+    "title": "Bài 65 & Bài 66: Luyện Từ Ngữ & Câu Ứng Dụng (Trang 37)",
+    "category": "words_sentences",
+    "categoryLabel": "Từ Ngữ & Câu Ứng Dụng",
+    "lessons": [
+      "Bài 65",
+      "Bài 66"
+    ],
+    "focusLetters": [
+      "Từ ghép",
+      "Câu thơ",
+      "Đoạn văn ngắn"
+    ],
+    "aiRole": "Huấn luyện AI căn dòng kẻ ngang, giữ đều khoảng cách giữa các chữ (bằng 1 con chữ o) và dấu câu.",
+    "pedagogicalNote": "Chuyển hóa từ viết con chữ rời rạc sang viết văn bản trôi chảy, rèn tính cẩn thận và thẩm mỹ.",
+    "isGroundTruthHighlight": false,
+    "relatedMasters": [],
+    "quickAction": {
+      "type": "grader"
+    },
+    "pageNumber": 37,
+    "imageWebp": "/data/workbook_pages/page_37.webp",
+    "imageJpg": "/data/workbook_pages/page_37.jpg",
+    "pdfUrl": "/docs/HocSinhChuDep1_BanDienTu.pdf"
+  },
+  {
+    "title": "Bài 67 & Bài 68: Luyện Từ Ngữ & Câu Ứng Dụng (Trang 38)",
+    "category": "words_sentences",
+    "categoryLabel": "Từ Ngữ & Câu Ứng Dụng",
+    "lessons": [
+      "Bài 67",
+      "Bài 68"
+    ],
+    "focusLetters": [
+      "Từ ghép",
+      "Câu thơ",
+      "Đoạn văn ngắn"
+    ],
+    "aiRole": "Huấn luyện AI căn dòng kẻ ngang, giữ đều khoảng cách giữa các chữ (bằng 1 con chữ o) và dấu câu.",
+    "pedagogicalNote": "Chuyển hóa từ viết con chữ rời rạc sang viết văn bản trôi chảy, rèn tính cẩn thận và thẩm mỹ.",
+    "isGroundTruthHighlight": true,
+    "relatedMasters": [],
+    "quickAction": {
+      "type": "grader"
+    },
+    "pageNumber": 38,
+    "imageWebp": "/data/workbook_pages/page_38.webp",
+    "imageJpg": "/data/workbook_pages/page_38.jpg",
+    "pdfUrl": "/docs/HocSinhChuDep1_BanDienTu.pdf"
+  },
+  {
+    "title": "Bài 69 & Bài 70: Luyện Từ Ngữ & Câu Ứng Dụng (Trang 39)",
+    "category": "words_sentences",
+    "categoryLabel": "Từ Ngữ & Câu Ứng Dụng",
+    "lessons": [
+      "Bài 69",
+      "Bài 70"
+    ],
+    "focusLetters": [
+      "Từ ghép",
+      "Câu thơ",
+      "Đoạn văn ngắn"
+    ],
+    "aiRole": "Huấn luyện AI căn dòng kẻ ngang, giữ đều khoảng cách giữa các chữ (bằng 1 con chữ o) và dấu câu.",
+    "pedagogicalNote": "Chuyển hóa từ viết con chữ rời rạc sang viết văn bản trôi chảy, rèn tính cẩn thận và thẩm mỹ.",
+    "isGroundTruthHighlight": false,
+    "relatedMasters": [],
+    "quickAction": {
+      "type": "grader"
+    },
+    "pageNumber": 39,
+    "imageWebp": "/data/workbook_pages/page_39.webp",
+    "imageJpg": "/data/workbook_pages/page_39.jpg",
+    "pdfUrl": "/docs/HocSinhChuDep1_BanDienTu.pdf"
+  },
+  {
+    "title": "Bài 71 & Bài 72: Luyện Từ Ngữ & Câu Ứng Dụng (Trang 40)",
+    "category": "words_sentences",
+    "categoryLabel": "Từ Ngữ & Câu Ứng Dụng",
+    "lessons": [
+      "Bài 71",
+      "Bài 72"
+    ],
+    "focusLetters": [
+      "Từ ghép",
+      "Câu thơ",
+      "Đoạn văn ngắn"
+    ],
+    "aiRole": "Huấn luyện AI căn dòng kẻ ngang, giữ đều khoảng cách giữa các chữ (bằng 1 con chữ o) và dấu câu.",
+    "pedagogicalNote": "Chuyển hóa từ viết con chữ rời rạc sang viết văn bản trôi chảy, rèn tính cẩn thận và thẩm mỹ.",
+    "isGroundTruthHighlight": false,
+    "relatedMasters": [],
+    "quickAction": {
+      "type": "grader"
+    },
+    "pageNumber": 40,
+    "imageWebp": "/data/workbook_pages/page_40.webp",
+    "imageJpg": "/data/workbook_pages/page_40.jpg",
+    "pdfUrl": "/docs/HocSinhChuDep1_BanDienTu.pdf"
+  },
+  {
+    "title": "Bài 73 & Bài 74: Luyện Từ Ngữ & Câu Ứng Dụng (Trang 41)",
+    "category": "words_sentences",
+    "categoryLabel": "Từ Ngữ & Câu Ứng Dụng",
+    "lessons": [
+      "Bài 73",
+      "Bài 74"
+    ],
+    "focusLetters": [
+      "Từ ghép",
+      "Câu thơ",
+      "Đoạn văn ngắn"
+    ],
+    "aiRole": "Huấn luyện AI căn dòng kẻ ngang, giữ đều khoảng cách giữa các chữ (bằng 1 con chữ o) và dấu câu.",
+    "pedagogicalNote": "Chuyển hóa từ viết con chữ rời rạc sang viết văn bản trôi chảy, rèn tính cẩn thận và thẩm mỹ.",
+    "isGroundTruthHighlight": true,
+    "relatedMasters": [],
+    "quickAction": {
+      "type": "grader"
+    },
+    "pageNumber": 41,
+    "imageWebp": "/data/workbook_pages/page_41.webp",
+    "imageJpg": "/data/workbook_pages/page_41.jpg",
+    "pdfUrl": "/docs/HocSinhChuDep1_BanDienTu.pdf"
+  },
+  {
+    "title": "Bài 75 & Bài 76: Luyện Từ Ngữ & Câu Ứng Dụng (Trang 42)",
+    "category": "words_sentences",
+    "categoryLabel": "Từ Ngữ & Câu Ứng Dụng",
+    "lessons": [
+      "Bài 75",
+      "Bài 76"
+    ],
+    "focusLetters": [
+      "Từ ghép",
+      "Câu thơ",
+      "Đoạn văn ngắn"
+    ],
+    "aiRole": "Huấn luyện AI căn dòng kẻ ngang, giữ đều khoảng cách giữa các chữ (bằng 1 con chữ o) và dấu câu.",
+    "pedagogicalNote": "Chuyển hóa từ viết con chữ rời rạc sang viết văn bản trôi chảy, rèn tính cẩn thận và thẩm mỹ.",
+    "isGroundTruthHighlight": false,
+    "relatedMasters": [],
+    "quickAction": {
+      "type": "grader"
+    },
+    "pageNumber": 42,
+    "imageWebp": "/data/workbook_pages/page_42.webp",
+    "imageJpg": "/data/workbook_pages/page_42.jpg",
+    "pdfUrl": "/docs/HocSinhChuDep1_BanDienTu.pdf"
+  },
+  {
+    "title": "Bài 77 & Bài 78: Luyện Từ Ngữ & Câu Ứng Dụng (Trang 43)",
+    "category": "words_sentences",
+    "categoryLabel": "Từ Ngữ & Câu Ứng Dụng",
+    "lessons": [
+      "Bài 77",
+      "Bài 78"
+    ],
+    "focusLetters": [
+      "Từ ghép",
+      "Câu thơ",
+      "Đoạn văn ngắn"
+    ],
+    "aiRole": "Huấn luyện AI căn dòng kẻ ngang, giữ đều khoảng cách giữa các chữ (bằng 1 con chữ o) và dấu câu.",
+    "pedagogicalNote": "Chuyển hóa từ viết con chữ rời rạc sang viết văn bản trôi chảy, rèn tính cẩn thận và thẩm mỹ.",
+    "isGroundTruthHighlight": false,
+    "relatedMasters": [],
+    "quickAction": {
+      "type": "grader"
+    },
+    "pageNumber": 43,
+    "imageWebp": "/data/workbook_pages/page_43.webp",
+    "imageJpg": "/data/workbook_pages/page_43.jpg",
+    "pdfUrl": "/docs/HocSinhChuDep1_BanDienTu.pdf"
+  },
+  {
+    "title": "Bài 79 & Bài 80: Luyện Từ Ngữ & Câu Ứng Dụng (Trang 44)",
+    "category": "words_sentences",
+    "categoryLabel": "Từ Ngữ & Câu Ứng Dụng",
+    "lessons": [
+      "Bài 79",
+      "Bài 80"
+    ],
+    "focusLetters": [
+      "Từ ghép",
+      "Câu thơ",
+      "Đoạn văn ngắn"
+    ],
+    "aiRole": "Huấn luyện AI căn dòng kẻ ngang, giữ đều khoảng cách giữa các chữ (bằng 1 con chữ o) và dấu câu.",
+    "pedagogicalNote": "Chuyển hóa từ viết con chữ rời rạc sang viết văn bản trôi chảy, rèn tính cẩn thận và thẩm mỹ.",
+    "isGroundTruthHighlight": false,
+    "relatedMasters": [],
+    "quickAction": {
+      "type": "grader"
+    },
+    "pageNumber": 44,
+    "imageWebp": "/data/workbook_pages/page_44.webp",
+    "imageJpg": "/data/workbook_pages/page_44.jpg",
+    "pdfUrl": "/docs/HocSinhChuDep1_BanDienTu.pdf"
+  },
+  {
+    "title": "Bài 81 & Bài 82: Luyện Từ Ngữ & Câu Ứng Dụng (Trang 45)",
+    "category": "words_sentences",
+    "categoryLabel": "Từ Ngữ & Câu Ứng Dụng",
+    "lessons": [
+      "Bài 81",
+      "Bài 82"
+    ],
+    "focusLetters": [
+      "Từ ghép",
+      "Câu thơ",
+      "Đoạn văn ngắn"
+    ],
+    "aiRole": "Huấn luyện AI căn dòng kẻ ngang, giữ đều khoảng cách giữa các chữ (bằng 1 con chữ o) và dấu câu.",
+    "pedagogicalNote": "Chuyển hóa từ viết con chữ rời rạc sang viết văn bản trôi chảy, rèn tính cẩn thận và thẩm mỹ.",
+    "isGroundTruthHighlight": false,
+    "relatedMasters": [],
+    "quickAction": {
+      "type": "grader"
+    },
+    "pageNumber": 45,
+    "imageWebp": "/data/workbook_pages/page_45.webp",
+    "imageJpg": "/data/workbook_pages/page_45.jpg",
+    "pdfUrl": "/docs/HocSinhChuDep1_BanDienTu.pdf"
+  },
+  {
+    "title": "Bài 83 & Bài 84: Luyện Từ Ngữ & Câu Ứng Dụng (Trang 46)",
+    "category": "words_sentences",
+    "categoryLabel": "Từ Ngữ & Câu Ứng Dụng",
+    "lessons": [
+      "Bài 83",
+      "Bài 84"
+    ],
+    "focusLetters": [
+      "Từ ghép",
+      "Câu thơ",
+      "Đoạn văn ngắn"
+    ],
+    "aiRole": "Huấn luyện AI căn dòng kẻ ngang, giữ đều khoảng cách giữa các chữ (bằng 1 con chữ o) và dấu câu.",
+    "pedagogicalNote": "Chuyển hóa từ viết con chữ rời rạc sang viết văn bản trôi chảy, rèn tính cẩn thận và thẩm mỹ.",
+    "isGroundTruthHighlight": true,
+    "relatedMasters": [],
+    "quickAction": {
+      "type": "grader"
+    },
+    "pageNumber": 46,
+    "imageWebp": "/data/workbook_pages/page_46.webp",
+    "imageJpg": "/data/workbook_pages/page_46.jpg",
+    "pdfUrl": "/docs/HocSinhChuDep1_BanDienTu.pdf"
+  },
+  {
+    "title": "Bài 85 & Bài 86: Luyện Từ Ngữ & Câu Ứng Dụng (Trang 47)",
+    "category": "words_sentences",
+    "categoryLabel": "Từ Ngữ & Câu Ứng Dụng",
+    "lessons": [
+      "Bài 85",
+      "Bài 86"
+    ],
+    "focusLetters": [
+      "Từ ghép",
+      "Câu thơ",
+      "Đoạn văn ngắn"
+    ],
+    "aiRole": "Huấn luyện AI căn dòng kẻ ngang, giữ đều khoảng cách giữa các chữ (bằng 1 con chữ o) và dấu câu.",
+    "pedagogicalNote": "Chuyển hóa từ viết con chữ rời rạc sang viết văn bản trôi chảy, rèn tính cẩn thận và thẩm mỹ.",
+    "isGroundTruthHighlight": true,
+    "relatedMasters": [],
+    "quickAction": {
+      "type": "grader"
+    },
+    "pageNumber": 47,
+    "imageWebp": "/data/workbook_pages/page_47.webp",
+    "imageJpg": "/data/workbook_pages/page_47.jpg",
+    "pdfUrl": "/docs/HocSinhChuDep1_BanDienTu.pdf"
+  },
+  {
+    "title": "Trang 48: Luyện Viết Chữ Cỡ Nhỏ Chuẩn Bị Lên Lớp Lớn",
+    "category": "advanced",
+    "categoryLabel": "Luyện Chữ Nhỏ Nâng Cao",
+    "lessons": [
+      "Bài 80+",
+      "Chữ Cỡ Nhỏ 1 Ô Ly"
+    ],
+    "focusLetters": [
+      "Chữ cỡ nhỏ 1 ô ly",
+      "Bút mực",
+      "Trang bìa cuối"
+    ],
+    "aiRole": "Dữ liệu huấn luyện nâng cao: Thử thách AI bóc tách vi sai ở độ phân giải nhỏ gấp đôi (chữ cao 1 ô ly thay vì 2 ô ly).",
+    "pedagogicalNote": "Bước chuyển tiếp quan trọng ở cuối học kỳ: thu nhỏ kích thước chữ viết để làm quen với vở ô ly nhỏ cấp 1.",
+    "isGroundTruthHighlight": true,
+    "relatedMasters": [],
+    "quickAction": null,
+    "pageNumber": 48,
+    "imageWebp": "/data/workbook_pages/page_48.webp",
+    "imageJpg": "/data/workbook_pages/page_48.jpg",
+    "pdfUrl": "/docs/HocSinhChuDep1_BanDienTu.pdf"
+  }
+]

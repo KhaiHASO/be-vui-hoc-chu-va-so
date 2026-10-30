@@ -103,6 +103,7 @@ export function SidebarNav({
     { mode: "digraphs" as LetterSubMode, label: "14 Vần Ghép & Âm Đôi", icon: Sparkles },
     { mode: "writing" as LetterSubMode, label: "Bé Tập Viết Ô Ly", icon: PenTool },
     { mode: "grader" as LetterSubMode, label: "AI Chấm Bài Viết ⭐", icon: Award },
+    { mode: "workbook" as LetterSubMode, label: "Vở Tập Viết (Dữ Liệu AI)", icon: BookOpen },
   ];
 
   const numberSubItems = [
@@ -284,12 +285,25 @@ export function SidebarNav({
                 ? "Chọn Nhanh 14 Vần Ghép:"
                 : letterMode === "writing"
                 ? "Chọn Chữ Thường Tập Viết:"
+                : letterMode === "workbook"
+                ? "Dữ Liệu Vở 48 Trang:"
                 : "Chọn Nhanh Chữ Cái:"
               : "Chọn Nhanh Số Học:"}
           </div>
 
           {mainCategory === "letters" ? (
-            letterMode === "strokes" && strokes ? (
+            letterMode === "workbook" ? (
+              <div className="px-2 space-y-1.5">
+                <div className="p-2.5 rounded-xl bg-slate-800/90 border border-slate-700/80 text-[11px] text-slate-300">
+                  <div className="font-black text-amber-300 flex items-center gap-1.5 mb-1">
+                    <span>📚 48 Trang Ghim Lồng</span>
+                  </div>
+                  <p className="text-[10px] text-slate-400 leading-relaxed">
+                    Bao phủ trọn vẹn 35 tuần học Lớp 1. Nguồn Ground Truth huấn luyện AI bóc tách vi sai nét mực.
+                  </p>
+                </div>
+              </div>
+            ) : letterMode === "strokes" && strokes ? (
               <div className="grid grid-cols-4 sm:grid-cols-6 gap-1.5 px-2">
                 {strokes.map((st, idx) => (
                   <button

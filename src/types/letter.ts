@@ -68,7 +68,8 @@ export type LetterSubMode =
   | "strokes"
   | "digraphs"
   | "writing"
-  | "grader";
+  | "grader"
+  | "workbook";
 
 export type NumberSubMode = "card" | "counting" | "writing" | "bonds" | "guide";
 

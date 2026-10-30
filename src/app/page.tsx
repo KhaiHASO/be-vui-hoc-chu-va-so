@@ -23,6 +23,7 @@ import { StrokesPracticeView } from "@/components/StrokesPracticeView";
 import { DigraphsPracticeView } from "@/components/DigraphsPracticeView";
 import { LetterWritingCanvas } from "@/components/LetterWritingCanvas";
 import { AiHandwritingGrader } from "@/components/AiHandwritingGrader";
+import { WorkbookTrainingView } from "@/components/WorkbookTrainingView";
 
 // Các component của phần HỌC SỐ (Kế thừa trọn vẹn từ bản cũ)
 import { FlashcardView } from "@/components/FlashcardView";
@@ -122,6 +123,9 @@ export default function HomePage() {
           if (letterMode === "grader") {
             actionType = "ai_grader";
             actionName = "AI Chấm & Soi Nét Bài Viết Lớp 1";
+          } else if (letterMode === "workbook") {
+            actionType = "workbook_view";
+            actionName = "Xem Vở Học Sinh Chữ Đẹp 1 (Dữ Liệu Huấn Luyện AI)";
           } else if (letterMode === "writing") {
             actionType = "writing_practice";
             actionName = `Bé tập viết chữ "${currentLetter.letter.toLowerCase()}" thường ô ly`;
@@ -313,6 +317,8 @@ export default function HomePage() {
                 ? currentDigraph.name
                 : letterMode === "grader"
                 ? "AI"
+                : letterMode === "workbook"
+                ? "📚"
                 : letterMode === "writing"
                 ? currentLetter.letter.toLowerCase()
                 : currentLetter.letter}
@@ -331,6 +337,8 @@ export default function HomePage() {
                     ? `Âm ${currentDigraph.name} (${currentDigraph.sample})`
                     : letterMode === "grader"
                     ? "Trí Tuệ Nhân Tạo Lớp 1"
+                    : letterMode === "workbook"
+                    ? "Học Liệu & Dữ Liệu Huấn Luyện AI"
                     : letterMode === "writing"
                     ? `Chữ "${currentLetter.letter.toLowerCase()}" thường (${currentLetter.name})`
                     : `Chữ ${currentLetter.letter} (${currentLetter.name})`}
@@ -346,6 +354,8 @@ export default function HomePage() {
                     ? `14 Vần ghép & Âm đôi (Âm ${currentDigraph.id - 40}/14)`
                     : letterMode === "writing"
                     ? `Tập viết chữ thường ô ly: chữ "${currentLetter.letter.toLowerCase()}"`
+                    : letterMode === "workbook"
+                    ? "Vở Học Sinh Chữ Đẹp 1 (48 Trang - Dữ Liệu Huấn Luyện AI)"
                     : "AI Chấm & Nhận Xét Bài Viết Chữ Đẹp"
                   : numberMode === "card"
                   ? "Thẻ học số 3D độ nét cao"
@@ -388,7 +398,7 @@ export default function HomePage() {
             </button>
 
             {/* Nút lùi / tới nhanh */}
-            {letterMode !== "grader" && (
+            {letterMode !== "grader" && letterMode !== "workbook" && (
               <>
                 <button
                   onClick={handleTopPrev}
@@ -440,6 +450,33 @@ export default function HomePage() {
               )}
 
               {letterMode === "grader" && <AiHandwritingGrader />}
+
+              {letterMode === "workbook" && (
+                <WorkbookTrainingView
+                  onGoToWriting={(targetLetter) => {
+                    if (targetLetter) {
+                      const found = letters.find(
+                        (l) => l.letter.toLowerCase() === targetLetter.toLowerCase()
+                      );
+                      if (found) setCurrentLetter(found);
+                    }
+                    setLetterMode("writing");
+                  }}
+                  onGoToGrader={() => {
+                    setLetterMode("grader");
+                  }}
+                  onGoToStrokes={(strokeId) => {
+                    if (strokeId && strokes) {
+                      const found = strokes.find((s) => s.id === strokeId);
+                      if (found) setCurrentStroke(found);
+                    }
+                    setLetterMode("strokes");
+                  }}
+                  onGoToDigraphs={() => {
+                    setLetterMode("digraphs");
+                  }}
+                />
+              )}
             </>
           )}
 
