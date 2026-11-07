@@ -35,8 +35,8 @@ export function LiveActivityToast({ onOpenModal }: LiveActivityToastProps) {
 
     // Kiểm tra sau 4 giây khi vào web
     const initialTimer = setTimeout(fetchLatest, 4000);
-    // Chu kỳ kiểm tra mỗi 30 giây
-    const interval = setInterval(fetchLatest, 30000);
+    // Chu kỳ kiểm tra mỗi 45 giây
+    const interval = setInterval(fetchLatest, 45000);
 
     return () => {
       clearTimeout(initialTimer);

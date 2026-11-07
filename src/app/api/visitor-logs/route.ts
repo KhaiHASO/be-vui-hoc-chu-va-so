@@ -25,7 +25,7 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({
       success: true,
       stats,
-      logs: logs.slice(0, 50),
+      logs: logs.slice(0, 100),
       isClientDev,
       clientIp: maskIp(rawIp),
       clientLocation: `${clientGeo.city}, ${clientGeo.region} (${clientGeo.isp})`,
@@ -53,7 +53,7 @@ export async function POST(req: NextRequest) {
 
     const {
       actionType = "page_view",
-      actionName = "Truy cập ứng dụng",
+      actionName = "Trải nghiệm học tập tương tác",
       path = "/",
       isDev = false,
     } = body;
@@ -80,13 +80,14 @@ export async function POST(req: NextRequest) {
 
 export async function DELETE(req: NextRequest) {
   try {
+    // Chỉ reset danh sách hiển thị tạm thời, bảo vệ Master Analytics lịch sử
     clearAllLogs();
     return NextResponse.json({
       success: true,
-      message: "Đã xóa toàn bộ lịch sử truy cập thành công.",
+      message: "Đã làm mới danh sách nhật ký hiển thị.",
     });
   } catch (err: any) {
-    console.error("Lỗi khi xóa lịch sử truy cập:", err);
+    console.error("Lỗi khi làm mới nhật ký:", err);
     return NextResponse.json({ success: false, error: err.message }, { status: 500 });
   }
 }

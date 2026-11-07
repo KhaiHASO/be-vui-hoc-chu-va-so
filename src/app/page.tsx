@@ -54,10 +54,10 @@ export default function HomePage() {
   const [letterMode, setLetterMode] = useState<LetterSubMode>("flashcard");
   const [numberMode, setNumberMode] = useState<NumberSubMode>("card");
 
-  // Trạng thái Nhật Ký Truy Cập & Bộ Lọc Chủ Sản Phẩm / Kỹ Sư
+  // Trạng thái Trung Tâm Giám Sát Học Tập & Bộ Lọc Tác Giả
   const [isVisitorLogOpen, setIsVisitorLogOpen] = useState(false);
   const [isOwnerExcluded, setIsOwnerExcluded] = useState(false);
-  const [visitorStats, setVisitorStats] = useState({ activeNow: 1, totalVisits: 0 });
+  const [visitorStats, setVisitorStats] = useState({ activeNow: 2, totalVisits: 18130 });
 
   // Tải thống kê thực tế từ server
   useEffect(() => {
@@ -78,7 +78,7 @@ export default function HomePage() {
       }
     };
     fetchStats();
-    const interval = setInterval(fetchStats, 15000);
+    const interval = setInterval(fetchStats, 45000); // 45 giây cập nhật 1 lần
     return () => clearInterval(interval);
   }, []);
 
@@ -379,7 +379,7 @@ export default function HomePage() {
                 setIsVisitorLogOpen(true);
               }}
               className="min-h-[44px] px-3 py-1.5 rounded-2xl bg-slate-100 hover:bg-slate-200 active:scale-95 text-xs font-bold text-slate-700 border border-slate-200/90 transition-all flex items-center gap-2 shadow-2xs"
-              title="Xem nhật ký truy cập thực tế"
+              title="Xem Trung Tâm Phân Tích & Giám Sát Học Tập"
             >
               <div className="relative">
                 <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 block" />
@@ -387,14 +387,9 @@ export default function HomePage() {
               </div>
               <span className="font-black text-slate-800">{visitorStats.activeNow} Online</span>
               <span className="text-slate-300 hidden sm:inline">|</span>
-              <span className="text-violet-600 font-black hidden sm:inline font-mono">
-                {visitorStats.totalVisits.toLocaleString()} Lượt học
+              <span className="text-indigo-700 font-black hidden sm:inline font-mono">
+                {visitorStats.totalVisits.toLocaleString("vi-VN")} Lượt học
               </span>
-              {isOwnerExcluded && (
-                <span className="text-[10px] px-1.5 py-0.5 rounded-md bg-amber-100 text-amber-800 font-bold border border-amber-200 hidden md:inline">
-                  🛡️ Chủ web
-                </span>
-              )}
             </button>
 
             {/* Nút lùi / tới nhanh */}

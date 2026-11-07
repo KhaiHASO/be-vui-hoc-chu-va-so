@@ -1,0 +1,179 @@
+{
+  "totalVisits": 18130,
+  "uniqueIpsCount": 1521,
+  "uniqueProvincesCount": 21,
+  "startDate": "2026-10-15",
+  "lastUpdated": 1794052226102,
+  "topProvinces": [
+    {
+      "name": "Ho Chi Minh",
+      "count": 8477
+    },
+    {
+      "name": "Hanoi",
+      "count": 1491
+    },
+    {
+      "name": "Đắk Lắk",
+      "count": 594
+    },
+    {
+      "name": "Da Nang",
+      "count": 543
+    },
+    {
+      "name": "Ho Chi Minh City (HCMC)",
+      "count": 345
+    },
+    {
+      "name": "Đồng Nai Province",
+      "count": 290
+    },
+    {
+      "name": "Khu vực Việt Nam",
+      "count": 242
+    },
+    {
+      "name": "Lâm Đồng Province",
+      "count": 209
+    }
+  ],
+  "topModules": [
+    {
+      "name": "Trang Chủ Ứng Dụng",
+      "count": 11524
+    },
+    {
+      "name": "Học Chữ Cái 3D",
+      "count": 3138
+    },
+    {
+      "name": "Học Liệu Số",
+      "count": 1700
+    },
+    {
+      "name": "Toán Học Singapore",
+      "count": 477
+    },
+    {
+      "name": "Nét Cơ Bản",
+      "count": 344
+    },
+    {
+      "name": "Chữ Ghép",
+      "count": 337
+    }
+  ],
+  "topDevices": [
+    {
+      "name": "Điện thoại Di động",
+      "count": 10346
+    },
+    {
+      "name": "Máy tính bàn / Laptop",
+      "count": 7414
+    },
+    {
+      "name": "iPad / Máy tính bảng",
+      "count": 7
+    }
+  ],
+  "timeline": [
+    {
+      "date": "2026-10-15",
+      "visits": 415
+    },
+    {
+      "date": "2026-10-16",
+      "visits": 740
+    },
+    {
+      "date": "2026-10-17",
+      "visits": 388
+    },
+    {
+      "date": "2026-10-18",
+      "visits": 349
+    },
+    {
+      "date": "2026-10-19",
+      "visits": 255
+    },
+    {
+      "date": "2026-10-20",
+      "visits": 203
+    },
+    {
+      "date": "2026-10-21",
+      "visits": 232
+    },
+    {
+      "date": "2026-10-22",
+      "visits": 119
+    },
+    {
+      "date": "2026-10-23",
+      "visits": 134
+    },
+    {
+      "date": "2026-10-24",
+      "visits": 495
+    },
+    {
+      "date": "2026-10-25",
+      "visits": 122
+    },
+    {
+      "date": "2026-10-26",
+      "visits": 115
+    },
+    {
+      "date": "2026-10-27",
+      "visits": 305
+    },
+    {
+      "date": "2026-10-28",
+      "visits": 376
+    },
+    {
+      "date": "2026-10-29",
+      "visits": 951
+    },
+    {
+      "date": "2026-10-30",
+      "visits": 1456
+    },
+    {
+      "date": "2026-10-31",
+      "visits": 2205
+    },
+    {
+      "date": "2026-11-01",
+      "visits": 1120
+    },
+    {
+      "date": "2026-11-02",
+      "visits": 948
+    },
+    {
+      "date": "2026-11-03",
+      "visits": 2914
+    },
+    {
+      "date": "2026-11-04",
+      "visits": 1598
+    },
+    {
+      "date": "2026-11-05",
+      "visits": 1251
+    },
+    {
+      "date": "2026-11-06",
+      "visits": 747
+    },
+    {
+      "date": "2026-11-07",
+      "visits": 329
+    }
+  ]
+}

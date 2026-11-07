@@ -75,8 +75,8 @@ export function SidebarNav({
   onSelectDigraph,
   onOpenVisitorLog,
   isOwnerExcluded = false,
-  activeOnlineCount = 1,
-  totalVisitsCount = 0,
+  activeOnlineCount = 2,
+  totalVisitsCount = 18130,
 }: SidebarNavProps) {
   const [isMobileOpen, setIsMobileOpen] = useState(false);
   const [soundEnabled, setSoundEnabled] = useState(true);
@@ -172,7 +172,7 @@ export function SidebarNav({
                 )}
               </div>
               <div className="text-[11px] text-slate-400 font-semibold group-hover:text-violet-300 transition-colors truncate">
-                Nhật ký truy cập Live &gt;
+                Trung tâm Phân tích &gt;
               </div>
             </div>
           </div>
@@ -438,11 +438,14 @@ export function SidebarNav({
               onOpenVisitorLog?.();
             }}
             className="min-h-[40px] px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-95 text-xs font-bold text-emerald-400 border border-slate-700 flex items-center gap-1.5"
-            title="Xem nhật ký truy cập"
+            title="Xem Trung Tâm Phân Tích & Giám Sát Học Tập"
           >
             <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
             <span className="hidden sm:inline">Online:</span>
             <span>{activeOnlineCount}</span>
+            <span className="text-[10px] text-amber-300 font-mono">
+              ({totalVisitsCount > 1000 ? `${(totalVisitsCount / 1000).toFixed(1)}k` : totalVisitsCount})
+            </span>
           </button>
 
           <button
