@@ -438,7 +438,11 @@ export default function HomePage() {
                     : "Toán Học Lớp 1"}
                 </span>
                 <span className="text-xs font-bold text-violet-600 truncate">
-                  {mainCategory === "numbers"
+                  {mainCategory === "hk1"
+                    ? hk1Mode === "toan"
+                      ? "Môn Toán Lớp 1"
+                      : "Môn Tiếng Việt Lớp 1"
+                    : mainCategory === "numbers"
                     ? `Số ${currentNumber.number} (${currentNumber.word})`
                     : letterMode === "strokes"
                     ? `Nét ${currentStroke.id}: ${currentStroke.name}`
@@ -454,7 +458,9 @@ export default function HomePage() {
                 </span>
               </div>
               <h2 className="text-sm sm:text-base font-black text-slate-800 truncate">
-                {mainCategory === "letters"
+                {mainCategory === "hk1"
+                  ? "Ôn Tập & Kiểm Tra Cuối Học Kì 1 (3 Mức Độ)"
+                  : mainCategory === "letters"
                   ? letterMode === "flashcard"
                     ? "Khám phá thẻ chữ cái 3D"
                     : letterMode === "strokes"
@@ -480,7 +486,7 @@ export default function HomePage() {
           </div>
 
           {/* Các nút hành động bên phải Header */}
-          <div className="flex items-center gap-2 ml-auto shrink-0">
+          <div className="flex flex-wrap items-center justify-end gap-2 ml-auto max-w-full">
             {/* Huy hiệu Nhật Ký & Số người Online uy tín */}
             <button
               onClick={() => {

@@ -339,6 +339,16 @@ export function SidebarNav({
             })}
 
         {/* 4. Dải Chọn Nhanh Phần Tử Đang Học */}
+        {mainCategory === "hk1" ? (
+          <div className="pt-4 border-t border-slate-800/80 px-2">
+            <div className="p-3 rounded-2xl bg-slate-800/90 border border-slate-700/80 text-[11px] text-slate-300 space-y-1">
+              <div className="font-black text-amber-300">🎓 Chuẩn Thông Tư 27</div>
+              <p className="text-[11px] text-slate-400 leading-relaxed">
+                120 câu hỏi Toán &amp; Tiếng Việt chia 3 mức độ: Nhận biết, Thông hiểu, Vận dụng &amp; Thi thử tổng hợp.
+              </p>
+            </div>
+          </div>
+        ) : (
         <div className="pt-4 border-t border-slate-800/80">
           <div className="px-3 py-1 text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">
             {mainCategory === "letters"
@@ -486,6 +496,7 @@ export function SidebarNav({
             </div>
           )}
         </div>
+        )}
       </div>
 
       {/* 5. Footer Sidebar */}
