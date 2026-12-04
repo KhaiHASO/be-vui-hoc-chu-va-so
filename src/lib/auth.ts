@@ -1,6 +1,6 @@
 import crypto from "crypto";
 import { cookies } from "next/headers";
-import { getDb, getAllSettings, getVietnamDateKey } from "@/lib/db";
+import { getDb, getAllSettings, getVietnamDateKey, hashPassword } from "@/lib/db";
 import type { UserProfile, EntitlementsInfo } from "@/types/hk1";
 
 export const SESSION_COOKIE_NAME = "bevui_session";
@@ -52,7 +52,7 @@ export async function getCurrentUser(): Promise<UserProfile | null> {
     const now = Date.now();
     const row = db
       .prepare(
-        `SELECT u.id, u.username, u.phone, u.display_name, u.role, u.tier, u.tier_expires_at,
+        `SELECT u.id, u.username, u.phone, u.email, u.avatar_url, u.auth_provider, u.display_name, u.role, u.tier, u.tier_expires_at,
                 u.ai_used_count, u.is_locked, u.admin_note, u.grade, u.school_name, u.created_at, u.last_login_at
          FROM sessions s
          JOIN users u ON u.id = s.user_id
@@ -203,4 +203,59 @@ export function grantUserVipDays(userId: number, days: number, tier: "pro" | "sc
   const newExpiresAt = baseTime + days * 24 * 60 * 60 * 1000;
   db.prepare("UPDATE users SET tier = ?, tier_expires_at = ? WHERE id = ?").run(tier, newExpiresAt, userId);
   return newExpiresAt;
+}
+
+export function upsertOAuthUser(params: {
+  provider: "google" | "facebook";
+  providerId: string;
+  email: string;
+  displayName: string;
+  avatarUrl: string;
+}): { userId: number; locked?: boolean } {
+  const db = getDb();
+  const { provider, providerId, email, displayName, avatarUrl } = params;
+  const cleanEmail = email.trim().toLowerCase();
+  const now = Date.now();
+
+  let existing = db
+    .prepare("SELECT id, is_locked, display_name FROM users WHERE auth_provider = ? AND provider_id = ? LIMIT 1")
+    .get(provider, providerId) as { id: number; is_locked: number; display_name: string } | undefined;
+
+  if (!existing && cleanEmail) {
+    existing = db
+      .prepare("SELECT id, is_locked, display_name FROM users WHERE LOWER(email) = ? LIMIT 1")
+      .get(cleanEmail) as { id: number; is_locked: number; display_name: string } | undefined;
+  }
+
+  if (existing) {
+    if (existing.is_locked) {
+      return { userId: existing.id, locked: true };
+    }
+    db.prepare(
+      `UPDATE users
+       SET email = CASE WHEN ? != '' THEN ? ELSE email END,
+           avatar_url = CASE WHEN ? != '' THEN ? ELSE avatar_url END,
+           auth_provider = ?,
+           provider_id = ?,
+           last_login_at = ?
+       WHERE id = ?`
+    ).run(cleanEmail, cleanEmail, avatarUrl, avatarUrl, provider, providerId, now, existing.id);
+    return { userId: existing.id };
+  }
+
+  const prefix = provider === "google" ? "gg" : "fb";
+  const uniqueUsername = `${prefix}_${crypto.randomBytes(4).toString("hex")}`;
+  const randomPasswordHash = hashPassword(crypto.randomBytes(24).toString("hex"));
+  const finalName = displayName.trim() || (cleanEmail ? cleanEmail.split("@")[0] : `Phụ huynh ${prefix.toUpperCase()}`);
+
+  const info = db
+    .prepare(
+      `INSERT INTO users (
+        username, phone, email, avatar_url, auth_provider, provider_id,
+        password_hash, display_name, role, tier, grade, school_name, created_at, last_login_at
+      ) VALUES (?, '', ?, ?, ?, ?, ?, ?, 'student', 'free', 'Lớp 1', '', ?, ?)`
+    )
+    .run(uniqueUsername, cleanEmail, avatarUrl, provider, providerId, randomPasswordHash, finalName, now, now);
+
+  return { userId: Number(info.lastInsertRowid) };
 }

@@ -23,9 +23,9 @@ export async function GET(req: NextRequest) {
     const params: Array<string | number> = [];
 
     if (q) {
-      where.push("(u.username LIKE ? OR u.phone LIKE ? OR u.display_name LIKE ? OR u.school_name LIKE ?)");
+      where.push("(u.username LIKE ? OR u.phone LIKE ? OR u.email LIKE ? OR u.display_name LIKE ? OR u.school_name LIKE ?)");
       const like = `%${q}%`;
-      params.push(like, like, like, like);
+      params.push(like, like, like, like, like);
     }
 
     if (filter === "free") {
@@ -46,7 +46,7 @@ export async function GET(req: NextRequest) {
     const countRow = db.prepare(`SELECT COUNT(*) as total FROM users u ${whereSql}`).get(...params) as { total: number };
     const rows = db
       .prepare(
-        `SELECT u.id, u.username, u.phone, u.display_name, u.role, u.tier, u.tier_expires_at,
+        `SELECT u.id, u.username, u.phone, u.email, u.avatar_url, u.auth_provider, u.display_name, u.role, u.tier, u.tier_expires_at,
                 u.ai_used_count, u.is_locked, u.admin_note, u.grade, u.school_name, u.created_at, u.last_login_at,
                 (SELECT COUNT(*) FROM exam_attempts a WHERE a.user_id = u.id) as attempts_count,
                 (SELECT ROUND(AVG(score_10), 1) FROM exam_attempts a WHERE a.user_id = u.id) as avg_score,

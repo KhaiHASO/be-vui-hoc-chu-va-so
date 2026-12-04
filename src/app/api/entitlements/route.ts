@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getCurrentUser, computeEntitlements } from "@/lib/auth";
 import { getDb, getAllSettings } from "@/lib/db";
+import { getOAuthConfig } from "@/lib/oauth";
 
 export async function GET(req: NextRequest) {
   try {
@@ -37,12 +38,19 @@ export async function GET(req: NextRequest) {
       support_zalo: settings.support_zalo || "",
     };
 
+    const oauthCfg = getOAuthConfig();
+    const oauthProviders = {
+      google: Boolean(oauthCfg.googleClientId && oauthCfg.googleClientSecret),
+      facebook: Boolean(oauthCfg.facebookAppId && oauthCfg.facebookAppSecret),
+    };
+
     return NextResponse.json({
       success: true,
       user,
       entitlements,
       plans,
       paymentInfo,
+      oauthProviders,
     });
   } catch (err) {
     console.error("GET /api/entitlements error:", err);

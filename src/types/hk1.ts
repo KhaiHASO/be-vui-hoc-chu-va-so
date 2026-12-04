@@ -62,6 +62,9 @@ export interface UserProfile {
   id: number;
   username: string;
   phone: string;
+  email?: string;
+  avatar_url?: string;
+  auth_provider?: "local" | "google" | "facebook";
   display_name: string;
   role: UserRole;
   tier: AccountTier;
@@ -73,6 +76,11 @@ export interface UserProfile {
   school_name: string;
   created_at: number;
   last_login_at: number | null;
+}
+
+export interface OAuthProvidersStatus {
+  google: boolean;
+  facebook: boolean;
 }
 
 export interface PricingPlan {

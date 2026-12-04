@@ -216,6 +216,101 @@ export function SettingsConfigTab({ onSettingsUpdated }: { onSettingsUpdated?: (
         </div>
       </div>
 
+      {/* 4. Đăng nhập Google & Facebook (OAuth 2.0) */}
+      <div className="p-5 rounded-3xl bg-white border border-slate-200 shadow-2xs space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h3 className="text-sm font-black text-slate-900">Đăng Nhập Google &amp; Facebook (OAuth 2.0)</h3>
+          <span className="text-[11px] font-bold text-slate-500">
+            Điền xong nhấn Lưu — nút đăng nhập tự động hiển thị ngoài trang chủ
+          </span>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+          <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+            <div className="font-black text-slate-800">🔵 Google Cloud OAuth 2.0</div>
+            <div>
+              <label className="block font-bold text-slate-600 mb-1">Google Client ID</label>
+              <input
+                type="text"
+                value={settings.google_client_id ?? ""}
+                onChange={(e) => updateField("google_client_id", e.target.value)}
+                placeholder="xxxxxx.apps.googleusercontent.com"
+                className="w-full min-h-[40px] px-3 rounded-xl border border-slate-300 bg-white font-mono"
+              />
+            </div>
+            <div>
+              <label className="block font-bold text-slate-600 mb-1">Google Client Secret</label>
+              <input
+                type="password"
+                value={settings.google_client_secret ?? ""}
+                onChange={(e) => updateField("google_client_secret", e.target.value)}
+                placeholder="GOCSPX-..."
+                className="w-full min-h-[40px] px-3 rounded-xl border border-slate-300 bg-white font-mono"
+              />
+            </div>
+            <div className="p-2.5 rounded-xl bg-white border border-slate-200 flex items-center justify-between gap-2">
+              <span className="truncate font-mono text-[11px] text-slate-600">
+                Redirect URI: <strong>https://bevuihocchuvaso.site/api/auth/google/callback</strong>
+              </span>
+              <button
+                type="button"
+                onClick={() => {
+                  navigator.clipboard.writeText("https://bevuihocchuvaso.site/api/auth/google/callback");
+                  setCopied("gg");
+                  setTimeout(() => setCopied(""), 1500);
+                }}
+                className="px-2 py-1 rounded bg-slate-100 hover:bg-slate-200 font-bold shrink-0"
+              >
+                {copied === "gg" ? "Đã chép" : "Copy"}
+              </button>
+            </div>
+          </div>
+
+          <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+            <div className="font-black text-slate-800">🔷 Facebook Login (Meta App)</div>
+            <div>
+              <label className="block font-bold text-slate-600 mb-1">Facebook App ID</label>
+              <input
+                type="text"
+                value={settings.facebook_app_id ?? ""}
+                onChange={(e) => updateField("facebook_app_id", e.target.value)}
+                placeholder="vd: 123456789012345"
+                className="w-full min-h-[40px] px-3 rounded-xl border border-slate-300 bg-white font-mono"
+              />
+            </div>
+            <div>
+              <label className="block font-bold text-slate-600 mb-1">Facebook App Secret</label>
+              <input
+                type="password"
+                value={settings.facebook_app_secret ?? ""}
+                onChange={(e) => updateField("facebook_app_secret", e.target.value)}
+                placeholder="Nhập App Secret"
+                className="w-full min-h-[40px] px-3 rounded-xl border border-slate-300 bg-white font-mono"
+              />
+            </div>
+            <div className="p-2.5 rounded-xl bg-white border border-slate-200 flex items-center justify-between gap-2">
+              <span className="truncate font-mono text-[11px] text-slate-600">
+                Redirect URI: <strong>https://bevuihocchuvaso.site/api/auth/facebook/callback</strong>
+              </span>
+              <button
+                type="button"
+                onClick={() => {
+                  navigator.clipboard.writeText("https://bevuihocchuvaso.site/api/auth/facebook/callback");
+                  setCopied("fb");
+                  setTimeout(() => setCopied(""), 1500);
+                }}
+                className="px-2 py-1 rounded bg-slate-100 hover:bg-slate-200 font-bold shrink-0"
+              >
+                {copied === "fb" ? "Đã chép" : "Copy"}
+              </button>
+            </div>
+            <div className="text-[11px] text-slate-500">
+              Privacy Policy URL: <strong className="text-slate-700">https://bevuihocchuvaso.site/privacy</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <div className="flex justify-end">
         <button
           type="submit"

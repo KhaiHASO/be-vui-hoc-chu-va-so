@@ -186,6 +186,15 @@ function initSchemaAndSeed(db: DatabaseSync) {
   ensureColumn(db, "users", "ai_used_count", "INTEGER NOT NULL DEFAULT 0");
   ensureColumn(db, "users", "is_locked", "INTEGER NOT NULL DEFAULT 0");
   ensureColumn(db, "users", "admin_note", "TEXT NOT NULL DEFAULT ''");
+  ensureColumn(db, "users", "email", "TEXT NOT NULL DEFAULT ''");
+  ensureColumn(db, "users", "avatar_url", "TEXT NOT NULL DEFAULT ''");
+  ensureColumn(db, "users", "auth_provider", "TEXT NOT NULL DEFAULT 'local'");
+  ensureColumn(db, "users", "provider_id", "TEXT NOT NULL DEFAULT ''");
+
+  db.exec(`
+    CREATE INDEX IF NOT EXISTS idx_users_provider ON users(auth_provider, provider_id);
+    CREATE INDEX IF NOT EXISTS idx_users_email ON users(email);
+  `);
 
   const now = Date.now();
 
@@ -320,6 +329,10 @@ function initSchemaAndSeed(db: DatabaseSync) {
     bank_account_name: "BE VUI HOC CHU VA SO",
     support_zalo: "",
     webhook_secret: crypto.randomBytes(16).toString("hex"),
+    google_client_id: "",
+    google_client_secret: "",
+    facebook_app_id: "",
+    facebook_app_secret: "",
   };
 
   const sStmt = db.prepare("INSERT OR IGNORE INTO system_settings (key, value, updated_at) VALUES (?, ?, ?)");

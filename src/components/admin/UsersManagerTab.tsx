@@ -129,7 +129,8 @@ export function UsersManagerTab({ currentAdminId }: { currentAdminId: number }) 
                         )}
                       </div>
                       <div className="text-xs text-slate-500">
-                        SĐT/ID: <strong>{u.phone || u.username}</strong> {u.school_name ? `· ${u.school_name}` : ""}
+                        {u.auth_provider === "google" ? "Google: " : u.auth_provider === "facebook" ? "Facebook: " : "SĐT/ID: "}
+                        <strong>{u.phone || u.email || u.username}</strong> {u.school_name ? `· ${u.school_name}` : ""}
                       </div>
                     </td>
                     <td className="p-3.5">

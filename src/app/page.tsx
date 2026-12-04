@@ -15,7 +15,7 @@ import {
   NumberSubMode,
   Hk1SubMode,
 } from "@/types/letter";
-import type { EntitlementsInfo, PricingPlan, UserProfile } from "@/types/hk1";
+import type { EntitlementsInfo, OAuthProvidersStatus, PricingPlan, UserProfile } from "@/types/hk1";
 import Link from "next/link";
 
 import { SidebarNav } from "@/components/SidebarNav";
@@ -73,6 +73,8 @@ export default function HomePage() {
     support_zalo: "",
   });
   const [isAuthOpen, setIsAuthOpen] = useState(false);
+  const [authErrorMsg, setAuthErrorMsg] = useState("");
+  const [oauthProviders, setOauthProviders] = useState<OAuthProvidersStatus>({ google: false, facebook: false });
   const [isUpgradeOpen, setIsUpgradeOpen] = useState(false);
   const [upgradeReason, setUpgradeReason] = useState("");
 
@@ -86,6 +88,7 @@ export default function HomePage() {
         setEntitlements(json.entitlements ?? null);
         if (Array.isArray(json.plans)) setPlans(json.plans);
         if (json.paymentInfo) setPaymentInfo(json.paymentInfo);
+        if (json.oauthProviders) setOauthProviders(json.oauthProviders);
       }
     } catch {
       // ignore
@@ -148,6 +151,29 @@ export default function HomePage() {
 
     const catParam = urlParams.get("cat");
     const modeParam = urlParams.get("mode");
+    const authStatus = urlParams.get("auth");
+    const authError = urlParams.get("authError");
+
+    if (authStatus === "success") {
+      refreshEntitlements();
+      urlParams.delete("auth");
+      const cleanSearch = urlParams.toString();
+      window.history.replaceState({}, "", cleanSearch ? `/?${cleanSearch}` : "/");
+    } else if (authError) {
+      const errorMap: Record<string, string> = {
+        google_not_configured: "Đăng nhập Google chưa được cấu hình Client ID/Secret trong Admin.",
+        facebook_not_configured: "Đăng nhập Facebook chưa được cấu hình App ID/Secret trong Admin.",
+        account_locked: "Tài khoản này đang tạm khóa. Vui lòng liên hệ Quản trị viên.",
+        google_cancelled: "Bạn đã hủy đăng nhập Google.",
+        facebook_cancelled: "Bạn đã hủy đăng nhập Facebook.",
+        oauth_state_invalid: "Phiên đăng nhập không hợp lệ, vui lòng thử lại.",
+      };
+      setAuthErrorMsg(errorMap[authError] || "Đăng nhập không thành công, vui lòng thử lại.");
+      setIsAuthOpen(true);
+      urlParams.delete("authError");
+      const cleanSearch = urlParams.toString();
+      window.history.replaceState({}, "", cleanSearch ? `/?${cleanSearch}` : "/");
+    }
     if (catParam === "hk1") {
       setMainCategory("hk1");
       if (modeParam === "toan" || modeParam === "tieng_viet") {
@@ -511,7 +537,15 @@ export default function HomePage() {
                   className="min-h-[44px] px-3 py-1.5 rounded-xl bg-violet-50 hover:bg-violet-100 text-violet-800 text-xs font-bold border border-violet-200 flex items-center gap-1.5 active:scale-95"
                   title="Bấm để đăng xuất"
                 >
-                  <UserCircle2 className="w-4 h-4" />
+                  {currentUser.avatar_url ? (
+                    <img
+                      src={currentUser.avatar_url}
+                      alt={currentUser.display_name}
+                      className="w-5 h-5 rounded-full object-cover shrink-0"
+                    />
+                  ) : (
+                    <UserCircle2 className="w-4 h-4" />
+                  )}
                   <span className="max-w-[90px] truncate hidden sm:inline">{currentUser.display_name}</span>
                   <LogOut className="w-3.5 h-3.5 text-slate-400" />
                 </button>
@@ -722,9 +756,15 @@ export default function HomePage() {
       <AuthModal
         isOpen={isAuthOpen}
         reason={upgradeReason}
-        onClose={() => setIsAuthOpen(false)}
+        initialError={authErrorMsg}
+        oauthProviders={oauthProviders}
+        onClose={() => {
+          setIsAuthOpen(false);
+          setAuthErrorMsg("");
+        }}
         onAuthenticated={(u) => {
           setCurrentUser(u);
+          setAuthErrorMsg("");
           refreshEntitlements();
         }}
       />

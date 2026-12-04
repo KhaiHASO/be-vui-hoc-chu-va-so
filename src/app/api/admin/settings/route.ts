@@ -23,6 +23,10 @@ const ALLOWED_KEYS = new Set([
   "bank_account_name",
   "support_zalo",
   "webhook_secret",
+  "google_client_id",
+  "google_client_secret",
+  "facebook_app_id",
+  "facebook_app_secret",
 ]);
 
 export async function GET() {
