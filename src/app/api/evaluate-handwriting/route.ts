@@ -5,6 +5,8 @@ import path from "path";
 import { execFile } from "child_process";
 import { promisify } from "util";
 import crypto from "crypto";
+import { getCurrentUser, computeEntitlements } from "@/lib/auth";
+import { getDb, getVietnamDateKey } from "@/lib/db";
 
 const execFileAsync = promisify(execFile);
 
@@ -185,6 +187,47 @@ export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
     const { image, fileName, apiKey, annotations, mode, cropImage, boxId, fullImage } = body;
+
+    // Kiểm tra quyền & giới hạn AI Chấm Bài phía Server
+    const currentUser = await getCurrentUser();
+    const forwarded = req.headers.get("x-forwarded-for");
+    const clientIp = forwarded ? forwarded.split(",")[0].trim() : req.headers.get("x-real-ip") || "127.0.0.1";
+    const ent = computeEntitlements(currentUser, clientIp);
+
+    if (ent.paywallActive && !ent.isVip) {
+      if (!currentUser) {
+        return NextResponse.json(
+          {
+            error: "Vui lòng đăng nhập bằng SĐT phụ huynh để nhận ngay 2 lượt AI chấm bài viết tay miễn phí!",
+            code: "LOGIN_REQUIRED",
+          },
+          { status: 401 }
+        );
+      }
+      if (ent.aiUsedCount >= ent.aiQuotaLimit) {
+        return NextResponse.json(
+          {
+            error: `Bạn đã dùng hết ${ent.aiQuotaLimit} lượt AI chấm bài miễn phí. Nâng cấp gói VIP để mở 100 lượt/kì!`,
+            code: "VIP_REQUIRED",
+          },
+          { status: 403 }
+        );
+      }
+    }
+
+    // Ghi nhận 1 lượt chấm bài đầy đủ (không trừ lặp ở bước soi chi tiết spot_inspect)
+    if (mode !== "spot_inspect" && currentUser && image) {
+      try {
+        const db = getDb();
+        const now = Date.now();
+        db.prepare("UPDATE users SET ai_used_count = ai_used_count + 1 WHERE id = ?").run(currentUser.id);
+        db.prepare(
+          "INSERT INTO usage_logs (user_id, client_ip, feature, date_vn, created_at) VALUES (?, ?, 'ai_grader', ?, ?)"
+        ).run(currentUser.id, clientIp, getVietnamDateKey(now), now);
+      } catch {
+        // non-fatal
+      }
+    }
 
     // ── Chế độ Soi Nét Real-Time (Spot Inspection): Phân tích tức thì 1 ô cắt lẻ (~1s) ──
     if (mode === "spot_inspect") {

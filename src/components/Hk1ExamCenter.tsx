@@ -8,9 +8,10 @@ import {
   Calculator,
   CheckCircle2,
   Clock,
-  Flame,
+  Crown,
   GraduationCap,
   History,
+  Lock,
   Play,
   RefreshCw,
   Sparkles,
@@ -20,6 +21,7 @@ import {
 } from "lucide-react";
 import { sound } from "@/utils/speech";
 import type {
+  EntitlementsInfo,
   ExamMode,
   ExamSubject,
   ExamAttemptSummary,
@@ -33,7 +35,10 @@ interface Hk1ExamCenterProps {
   subject: ExamSubject;
   onChangeSubject: (s: ExamSubject) => void;
   currentUser: UserProfile | null;
+  entitlements?: EntitlementsInfo | null;
   onOpenAuth: () => void;
+  onRequestUpgrade?: (reason: string) => void;
+  onAttemptSaved?: () => void;
 }
 
 const MODE_CONFIG: Array<{
@@ -44,15 +49,17 @@ const MODE_CONFIG: Array<{
   gradient: string;
   border: string;
   textColor: string;
+  requiresVip: boolean;
 }> = [
   {
     mode: "level_1",
     title: "Mức 1 — Nhận biết",
     subtitle: "Ghi nhớ, đọc viết, đếm số & nhận diện âm vần cơ bản",
-    badge: "🌱 Cơ bản",
+    badge: "🌱 Dùng thử miễn phí",
     gradient: "from-emerald-50 to-teal-50",
     border: "border-emerald-200 hover:border-emerald-400",
     textColor: "text-emerald-800",
+    requiresVip: false,
   },
   {
     mode: "level_2",
@@ -62,6 +69,7 @@ const MODE_CONFIG: Array<{
     gradient: "from-sky-50 to-blue-50",
     border: "border-sky-200 hover:border-sky-400",
     textColor: "text-sky-800",
+    requiresVip: true,
   },
   {
     mode: "level_3",
@@ -71,6 +79,7 @@ const MODE_CONFIG: Array<{
     gradient: "from-amber-50 to-orange-50",
     border: "border-amber-200 hover:border-amber-400",
     textColor: "text-amber-900",
+    requiresVip: true,
   },
   {
     mode: "mock_exam",
@@ -80,6 +89,7 @@ const MODE_CONFIG: Array<{
     gradient: "from-violet-50 to-fuchsia-50",
     border: "border-violet-300 hover:border-violet-500",
     textColor: "text-violet-900",
+    requiresVip: true,
   },
 ];
 
@@ -87,10 +97,13 @@ export function Hk1ExamCenter({
   subject,
   onChangeSubject,
   currentUser,
+  entitlements,
   onOpenAuth,
+  onRequestUpgrade,
+  onAttemptSaved,
 }: Hk1ExamCenterProps) {
   const [phase, setPhase] = useState<"lobby" | "taking" | "result">("lobby");
-  const [selectedMode, setSelectedMode] = useState<ExamMode>("mock_exam");
+  const [selectedMode, setSelectedMode] = useState<ExamMode>("level_1");
   const [studentName, setStudentName] = useState<string>(currentUser?.display_name || "");
   const [bankCounts, setBankCounts] = useState({ level1: 20, level2: 20, level3: 20, total: 60 });
 
@@ -109,11 +122,16 @@ export function Hk1ExamCenter({
     correct_count: number;
     total_questions: number;
     duration_sec: number;
+    explanationsLocked?: boolean;
     breakdown: LevelBreakdown[];
     details: GradedAnswerDetail[];
   } | null>(null);
 
   const [recentHistory, setRecentHistory] = useState<ExamAttemptSummary[]>([]);
+
+  const isVip = entitlements?.isVip ?? false;
+  const paywallActive = entitlements?.paywallActive ?? true;
+  const isLockedMode = (requiresVip: boolean) => paywallActive && !isVip && requiresVip;
 
   useEffect(() => {
     if (currentUser?.display_name) {
@@ -124,7 +142,7 @@ export function Hk1ExamCenter({
   const loadLobbyMeta = useCallback(async () => {
     try {
       const [qRes, hRes] = await Promise.all([
-        fetch(`/api/hk1/questions?subject=${subject}&mode=mock_exam&limit=10`, { cache: "no-store" }),
+        fetch(`/api/hk1/questions?subject=${subject}&metaOnly=1`, { cache: "no-store" }),
         fetch(`/api/hk1/attempts?limit=8`, { cache: "no-store" }),
       ]);
       if (qRes.ok) {
@@ -166,7 +184,12 @@ export function Hk1ExamCenter({
     }
   };
 
-  const startExam = async (mode: ExamMode) => {
+  const startExam = async (mode: ExamMode, requiresVip: boolean) => {
+    if (isLockedMode(requiresVip)) {
+      onRequestUpgrade?.("Mức 2, Mức 3 và Đề Thi Thử Tổng Hợp 10 câu dành cho tài khoản VIP!");
+      return;
+    }
+
     sound.playTone(523.25, 0.08);
     setSelectedMode(mode);
     setIsLoading(true);
@@ -177,6 +200,15 @@ export function Hk1ExamCenter({
       });
       const json = await res.json();
       if (!res.ok || !json.success || !json.questions?.length) {
+        if (json.code === "VIP_REQUIRED") {
+          onRequestUpgrade?.(json.error || "Nâng cấp VIP để luyện thi không giới hạn!");
+          return;
+        }
+        if (json.code === "LOGIN_REQUIRED") {
+          setErrorMsg(json.error || "Vui lòng đăng ký/đăng nhập hoặc nâng cấp VIP để làm tiếp.");
+          onOpenAuth();
+          return;
+        }
         setErrorMsg(json.error || "Không tải được đề ôn tập.");
         return;
       }
@@ -225,9 +257,10 @@ export function Hk1ExamCenter({
         return;
       }
 
-      setResultData(json.attempt);
+      setResultData({ ...json.attempt, explanationsLocked: Boolean(json.explanationsLocked) });
       setPhase("result");
       loadLobbyMeta();
+      onAttemptSaved?.();
 
       if (json.attempt.score_10 >= 8) {
         sound.playTone(783.99, 0.12);
@@ -301,7 +334,7 @@ export function Hk1ExamCenter({
       {/* PHASE 1: LOBBY CHỌN MỨC ĐỘ */}
       {phase === "lobby" && (
         <div className="flex flex-col gap-5">
-          {/* Tên bé & trạng thái tài khoản */}
+          {/* Tên bé & trạng thái gói/lượt dùng thử */}
           <div className="rounded-3xl bg-white border border-slate-200 p-4 sm:p-5 shadow-xs flex flex-wrap items-center justify-between gap-4">
             <div className="flex-1 min-w-[220px]">
               <label className="block text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-1.5">
@@ -322,13 +355,27 @@ export function Hk1ExamCenter({
                 <span className="font-black text-indigo-700">{bankCounts.total} câu</span>{" "}
                 (M1: {bankCounts.level1} · M2: {bankCounts.level2} · M3: {bankCounts.level3})
               </div>
+
+              {paywallActive && !isVip && entitlements && (
+                <button
+                  type="button"
+                  onClick={() => onRequestUpgrade?.("Mở khóa luyện thi không giới hạn & xem lời giải chi tiết từng câu!")}
+                  className="min-h-[44px] px-4 py-2 rounded-2xl bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-black flex items-center gap-1.5 active:scale-95"
+                >
+                  <Crown className="w-4 h-4 text-amber-600" />
+                  <span>
+                    Dùng thử hôm nay: {entitlements.hk1DailyUsed}/{entitlements.hk1DailyLimit} lượt ({entitlements.hk1QuestionLimit} câu) · Nâng cấp VIP
+                  </span>
+                </button>
+              )}
+
               {!currentUser && (
                 <button
                   type="button"
                   onClick={onOpenAuth}
                   className="min-h-[44px] px-4 py-2 rounded-xl bg-violet-100 hover:bg-violet-200 text-violet-800 text-xs font-black active:scale-95 transition-all"
                 >
-                  Đăng nhập lưu lịch sử xuyên thiết bị
+                  Đăng ký / Đăng nhập SĐT
                 </button>
               )}
             </div>
@@ -336,28 +383,43 @@ export function Hk1ExamCenter({
 
           {/* 4 thẻ chọn Chế độ ôn tập */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {MODE_CONFIG.map((item) => (
-              <button
-                key={item.mode}
-                type="button"
-                disabled={isLoading}
-                onClick={() => startExam(item.mode)}
-                className={`min-h-[120px] p-5 rounded-3xl bg-gradient-to-br ${item.gradient} border-2 ${item.border} text-left flex flex-col justify-between gap-3 active:scale-[0.98] transition-all shadow-xs hover:shadow-md`}
-              >
-                <div className="flex items-start justify-between gap-2">
-                  <span className="px-2.5 py-1 rounded-full bg-white/80 text-xs font-black text-slate-700 shadow-2xs">
-                    {item.badge}
-                  </span>
-                  <span className="min-h-[36px] min-w-[36px] rounded-full bg-white text-slate-800 flex items-center justify-center shadow-xs">
-                    <Play className="w-4 h-4 fill-current ml-0.5" />
-                  </span>
-                </div>
-                <div className="min-w-0">
-                  <h3 className={`text-base sm:text-lg font-black ${item.textColor}`}>{item.title}</h3>
-                  <p className="text-xs sm:text-sm text-slate-600 mt-1">{item.subtitle}</p>
-                </div>
-              </button>
-            ))}
+            {MODE_CONFIG.map((item) => {
+              const locked = isLockedMode(item.requiresVip);
+              return (
+                <button
+                  key={item.mode}
+                  type="button"
+                  disabled={isLoading}
+                  onClick={() => startExam(item.mode, item.requiresVip)}
+                  className={`min-h-[124px] p-5 rounded-3xl bg-gradient-to-br ${item.gradient} border-2 ${item.border} text-left flex flex-col justify-between gap-3 active:scale-[0.98] transition-all shadow-xs hover:shadow-md ${
+                    locked ? "opacity-90" : ""
+                  }`}
+                >
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="flex items-center gap-1.5 flex-wrap">
+                      <span className="px-2.5 py-1 rounded-full bg-white/85 text-xs font-black text-slate-700 shadow-2xs">
+                        {item.badge}
+                      </span>
+                      {locked && (
+                        <span className="px-2.5 py-1 rounded-full bg-amber-500 text-white text-[11px] font-black flex items-center gap-1 shadow-2xs">
+                          <Lock className="w-3 h-3" />
+                          <span>VIP</span>
+                        </span>
+                      )}
+                    </div>
+                    <span className="min-h-[36px] min-w-[36px] rounded-full bg-white text-slate-800 flex items-center justify-center shadow-xs">
+                      {locked ? <Lock className="w-4 h-4 text-amber-600" /> : <Play className="w-4 h-4 fill-current ml-0.5" />}
+                    </span>
+                  </div>
+                  <div className="min-w-0">
+                    <h3 className={`text-base sm:text-lg font-black ${item.textColor}`}>{item.title}</h3>
+                    <p className="text-xs sm:text-sm text-slate-600 mt-1">
+                      {locked ? `${item.subtitle} (Mở khóa với gói VIP)` : item.subtitle}
+                    </p>
+                  </div>
+                </button>
+              );
+            })}
           </div>
 
           {/* Lịch sử làm bài gần đây từ SQLite Database */}
@@ -410,7 +472,6 @@ export function Hk1ExamCenter({
       {/* PHASE 2: ĐANG LÀM BÀI */}
       {phase === "taking" && currentQ && (
         <div className="rounded-3xl bg-white border border-slate-200 p-4 sm:p-6 shadow-md flex flex-col gap-5">
-          {/* Thanh trạng thái & đồng hồ */}
           <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-100">
             <div className="flex items-center gap-2 flex-wrap">
               <span className="px-3 py-1 rounded-xl bg-violet-100 text-violet-800 text-xs font-black">
@@ -449,7 +510,6 @@ export function Hk1ExamCenter({
             </div>
           </div>
 
-          {/* Thanh tiến độ */}
           <div className="w-full h-2.5 rounded-full bg-slate-100 overflow-hidden">
             <div
               className="h-full bg-gradient-to-r from-violet-500 to-fuchsia-500 transition-all duration-300"
@@ -457,12 +517,9 @@ export function Hk1ExamCenter({
             />
           </div>
 
-          {/* Nội dung câu hỏi + Loa đọc đề */}
           <div className="p-4 sm:p-6 rounded-2xl bg-slate-50 border border-slate-200/80 flex flex-col gap-4">
             <div className="flex items-start justify-between gap-3">
-              <p className="text-lg sm:text-xl font-black text-slate-900 leading-relaxed">
-                {currentQ.prompt}
-              </p>
+              <p className="text-lg sm:text-xl font-black text-slate-900 leading-relaxed">{currentQ.prompt}</p>
               <button
                 type="button"
                 onClick={() => speakPrompt(currentQ.prompt)}
@@ -480,7 +537,6 @@ export function Hk1ExamCenter({
             )}
           </div>
 
-          {/* Danh sách đáp án */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             {currentQ.options.map((opt, idx) => {
               const isChosen = answers[currentQ.id] === opt;
@@ -509,7 +565,6 @@ export function Hk1ExamCenter({
             })}
           </div>
 
-          {/* Điều hướng câu + Nộp bài */}
           <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-100">
             <div className="flex items-center gap-2">
               <button
@@ -544,7 +599,6 @@ export function Hk1ExamCenter({
             </button>
           </div>
 
-          {/* Dãy ô chọn nhanh câu hỏi */}
           <div className="flex flex-wrap gap-1.5 pt-1">
             {questions.map((q, idx) => {
               const done = Boolean(answers[q.id]);
@@ -603,7 +657,7 @@ export function Hk1ExamCenter({
                 </div>
                 <button
                   type="button"
-                  onClick={() => startExam(selectedMode)}
+                  onClick={() => startExam(selectedMode, false)}
                   className="min-h-[48px] px-4 py-2.5 rounded-2xl bg-violet-600 hover:bg-violet-700 text-white text-sm font-black flex items-center gap-2 active:scale-95"
                 >
                   <RefreshCw className="w-4 h-4" />
@@ -619,7 +673,6 @@ export function Hk1ExamCenter({
               </div>
             </div>
 
-            {/* Phân tích tỷ lệ đúng theo 3 Mức độ */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-5 pt-5 border-t border-slate-100">
               {resultData.breakdown.map((b) => (
                 <div key={b.level} className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80">
@@ -642,11 +695,33 @@ export function Hk1ExamCenter({
             </div>
           </div>
 
+          {resultData.explanationsLocked && (
+            <div className="p-4 sm:p-5 rounded-3xl bg-gradient-to-r from-amber-50 to-orange-50 border border-amber-200 flex flex-wrap items-center justify-between gap-4">
+              <div className="flex items-center gap-3 min-w-0">
+                <Lock className="w-6 h-6 text-amber-600 shrink-0" />
+                <div className="min-w-0">
+                  <h4 className="text-sm font-black text-amber-950">Mở khóa Lời giải chi tiết &amp; Đề Thi Thử 10 câu</h4>
+                  <p className="text-xs text-amber-800">
+                    Nâng cấp gói VIP để xem giải thích từng câu giúp bé hiểu sâu bản chất và không lặp lại lỗi sai.
+                  </p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => onRequestUpgrade?.("Mở khóa lời giải chi tiết & trọn bộ Mức 2-3 + Thi thử HK1!")}
+                className="min-h-[44px] px-4 py-2 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-black flex items-center gap-1.5 active:scale-95"
+              >
+                <Crown className="w-4 h-4" />
+                <span>Nâng cấp VIP ngay</span>
+              </button>
+            </div>
+          )}
+
           {/* Chi tiết lời giải từng câu */}
           <div className="rounded-3xl bg-white border border-slate-200 p-4 sm:p-6 shadow-xs flex flex-col gap-3">
             <h4 className="text-base font-black text-slate-800 flex items-center gap-2">
               <Sparkles className="w-4 h-4 text-amber-500" />
-              <span>Xem lại chi tiết &amp; lời giải từng câu</span>
+              <span>Xem lại chi tiết từng câu</span>
             </h4>
             {resultData.details.map((d, i) => (
               <div

@@ -1,18 +1,26 @@
 "use client";
 
 import React, { useState } from "react";
-import { Lock, LogIn, ShieldCheck, UserPlus, X } from "lucide-react";
+import { Lock, LogIn, Phone, ShieldCheck, UserPlus, X } from "lucide-react";
 import type { UserProfile } from "@/types/hk1";
 
 interface AuthModalProps {
   isOpen: boolean;
+  initialTab?: "login" | "register";
+  reason?: string;
   onClose: () => void;
   onAuthenticated: (user: UserProfile) => void;
 }
 
-export function AuthModal({ isOpen, onClose, onAuthenticated }: AuthModalProps) {
-  const [tab, setTab] = useState<"login" | "register">("login");
-  const [username, setUsername] = useState("");
+export function AuthModal({
+  isOpen,
+  initialTab = "register",
+  reason,
+  onClose,
+  onAuthenticated,
+}: AuthModalProps) {
+  const [tab, setTab] = useState<"login" | "register">(initialTab);
+  const [phone, setPhone] = useState("");
   const [password, setPassword] = useState("");
   const [displayName, setDisplayName] = useState("");
   const [schoolName, setSchoolName] = useState("");
@@ -29,8 +37,8 @@ export function AuthModal({ isOpen, onClose, onAuthenticated }: AuthModalProps) 
       const endpoint = tab === "login" ? "/api/auth/login" : "/api/auth/register";
       const payload =
         tab === "login"
-          ? { username, password }
-          : { username, password, displayName, schoolName, grade: "Lớp 1" };
+          ? { phone, password }
+          : { phone, password, displayName, schoolName, grade: "Lớp 1" };
 
       const res = await fetch(endpoint, {
         method: "POST",
@@ -39,7 +47,7 @@ export function AuthModal({ isOpen, onClose, onAuthenticated }: AuthModalProps) 
       });
       const json = await res.json();
       if (!res.ok || !json.success) {
-        setError(json.error || "Đăng nhập thất bại.");
+        setError(json.error || "Xác thực thất bại.");
         return;
       }
       onAuthenticated(json.user);
@@ -55,24 +63,45 @@ export function AuthModal({ isOpen, onClose, onAuthenticated }: AuthModalProps) 
     <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
       <div className="w-full max-w-md rounded-3xl bg-white shadow-2xl border border-slate-200 overflow-hidden">
         <div className="p-5 bg-gradient-to-r from-violet-600 to-indigo-600 text-white flex items-center justify-between">
-          <div className="flex items-center gap-2.5">
-            <ShieldCheck className="w-6 h-6" />
-            <div>
-              <h3 className="text-base font-black">Tài Khoản Bé Vui Học</h3>
-              <p className="text-xs text-white/85">Lưu tiến độ ôn tập &amp; kết nối Quản trị viên</p>
+          <div className="flex items-center gap-2.5 min-w-0">
+            <ShieldCheck className="w-6 h-6 shrink-0" />
+            <div className="min-w-0">
+              <h3 className="text-base font-black truncate">Tài Khoản Phụ Huynh &amp; Bé</h3>
+              <p className="text-xs text-white/85 truncate">
+                Đăng ký bằng SĐT để lưu điểm &amp; nhận lượt AI chấm bài
+              </p>
             </div>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="min-h-[40px] min-w-[40px] rounded-xl hover:bg-white/15 flex items-center justify-center"
+            className="min-h-[40px] min-w-[40px] rounded-xl hover:bg-white/15 flex items-center justify-center shrink-0"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         <div className="p-5">
+          {reason && (
+            <div className="mb-3 p-3 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900 text-xs font-bold">
+              🎁 {reason}
+            </div>
+          )}
+
           <div className="grid grid-cols-2 gap-2 p-1 rounded-2xl bg-slate-100 mb-4">
+            <button
+              type="button"
+              onClick={() => {
+                setTab("register");
+                setError("");
+              }}
+              className={`min-h-[44px] rounded-xl text-xs sm:text-sm font-black flex items-center justify-center gap-1.5 ${
+                tab === "register" ? "bg-white text-violet-700 shadow-xs" : "text-slate-500"
+              }`}
+            >
+              <UserPlus className="w-4 h-4" />
+              <span>Đăng ký SĐT</span>
+            </button>
             <button
               type="button"
               onClick={() => {
@@ -86,19 +115,6 @@ export function AuthModal({ isOpen, onClose, onAuthenticated }: AuthModalProps) 
               <LogIn className="w-4 h-4" />
               <span>Đăng nhập</span>
             </button>
-            <button
-              type="button"
-              onClick={() => {
-                setTab("register");
-                setError("");
-              }}
-              className={`min-h-[44px] rounded-xl text-xs sm:text-sm font-black flex items-center justify-center gap-1.5 ${
-                tab === "register" ? "bg-white text-violet-700 shadow-xs" : "text-slate-500"
-              }`}
-            >
-              <UserPlus className="w-4 h-4" />
-              <span>Đăng ký mới</span>
-            </button>
           </div>
 
           {error && (
@@ -109,21 +125,26 @@ export function AuthModal({ isOpen, onClose, onAuthenticated }: AuthModalProps) 
 
           <form onSubmit={handleSubmit} className="space-y-3">
             <div>
-              <label className="block text-xs font-bold text-slate-600 mb-1">Tên đăng nhập</label>
-              <input
-                type="text"
-                required
-                value={username}
-                onChange={(e) => setUsername(e.target.value)}
-                placeholder="vd: beminhanh hoặc admin"
-                className="w-full min-h-[44px] px-3.5 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-violet-500"
-              />
+              <label className="block text-xs font-bold text-slate-600 mb-1">
+                {tab === "register" ? "Số điện thoại phụ huynh *" : "Số điện thoại (hoặc tên đăng nhập) *"}
+              </label>
+              <div className="relative">
+                <input
+                  type="text"
+                  required
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                  placeholder={tab === "register" ? "vd: 0912345678" : "vd: 0912345678"}
+                  className="w-full min-h-[44px] pl-3.5 pr-10 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-violet-500"
+                />
+                <Phone className="w-4 h-4 text-slate-400 absolute right-3.5 top-1/2 -translate-y-1/2" />
+              </div>
             </div>
 
             {tab === "register" && (
               <>
                 <div>
-                  <label className="block text-xs font-bold text-slate-600 mb-1">Tên hiển thị của bé / phụ huynh</label>
+                  <label className="block text-xs font-bold text-slate-600 mb-1">Tên hiển thị của bé *</label>
                   <input
                     type="text"
                     required
@@ -147,7 +168,7 @@ export function AuthModal({ isOpen, onClose, onAuthenticated }: AuthModalProps) 
             )}
 
             <div>
-              <label className="block text-xs font-bold text-slate-600 mb-1">Mật khẩu</label>
+              <label className="block text-xs font-bold text-slate-600 mb-1">Mật khẩu *</label>
               <div className="relative">
                 <input
                   type="password"
@@ -160,6 +181,12 @@ export function AuthModal({ isOpen, onClose, onAuthenticated }: AuthModalProps) 
                 <Lock className="w-4 h-4 text-slate-400 absolute right-3.5 top-1/2 -translate-y-1/2" />
               </div>
             </div>
+
+            {tab === "register" && (
+              <p className="text-[11px] text-emerald-700 font-semibold bg-emerald-50 px-3 py-2 rounded-xl border border-emerald-200">
+                ✨ Đăng ký xong được tặng ngay <strong>2 lượt AI chấm vở viết</strong>, mở 10 chữ cái đầu &amp; ôn tập HK1 mỗi ngày!
+              </p>
+            )}
 
             <button
               type="submit"

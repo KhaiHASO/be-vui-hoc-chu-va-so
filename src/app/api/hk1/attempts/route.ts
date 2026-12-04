@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getDb } from "@/lib/db";
-import { getCurrentUser } from "@/lib/auth";
+import { getDb, getVietnamDateKey } from "@/lib/db";
+import { getCurrentUser, computeEntitlements } from "@/lib/auth";
 import type { ExamSubject, ExamMode, GradedAnswerDetail, LevelBreakdown } from "@/types/hk1";
 
 const LEVEL_LABELS: Record<1 | 2 | 3, string> = {
@@ -71,6 +71,7 @@ export async function POST(req: NextRequest) {
     const studentName = String(body.studentName || user?.display_name || "Bé Lớp 1").trim().slice(0, 60);
     const forwarded = req.headers.get("x-forwarded-for");
     const clientIp = forwarded ? forwarded.split(",")[0].trim() : req.headers.get("x-real-ip") || "127.0.0.1";
+    const ent = computeEntitlements(user, clientIp);
 
     const db = getDb();
     const ids = rawAnswers.map((a) => Number(a.questionId)).filter((n) => Number.isInteger(n) && n > 0);
@@ -122,7 +123,7 @@ export async function POST(req: NextRequest) {
         selected,
         correct_answer: q.correct_answer,
         is_correct: isCorrect,
-        explanation: q.explanation,
+        explanation: ent.canSeeExplanations ? q.explanation : "",
       });
     }
 
@@ -162,8 +163,14 @@ export async function POST(req: NextRequest) {
         now
       );
 
+    // Ghi nhận lượt ôn tập vào usage_logs để kiểm soát quota theo ngày VN
+    db.prepare(
+      "INSERT INTO usage_logs (user_id, client_ip, feature, date_vn, created_at) VALUES (?, ?, 'hk1_attempt', ?, ?)"
+    ).run(user?.id ?? null, clientIp, getVietnamDateKey(now), now);
+
     return NextResponse.json({
       success: true,
+      explanationsLocked: !ent.canSeeExplanations,
       attempt: {
         id: Number(info.lastInsertRowid),
         user_id: user?.id ?? null,

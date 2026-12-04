@@ -61,11 +61,81 @@ export interface ExamAttemptSummary {
 export interface UserProfile {
   id: number;
   username: string;
+  phone: string;
   display_name: string;
   role: UserRole;
   tier: AccountTier;
+  tier_expires_at: number | null;
+  ai_used_count: number;
+  is_locked: boolean;
+  admin_note: string;
   grade: string;
   school_name: string;
   created_at: number;
   last_login_at: number | null;
+}
+
+export interface PricingPlan {
+  id: number;
+  code: string;
+  name: string;
+  description: string;
+  price_vnd: number;
+  duration_days: number;
+  tier: "pro" | "school";
+  features: string[];
+  is_popular: boolean;
+  is_active: boolean;
+  sort_order: number;
+}
+
+export interface OrderRecord {
+  id: number;
+  order_code: string;
+  user_id: number;
+  phone: string;
+  student_name: string;
+  plan_id: number | null;
+  plan_name: string;
+  amount_vnd: number;
+  duration_days: number;
+  tier: "pro" | "school";
+  status: "pending" | "waiting_confirm" | "paid" | "cancelled";
+  payment_method: string;
+  payment_ref: string;
+  note: string;
+  created_at: number;
+  paid_at: number | null;
+  approved_by: string;
+}
+
+export interface VoucherRecord {
+  id: number;
+  code: string;
+  duration_days: number;
+  tier: "pro" | "school";
+  max_uses: number;
+  used_count: number;
+  is_active: boolean;
+  note: string;
+  created_at: number;
+}
+
+export interface EntitlementsInfo {
+  effectiveTier: "guest" | "free" | "pro" | "school";
+  isVip: boolean;
+  paywallActive: boolean;
+  demoFreeAll: boolean;
+  tierExpiresAt: number | null;
+  allowedLetters: number;
+  allowedNumbers: number;
+  allowedWorkbookPages: number;
+  canAccessLevel23: boolean;
+  canAccessMockExam: boolean;
+  canSeeExplanations: boolean;
+  hk1DailyLimit: number;
+  hk1DailyUsed: number;
+  hk1QuestionLimit: number;
+  aiQuotaLimit: number;
+  aiUsedCount: number;
 }

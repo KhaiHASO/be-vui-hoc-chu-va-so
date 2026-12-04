@@ -1,10 +1,11 @@
 import crypto from "crypto";
 import { cookies } from "next/headers";
-import { getDb } from "@/lib/db";
-import type { UserProfile } from "@/types/hk1";
+import { getDb, getAllSettings, getVietnamDateKey } from "@/lib/db";
+import type { UserProfile, EntitlementsInfo } from "@/types/hk1";
 
 export const SESSION_COOKIE_NAME = "bevui_session";
-const SESSION_TTL_MS = 7 * 24 * 60 * 60 * 1000; // 7 ngày
+const SESSION_TTL_MS = 14 * 24 * 60 * 60 * 1000; // 14 ngày
+const MAX_ACTIVE_SESSIONS_PER_USER = 3; // Chống chia sẻ 1 tài khoản VIP cho cả lớp
 
 export function createUserSession(userId: number): { token: string; expiresAt: number } {
   const db = getDb();
@@ -14,6 +15,17 @@ export function createUserSession(userId: number): { token: string; expiresAt: n
 
   // Dọn phiên hết hạn cũ
   db.prepare("DELETE FROM sessions WHERE expires_at < ?").run(now);
+
+  // Giới hạn tối đa 3 thiết bị đồng thời/tài khoản (đẩy thiết bị cũ nhất ra nếu vượt)
+  const existing = db
+    .prepare("SELECT token FROM sessions WHERE user_id = ? ORDER BY created_at DESC")
+    .all(userId) as Array<{ token: string }>;
+  if (existing.length >= MAX_ACTIVE_SESSIONS_PER_USER) {
+    const toRemove = existing.slice(MAX_ACTIVE_SESSIONS_PER_USER - 1);
+    const delStmt = db.prepare("DELETE FROM sessions WHERE token = ?");
+    for (const s of toRemove) delStmt.run(s.token);
+  }
+
   db.prepare("INSERT INTO sessions (token, user_id, expires_at, created_at) VALUES (?, ?, ?, ?)").run(
     token,
     userId,
@@ -40,14 +52,33 @@ export async function getCurrentUser(): Promise<UserProfile | null> {
     const now = Date.now();
     const row = db
       .prepare(
-        `SELECT u.id, u.username, u.display_name, u.role, u.tier, u.grade, u.school_name, u.created_at, u.last_login_at
+        `SELECT u.id, u.username, u.phone, u.display_name, u.role, u.tier, u.tier_expires_at,
+                u.ai_used_count, u.is_locked, u.admin_note, u.grade, u.school_name, u.created_at, u.last_login_at
          FROM sessions s
          JOIN users u ON u.id = s.user_id
          WHERE s.token = ? AND s.expires_at > ?`
       )
-      .get(token, now) as UserProfile | undefined;
+      .get(token, now) as (Omit<UserProfile, "is_locked"> & { is_locked: number }) | undefined;
 
-    return row ?? null;
+    if (!row || row.is_locked) return null;
+
+    // Tự động hạ gói nếu VIP đã hết hạn
+    let effectiveTier = row.tier;
+    if (
+      (row.tier === "pro" || row.tier === "school") &&
+      row.tier_expires_at &&
+      row.tier_expires_at < now &&
+      row.role !== "admin"
+    ) {
+      db.prepare("UPDATE users SET tier = 'free' WHERE id = ?").run(row.id);
+      effectiveTier = "free";
+    }
+
+    return {
+      ...row,
+      tier: effectiveTier,
+      is_locked: Boolean(row.is_locked),
+    };
   } catch {
     return null;
   }
@@ -57,4 +88,119 @@ export async function requireAdminUser(): Promise<UserProfile | null> {
   const user = await getCurrentUser();
   if (!user || user.role !== "admin") return null;
   return user;
+}
+
+export function computeEntitlements(user: UserProfile | null, clientIp: string = ""): EntitlementsInfo {
+  const settings = getAllSettings();
+  const paywallEnabled = settings.paywall_enabled !== "false";
+  const demoFreeAll = settings.demo_free_all === "true";
+  const paywallActive = paywallEnabled && !demoFreeAll;
+
+  const now = Date.now();
+  const isUserVip =
+    Boolean(user) &&
+    (user!.role === "admin" ||
+      ((user!.tier === "pro" || user!.tier === "school") && (!user!.tier_expires_at || user!.tier_expires_at > now)));
+
+  const effectiveTier: EntitlementsInfo["effectiveTier"] = !user
+    ? "guest"
+    : isUserVip
+    ? user.tier === "school"
+      ? "school"
+      : "pro"
+    : "free";
+
+  const db = getDb();
+  const todayVn = getVietnamDateKey(now);
+
+  let hk1DailyUsed = 0;
+  if (user) {
+    const r = db
+      .prepare("SELECT COUNT(*) as cnt FROM usage_logs WHERE feature = 'hk1_attempt' AND date_vn = ? AND user_id = ?")
+      .get(todayVn, user.id) as { cnt: number };
+    hk1DailyUsed = r?.cnt || 0;
+  } else if (clientIp) {
+    const r = db
+      .prepare(
+        "SELECT COUNT(*) as cnt FROM usage_logs WHERE feature = 'hk1_attempt' AND date_vn = ? AND user_id IS NULL AND client_ip = ?"
+      )
+      .get(todayVn, clientIp) as { cnt: number };
+    hk1DailyUsed = r?.cnt || 0;
+  }
+
+  if (!paywallActive || isUserVip) {
+    return {
+      effectiveTier,
+      isVip: isUserVip || !paywallActive,
+      paywallActive,
+      demoFreeAll,
+      tierExpiresAt: user?.tier_expires_at ?? null,
+      allowedLetters: 29,
+      allowedNumbers: 10,
+      allowedWorkbookPages: 48,
+      canAccessLevel23: true,
+      canAccessMockExam: true,
+      canSeeExplanations: true,
+      hk1DailyLimit: 999,
+      hk1DailyUsed,
+      hk1QuestionLimit: 10,
+      aiQuotaLimit: Number(settings.pro_ai_quota || 100),
+      aiUsedCount: user?.ai_used_count ?? 0,
+    };
+  }
+
+  if (!user) {
+    return {
+      effectiveTier: "guest",
+      isVip: false,
+      paywallActive: true,
+      demoFreeAll: false,
+      tierExpiresAt: null,
+      allowedLetters: Number(settings.guest_free_letters || 5),
+      allowedNumbers: Number(settings.guest_free_numbers || 3),
+      allowedWorkbookPages: Number(settings.guest_workbook_pages || 3),
+      canAccessLevel23: false,
+      canAccessMockExam: false,
+      canSeeExplanations: false,
+      hk1DailyLimit: Number(settings.guest_hk1_daily_limit || 1),
+      hk1DailyUsed,
+      hk1QuestionLimit: Number(settings.guest_hk1_questions || 5),
+      aiQuotaLimit: 0,
+      aiUsedCount: 0,
+    };
+  }
+
+  return {
+    effectiveTier: "free",
+    isVip: false,
+    paywallActive: true,
+    demoFreeAll: false,
+    tierExpiresAt: null,
+    allowedLetters: Number(settings.free_letters || 10),
+    allowedNumbers: Number(settings.free_numbers || 5),
+    allowedWorkbookPages: Number(settings.free_workbook_pages || 5),
+    canAccessLevel23: false,
+    canAccessMockExam: false,
+    canSeeExplanations: false,
+    hk1DailyLimit: Number(settings.free_hk1_daily_limit || 1),
+    hk1DailyUsed,
+    hk1QuestionLimit: Number(settings.free_hk1_questions || 5),
+    aiQuotaLimit: Number(settings.free_ai_quota || 2),
+    aiUsedCount: user.ai_used_count || 0,
+  };
+}
+
+export function grantUserVipDays(userId: number, days: number, tier: "pro" | "school" = "pro"): number {
+  const db = getDb();
+  const row = db.prepare("SELECT tier, tier_expires_at FROM users WHERE id = ?").get(userId) as
+    | { tier: string; tier_expires_at: number | null }
+    | undefined;
+  const now = Date.now();
+  const baseTime =
+    row && (row.tier === "pro" || row.tier === "school") && row.tier_expires_at && row.tier_expires_at > now
+      ? row.tier_expires_at
+      : now;
+  const newExpiresAt = baseTime + days * 24 * 60 * 60 * 1000;
+  db.prepare("UPDATE users SET tier = ?, tier_expires_at = ? WHERE id = ?").run(tier, newExpiresAt, userId);
+  return newExpiresAt;
 }

@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { requireAdminUser } from "@/lib/auth";
-import { getDb } from "@/lib/db";
+import { getDb, logAdminAudit } from "@/lib/db";
 
 export async function GET(req: NextRequest) {
   const admin = await requireAdminUser();
@@ -13,6 +13,9 @@ export async function GET(req: NextRequest) {
     const subject = sp.get("subject") || "all";
     const level = sp.get("level") || "all";
     const search = (sp.get("q") || "").trim();
+    const page = Math.max(1, Number(sp.get("page")) || 1);
+    const pageSize = Math.min(50, Math.max(5, Number(sp.get("pageSize")) || 20));
+    const offset = (page - 1) * pageSize;
 
     const where: string[] = [];
     const params: Array<string | number> = [];
@@ -31,9 +34,13 @@ export async function GET(req: NextRequest) {
       params.push(like, like, like);
     }
 
-    const sql = `SELECT * FROM exam_questions ${where.length ? "WHERE " + where.join(" AND ") : ""} ORDER BY id DESC LIMIT 300`;
+    const whereSql = where.length ? "WHERE " + where.join(" AND ") : "";
     const db = getDb();
-    const rows = db.prepare(sql).all(...params) as Array<Record<string, unknown>>;
+
+    const countRow = db.prepare(`SELECT COUNT(*) as total FROM exam_questions ${whereSql}`).get(...params) as { total: number };
+    const rows = db
+      .prepare(`SELECT * FROM exam_questions ${whereSql} ORDER BY id DESC LIMIT ? OFFSET ?`)
+      .all(...params, pageSize, offset) as Array<Record<string, unknown>>;
 
     const questions = rows.map((r) => ({
       id: r.id,
@@ -53,7 +60,13 @@ export async function GET(req: NextRequest) {
       updated_at: r.updated_at,
     }));
 
-    return NextResponse.json({ success: true, questions });
+    return NextResponse.json({
+      success: true,
+      questions,
+      total: countRow?.total || 0,
+      page,
+      totalPages: Math.max(1, Math.ceil((countRow?.total || 0) / pageSize)),
+    });
   } catch (err) {
     console.error("GET /api/admin/questions error:", err);
     return NextResponse.json({ success: false, error: "Không tải được danh sách câu hỏi." }, { status: 500 });
@@ -105,7 +118,10 @@ export async function POST(req: NextRequest) {
       )
       .run(subject, level, topic, prompt, visualHint, JSON.stringify(options), correctAnswer, explanation, tier, sourceRef, now, now);
 
-    return NextResponse.json({ success: true, id: Number(info.lastInsertRowid) }, { status: 201 });
+    const newId = Number(info.lastInsertRowid);
+    logAdminAudit(admin.id, admin.username, "CREATE_QUESTION", `#${newId}`, `${subject} Mức ${level}: ${prompt.slice(0, 60)}`);
+
+    return NextResponse.json({ success: true, id: newId }, { status: 201 });
   } catch (err) {
     console.error("POST /api/admin/questions error:", err);
     return NextResponse.json({ success: false, error: "Không thể thêm câu hỏi." }, { status: 500 });

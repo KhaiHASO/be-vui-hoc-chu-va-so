@@ -29,6 +29,8 @@ import {
   HelpCircle,
   FileText,
   Sliders,
+  Lock,
+  Crown,
 } from "lucide-react";
 import { sound } from "@/utils/speech";
 
@@ -37,6 +39,8 @@ interface WorkbookTrainingViewProps {
   onGoToGrader?: (lessonPreset?: string) => void;
   onGoToStrokes?: (strokeId?: number) => void;
   onGoToDigraphs?: (digraphId?: number) => void;
+  allowedPages?: number;
+  onRequestUpgrade?: (reason: string) => void;
 }
 
 export function WorkbookTrainingView({
@@ -44,12 +48,20 @@ export function WorkbookTrainingView({
   onGoToGrader,
   onGoToStrokes,
   onGoToDigraphs,
+  allowedPages = 48,
+  onRequestUpgrade,
 }: WorkbookTrainingViewProps) {
   // Trạng thái danh mục lọc
   const [selectedCategory, setSelectedCategory] = useState<WorkbookCategoryKey>("all");
 
-  // Trang đang xem hiện tại (1 - 48)
-  const [currentPageNum, setCurrentPageNum] = useState<number>(10); // Mặc định mở Trang 10 (Bài 11-12 lá hẹ/kì cọ nổi tiếng)
+  // Trang đang xem hiện tại (nếu đang giới hạn dùng thử thì mở Trang 1 trước)
+  const [currentPageNum, setCurrentPageNum] = useState<number>(allowedPages < 10 ? 1 : 10);
+
+  useEffect(() => {
+    if (allowedPages < 10 && currentPageNum > allowedPages) {
+      setCurrentPageNum(1);
+    }
+  }, [allowedPages]);
 
   // Chế độ xem: 'reader' (Lật từng trang) | 'grid' (Lưới toàn bộ trang)
   const [viewMode, setViewMode] = useState<"reader" | "grid">("reader");
@@ -130,17 +142,30 @@ export function WorkbookTrainingView({
 
           {/* Nút thao tác nhanh */}
           <div className="flex flex-wrap items-center gap-2.5 shrink-0">
-            <a
-              href="/docs/HocSinhChuDep1_BanDienTu.pdf"
-              download
-              target="_blank"
-              rel="noopener noreferrer"
-              className="min-h-[44px] px-4 py-2.5 rounded-2xl bg-slate-800 hover:bg-slate-700 active:scale-95 text-xs sm:text-sm font-bold text-white border border-slate-700 transition-all flex items-center gap-2 shadow-sm"
-              title="Tải toàn bộ file PDF gốc 48 trang (22 MB)"
-            >
-              <Download className="w-4 h-4 text-amber-400" />
-              <span>Tải PDF Gốc (22 MB)</span>
-            </a>
+            {allowedPages >= 48 ? (
+              <a
+                href="/docs/HocSinhChuDep1_BanDienTu.pdf"
+                download
+                target="_blank"
+                rel="noopener noreferrer"
+                className="min-h-[44px] px-4 py-2.5 rounded-2xl bg-slate-800 hover:bg-slate-700 active:scale-95 text-xs sm:text-sm font-bold text-white border border-slate-700 transition-all flex items-center gap-2 shadow-sm"
+                title="Tải toàn bộ file PDF gốc 48 trang (22 MB)"
+              >
+                <Download className="w-4 h-4 text-amber-400" />
+                <span>Tải PDF Gốc (22 MB)</span>
+              </a>
+            ) : (
+              <button
+                type="button"
+                onClick={() =>
+                  onRequestUpgrade?.("Tài khoản VIP được mở trọn 48 trang Vở Chữ Đẹp & tải file PDF gốc 22MB để in cho bé!")
+                }
+                className="min-h-[44px] px-4 py-2.5 rounded-2xl bg-amber-500/20 hover:bg-amber-500/30 active:scale-95 text-xs sm:text-sm font-bold text-amber-200 border border-amber-400/40 transition-all flex items-center gap-2 shadow-sm"
+              >
+                <Lock className="w-4 h-4 text-amber-300" />
+                <span>Tải PDF Gốc (VIP)</span>
+              </button>
+            )}
 
             <button
               onClick={() => onGoToGrader?.()}
@@ -283,13 +308,38 @@ export function WorkbookTrainingView({
                 <img
                   src={currentPage.imageWebp}
                   alt={currentPage.title}
-                  className="w-full h-full object-contain rounded-2xl select-none"
+                  className={`w-full h-full object-contain rounded-2xl select-none ${
+                    currentPage.pageNumber > allowedPages ? "blur-md opacity-40" : ""
+                  }`}
                   loading="eager"
                   onError={(e) => {
                     // Fallback sang file jpg nếu webp không load được
                     (e.target as HTMLImageElement).src = currentPage.imageJpg;
                   }}
                 />
+                {currentPage.pageNumber > allowedPages && (
+                  <div className="absolute inset-0 bg-slate-950/70 backdrop-blur-xs flex flex-col items-center justify-center p-6 text-center z-10">
+                    <div className="w-14 h-14 rounded-2xl bg-amber-400/20 border border-amber-400/40 flex items-center justify-center mb-3">
+                      <Lock className="w-7 h-7 text-amber-300" />
+                    </div>
+                    <h3 className="text-base sm:text-lg font-black text-white">
+                      Trang {currentPage.pageNumber}/48 Dành Cho Thành Viên VIP
+                    </h3>
+                    <p className="text-xs sm:text-sm text-slate-300 mt-1 max-w-sm">
+                      Tài khoản hiện tại được xem thử {allowedPages} trang đầu. Nâng cấp VIP để mở trọn bộ 48 trang &amp; tải PDF in ra giấy!
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        onRequestUpgrade?.("Mở khóa trọn bộ 48 trang Vở Học Sinh Chữ Đẹp 1 & tải PDF in tại nhà!")
+                      }
+                      className="mt-4 min-h-[44px] px-5 py-2.5 rounded-2xl bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 text-xs sm:text-sm font-black flex items-center gap-2 shadow-lg active:scale-95"
+                    >
+                      <Crown className="w-4 h-4" />
+                      <span>Mở khóa trọn 48 trang</span>
+                    </button>
+                  </div>
+                )}
               </div>
 
               {/* Nút lùi trang nổi bên trái */}

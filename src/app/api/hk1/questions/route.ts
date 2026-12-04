@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getDb } from "@/lib/db";
+import { getCurrentUser, computeEntitlements } from "@/lib/auth";
 import type { ExamSubject, ExamMode, PublicExamQuestion } from "@/types/hk1";
 
 interface QuestionRow {
@@ -41,11 +42,9 @@ export async function GET(req: NextRequest) {
     const sp = req.nextUrl.searchParams;
     const subject = (sp.get("subject") === "tieng_viet" ? "tieng_viet" : "toan") as ExamSubject;
     const mode = (sp.get("mode") || "mock_exam") as ExamMode;
-    const limit = Math.min(Math.max(Number(sp.get("limit")) || 10, 5), 25);
+    const metaOnly = sp.get("metaOnly") === "1";
 
     const db = getDb();
-
-    // Đếm tổng ngân hàng câu hỏi đang hoạt động cho môn này
     const countsRows = db
       .prepare(
         `SELECT level, COUNT(*) as cnt
@@ -63,10 +62,48 @@ export async function GET(req: NextRequest) {
       bankCounts.total += r.cnt;
     }
 
+    if (metaOnly) {
+      return NextResponse.json({ success: true, subject, bankCounts, questions: [] });
+    }
+
+    const user = await getCurrentUser();
+    const forwarded = req.headers.get("x-forwarded-for");
+    const clientIp = forwarded ? forwarded.split(",")[0].trim() : req.headers.get("x-real-ip") || "127.0.0.1";
+    const ent = computeEntitlements(user, clientIp);
+
+    // Chốt Paywall phía Server
+    if (ent.paywallActive && !ent.isVip) {
+      if (mode === "level_2" || mode === "level_3" || mode === "mock_exam") {
+        return NextResponse.json(
+          {
+            success: false,
+            code: "VIP_REQUIRED",
+            error: "Nâng cấp gói VIP để mở khóa Mức 2, Mức 3 và Đề Thi Thử Tổng Hợp HK1!",
+          },
+          { status: 403 }
+        );
+      }
+
+      if (ent.hk1DailyUsed >= ent.hk1DailyLimit) {
+        return NextResponse.json(
+          {
+            success: false,
+            code: user ? "VIP_REQUIRED" : "LOGIN_REQUIRED",
+            error: user
+              ? "Bé đã hoàn thành lượt ôn miễn phí hôm nay. Nâng cấp VIP để luyện thi không giới hạn mỗi ngày!"
+              : "Khách dùng thử đã hết lượt ôn miễn phí hôm nay. Đăng ký SĐT phụ huynh hoặc nâng cấp VIP để làm tiếp!",
+          },
+          { status: 403 }
+        );
+      }
+    }
+
+    const requestedLimit = Math.min(Math.max(Number(sp.get("limit")) || 10, 3), 25);
+    const limit = ent.paywallActive && !ent.isVip ? Math.min(requestedLimit, ent.hk1QuestionLimit) : requestedLimit;
+
     let selected: QuestionRow[] = [];
 
     if (mode === "mock_exam") {
-      // Ma trận chuẩn Thông tư 27: 40% Mức 1 (4 câu) + 40% Mức 2 (4 câu) + 20% Mức 3 (2 câu)
       const c1 = Math.max(1, Math.round(limit * 0.4));
       const c2 = Math.max(1, Math.round(limit * 0.4));
       const c3 = Math.max(1, limit - c1 - c2);

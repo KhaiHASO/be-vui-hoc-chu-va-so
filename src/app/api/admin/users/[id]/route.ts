@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
-import { requireAdminUser } from "@/lib/auth";
-import { getDb } from "@/lib/db";
+import { grantUserVipDays, requireAdminUser } from "@/lib/auth";
+import { getDb, hashPassword, logAdminAudit } from "@/lib/db";
 
 export async function PATCH(req: NextRequest, context: { params: Promise<{ id: string }> }) {
   const admin = await requireAdminUser();
@@ -22,15 +22,67 @@ export async function PATCH(req: NextRequest, context: { params: Promise<{ id: s
       return NextResponse.json({ success: false, error: "Không tìm thấy người dùng." }, { status: 404 });
     }
 
+    const targetName = String(existing.phone || existing.username);
+
+    // 1. Gia hạn nhanh +N ngày VIP
+    if (body.extendDays !== undefined) {
+      const days = Math.round(Number(body.extendDays));
+      if (days > 0) {
+        const targetTier = body.tier === "school" ? "school" : "pro";
+        const newExp = grantUserVipDays(userId, days, targetTier);
+        logAdminAudit(admin.id, admin.username, "GRANT_VIP", targetName, `Cộng +${days} ngày ${targetTier.toUpperCase()}`);
+        return NextResponse.json({ success: true, tier_expires_at: newExp });
+      }
+    }
+
+    // 2. Đặt lại mật khẩu cho phụ huynh
+    if (body.newPassword !== undefined) {
+      const newPass = String(body.newPassword || "");
+      if (newPass.length < 6) {
+        return NextResponse.json({ success: false, error: "Mật khẩu mới cần tối thiểu 6 ký tự." }, { status: 400 });
+      }
+      db.prepare("UPDATE users SET password_hash = ? WHERE id = ?").run(hashPassword(newPass), userId);
+      db.prepare("DELETE FROM sessions WHERE user_id = ?").run(userId);
+      logAdminAudit(admin.id, admin.username, "RESET_PASSWORD", targetName, "Đặt lại mật khẩu mới");
+      return NextResponse.json({ success: true });
+    }
+
+    // 3. Cập nhật thông tin gói / quyền / khóa / ghi chú
     const tier = ["free", "pro", "school"].includes(body.tier) ? body.tier : existing.tier;
     const role = ["student", "teacher", "admin"].includes(body.role) ? body.role : existing.role;
+    const isLocked = body.is_locked !== undefined ? (body.is_locked ? 1 : 0) : existing.is_locked;
+    const adminNote = body.admin_note !== undefined ? String(body.admin_note) : existing.admin_note;
 
-    // Không cho phép tự hạ quyền admin duy nhất của chính mình
     if (userId === admin.id && role !== "admin") {
       return NextResponse.json({ success: false, error: "Không thể tự gỡ quyền Admin của chính bạn." }, { status: 400 });
     }
+    if (userId === admin.id && isLocked) {
+      return NextResponse.json({ success: false, error: "Không thể tự khóa tài khoản của chính bạn." }, { status: 400 });
+    }
 
-    db.prepare("UPDATE users SET tier = ?, role = ? WHERE id = ?").run(tier, role, userId);
+    let nextExpiresAt = existing.tier_expires_at;
+    if (tier === "free") {
+      nextExpiresAt = null;
+    } else if ((tier === "pro" || tier === "school") && !existing.tier_expires_at) {
+      nextExpiresAt = Date.now() + 30 * 24 * 60 * 60 * 1000;
+    }
+
+    db.prepare(
+      "UPDATE users SET tier = ?, tier_expires_at = ?, role = ?, is_locked = ?, admin_note = ? WHERE id = ?"
+    ).run(tier, nextExpiresAt, role, isLocked, adminNote, userId);
+
+    if (isLocked) {
+      db.prepare("DELETE FROM sessions WHERE user_id = ?").run(userId);
+    }
+
+    logAdminAudit(
+      admin.id,
+      admin.username,
+      "UPDATE_USER",
+      targetName,
+      `tier=${tier}, role=${role}, locked=${Boolean(isLocked)}`
+    );
+
     return NextResponse.json({ success: true });
   } catch (err) {
     console.error("PATCH /api/admin/users/[id] error:", err);

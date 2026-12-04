@@ -15,7 +15,7 @@ import {
   NumberSubMode,
   Hk1SubMode,
 } from "@/types/letter";
-import type { UserProfile } from "@/types/hk1";
+import type { EntitlementsInfo, PricingPlan, UserProfile } from "@/types/hk1";
 import Link from "next/link";
 
 import { SidebarNav } from "@/components/SidebarNav";
@@ -40,8 +40,9 @@ import { VisitorLogModal } from "@/components/VisitorLogModal";
 import { LiveActivityToast } from "@/components/LiveActivityToast";
 import { Hk1ExamCenter } from "@/components/Hk1ExamCenter";
 import { AuthModal } from "@/components/AuthModal";
+import { UpgradeModal } from "@/components/UpgradeModal";
 
-import { Sparkles, ArrowRight, ShieldCheck, UserCircle2, LogOut } from "lucide-react";
+import { Sparkles, ArrowRight, ShieldCheck, UserCircle2, LogOut, Crown } from "lucide-react";
 import { sound } from "@/utils/speech";
 
 const numbers: NumberCardData[] = rawNumbersData as NumberCardData[];
@@ -60,22 +61,50 @@ export default function HomePage() {
   const [numberMode, setNumberMode] = useState<NumberSubMode>("card");
   const [hk1Mode, setHk1Mode] = useState<Hk1SubMode>("toan");
 
-  // Trạng thái Tài khoản & Auth động (SQLite Session)
+  // Trạng thái Tài khoản, Quyền lợi Freemium & Nâng cấp VIP (SQLite Real-Time)
   const [currentUser, setCurrentUser] = useState<UserProfile | null>(null);
+  const [entitlements, setEntitlements] = useState<EntitlementsInfo | null>(null);
+  const [plans, setPlans] = useState<PricingPlan[]>([]);
+  const [paymentInfo, setPaymentInfo] = useState({
+    bank_bin: "970422",
+    bank_name: "MB Bank",
+    bank_account_no: "",
+    bank_account_name: "BE VUI HOC CHU VA SO",
+    support_zalo: "",
+  });
   const [isAuthOpen, setIsAuthOpen] = useState(false);
+  const [isUpgradeOpen, setIsUpgradeOpen] = useState(false);
+  const [upgradeReason, setUpgradeReason] = useState("");
+
+  const refreshEntitlements = React.useCallback(async () => {
+    try {
+      const res = await fetch("/api/entitlements", { cache: "no-store" });
+      if (!res.ok) return;
+      const json = await res.json();
+      if (json.success) {
+        setCurrentUser(json.user ?? null);
+        setEntitlements(json.entitlements ?? null);
+        if (Array.isArray(json.plans)) setPlans(json.plans);
+        if (json.paymentInfo) setPaymentInfo(json.paymentInfo);
+      }
+    } catch {
+      // ignore
+    }
+  }, []);
 
   useEffect(() => {
-    fetch("/api/auth/me", { cache: "no-store" })
-      .then((r) => r.json())
-      .then((json) => {
-        if (json?.user) setCurrentUser(json.user);
-      })
-      .catch(() => {});
-  }, []);
+    refreshEntitlements();
+  }, [refreshEntitlements]);
+
+  const handleOpenUpgrade = (reason: string = "") => {
+    setUpgradeReason(reason);
+    setIsUpgradeOpen(true);
+  };
 
   const handleLogout = async () => {
     await fetch("/api/auth/logout", { method: "POST" }).catch(() => {});
     setCurrentUser(null);
+    refreshEntitlements();
   };
 
   // Trạng thái Trung Tâm Giám Sát Học Tập & Bộ Lọc Tác Giả
@@ -347,6 +376,8 @@ export default function HomePage() {
         isOwnerExcluded={isOwnerExcluded}
         activeOnlineCount={visitorStats.activeNow}
         totalVisitsCount={visitorStats.totalVisits}
+        entitlements={entitlements}
+        onRequestUpgrade={handleOpenUpgrade}
       />
 
       {/* 2. KHÔNG GIAN TƯƠNG TÁC CHÍNH (MAIN PLAYGROUND AREA) */}
@@ -444,7 +475,25 @@ export default function HomePage() {
               </span>
             </button>
 
-            {/* Nút Tài khoản / Admin Dashboard */}
+            {/* Nút Nâng cấp VIP / Tài khoản / Admin Dashboard */}
+            {entitlements?.isVip ? (
+              <span className="min-h-[44px] px-3 py-1.5 rounded-xl bg-amber-100 text-amber-900 border border-amber-300 text-xs font-black flex items-center gap-1.5">
+                <Crown className="w-4 h-4 text-amber-600" />
+                <span className="hidden md:inline">
+                  {entitlements.demoFreeAll ? "Demo Full" : "VIP"}
+                </span>
+              </span>
+            ) : (
+              <button
+                type="button"
+                onClick={() => handleOpenUpgrade("")}
+                className="min-h-[44px] px-3 py-1.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-500 hover:to-orange-600 text-slate-950 text-xs font-black flex items-center gap-1.5 shadow-xs active:scale-95 transition-all"
+              >
+                <Crown className="w-4 h-4" />
+                <span className="hidden sm:inline">Nâng cấp VIP</span>
+              </button>
+            )}
+
             {currentUser ? (
               <div className="flex items-center gap-1.5">
                 {currentUser.role === "admin" && (
@@ -595,6 +644,8 @@ export default function HomePage() {
 
               {letterMode === "workbook" && (
                 <WorkbookTrainingView
+                  allowedPages={entitlements?.allowedWorkbookPages ?? 48}
+                  onRequestUpgrade={handleOpenUpgrade}
                   onGoToWriting={(targetLetter) => {
                     if (targetLetter) {
                       const found = letters.find(
@@ -650,7 +701,10 @@ export default function HomePage() {
               subject={hk1Mode}
               onChangeSubject={(s) => setHk1Mode(s)}
               currentUser={currentUser}
+              entitlements={entitlements}
               onOpenAuth={() => setIsAuthOpen(true)}
+              onRequestUpgrade={handleOpenUpgrade}
+              onAttemptSaved={refreshEntitlements}
             />
           )}
         </section>
@@ -667,8 +721,24 @@ export default function HomePage() {
       {/* 4. MODAL ĐĂNG NHẬP / ĐĂNG KÝ TÀI KHOẢN */}
       <AuthModal
         isOpen={isAuthOpen}
+        reason={upgradeReason}
         onClose={() => setIsAuthOpen(false)}
-        onAuthenticated={(u) => setCurrentUser(u)}
+        onAuthenticated={(u) => {
+          setCurrentUser(u);
+          refreshEntitlements();
+        }}
+      />
+
+      {/* 5. MODAL NÂNG CẤP VIP VIETQR & MÃ KÍCH HOẠT */}
+      <UpgradeModal
+        isOpen={isUpgradeOpen}
+        reason={upgradeReason}
+        plans={plans}
+        paymentInfo={paymentInfo}
+        currentUser={currentUser}
+        onClose={() => setIsUpgradeOpen(false)}
+        onRequireLogin={() => setIsAuthOpen(true)}
+        onUpgraded={refreshEntitlements}
       />
 
       {/* 5. TOAST THÔNG BÁO HOẠT ĐỘNG THỜI GIAN THỰC (SOCIAL PROOF) */}

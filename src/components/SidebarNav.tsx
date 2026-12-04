@@ -11,6 +11,7 @@ import {
   DigraphData,
 } from "@/types/letter";
 import { NumberCardData } from "@/types/number";
+import type { EntitlementsInfo } from "@/types/hk1";
 import {
   BookOpen,
   Sparkles,
@@ -28,6 +29,7 @@ import {
   Minimize2,
   Award,
   GraduationCap,
+  Lock,
 } from "lucide-react";
 import { sound } from "@/utils/speech";
 
@@ -56,6 +58,8 @@ interface SidebarNavProps {
   isOwnerExcluded?: boolean;
   activeOnlineCount?: number;
   totalVisitsCount?: number;
+  entitlements?: EntitlementsInfo | null;
+  onRequestUpgrade?: (reason: string) => void;
 }
 
 export function SidebarNav({
@@ -83,6 +87,8 @@ export function SidebarNav({
   isOwnerExcluded = false,
   activeOnlineCount = 2,
   totalVisitsCount = 18130,
+  entitlements,
+  onRequestUpgrade,
 }: SidebarNavProps) {
   const [isMobileOpen, setIsMobileOpen] = useState(false);
   const [soundEnabled, setSoundEnabled] = useState(true);
@@ -403,42 +409,80 @@ export function SidebarNav({
               </div>
             ) : (
               <div className="grid grid-cols-6 sm:grid-cols-7 gap-1.5 px-2">
-                {letters.map((l) => (
-                  <button
-                    key={l.id}
-                    onClick={() => {
-                      sound.playTone(500, 0.05);
-                      onSelectLetter(l);
-                    }}
-                    className={`min-h-[40px] rounded-xl font-black text-xs transition-all active:scale-95 ${
-                      currentLetter.id === l.id
-                        ? "bg-amber-400 text-slate-900 shadow-md font-black ring-2 ring-amber-300 ring-offset-1 ring-offset-slate-900"
-                        : "bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-white"
-                    }`}
-                  >
-                    {letterMode === "writing" ? l.letter.toLowerCase() : l.letter}
-                  </button>
-                ))}
+                {letters.map((l, idx) => {
+                  const isLocked = Boolean(
+                    entitlements?.paywallActive &&
+                      !entitlements.isVip &&
+                      idx >= entitlements.allowedLetters
+                  );
+                  return (
+                    <button
+                      key={l.id}
+                      onClick={() => {
+                        if (isLocked) {
+                          onRequestUpgrade?.(
+                            `Chữ cái "${l.letter}" thuộc gói VIP. Đăng ký/Nâng cấp để mở trọn bộ 29 chữ cái tiếng Việt!`
+                          );
+                          return;
+                        }
+                        sound.playTone(500, 0.05);
+                        onSelectLetter(l);
+                      }}
+                      className={`relative min-h-[40px] rounded-xl font-black text-xs transition-all active:scale-95 ${
+                        currentLetter.id === l.id
+                          ? "bg-amber-400 text-slate-900 shadow-md font-black ring-2 ring-amber-300 ring-offset-1 ring-offset-slate-900"
+                          : isLocked
+                          ? "bg-slate-800/50 text-slate-500 hover:bg-slate-800"
+                          : "bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-white"
+                      }`}
+                      title={isLocked ? `Nâng cấp VIP để mở chữ ${l.letter}` : `Chữ ${l.letter}`}
+                    >
+                      <span>{letterMode === "writing" ? l.letter.toLowerCase() : l.letter}</span>
+                      {isLocked && (
+                        <Lock className="w-2.5 h-2.5 text-amber-400 absolute top-0.5 right-0.5" />
+                      )}
+                    </button>
+                  );
+                })}
               </div>
             )
           ) : (
             <div className="grid grid-cols-5 gap-2 px-2">
-              {numbers.map((n) => (
-                <button
-                  key={n.id}
-                  onClick={() => {
-                    sound.playTone(500, 0.05);
-                    onSelectNumber(n);
-                  }}
-                  className={`min-h-[44px] rounded-xl font-black text-sm transition-all active:scale-95 ${
-                    currentNumber.id === n.id
-                      ? "bg-amber-400 text-slate-900 shadow-md font-black ring-2 ring-amber-300 ring-offset-1 ring-offset-slate-900"
-                      : "bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-white"
-                  }`}
-                >
-                  {n.number}
-                </button>
-              ))}
+              {numbers.map((n, idx) => {
+                const isLocked = Boolean(
+                  entitlements?.paywallActive &&
+                    !entitlements.isVip &&
+                    idx >= entitlements.allowedNumbers
+                );
+                return (
+                  <button
+                    key={n.id}
+                    onClick={() => {
+                      if (isLocked) {
+                        onRequestUpgrade?.(
+                          `Số "${n.number}" thuộc gói VIP. Đăng ký/Nâng cấp để mở trọn bộ 10 con số & Toán Singapore!`
+                        );
+                        return;
+                      }
+                      sound.playTone(500, 0.05);
+                      onSelectNumber(n);
+                    }}
+                    className={`relative min-h-[44px] rounded-xl font-black text-sm transition-all active:scale-95 ${
+                      currentNumber.id === n.id
+                        ? "bg-amber-400 text-slate-900 shadow-md font-black ring-2 ring-amber-300 ring-offset-1 ring-offset-slate-900"
+                        : isLocked
+                        ? "bg-slate-800/50 text-slate-500 hover:bg-slate-800"
+                        : "bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-white"
+                    }`}
+                    title={isLocked ? `Nâng cấp VIP để mở số ${n.number}` : `Số ${n.number}`}
+                  >
+                    <span>{n.number}</span>
+                    {isLocked && (
+                      <Lock className="w-2.5 h-2.5 text-amber-400 absolute top-1 right-1" />
+                    )}
+                  </button>
+                );
+              })}
             </div>
           )}
         </div>
