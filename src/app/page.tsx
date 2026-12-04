@@ -13,7 +13,10 @@ import {
   MainCategory,
   LetterSubMode,
   NumberSubMode,
+  Hk1SubMode,
 } from "@/types/letter";
+import type { UserProfile } from "@/types/hk1";
+import Link from "next/link";
 
 import { SidebarNav } from "@/components/SidebarNav";
 
@@ -35,8 +38,10 @@ import { ParentGuideView } from "@/components/ParentGuideView";
 // Component Nhật Ký Truy Cập & Hoạt Động Trực Tuyến
 import { VisitorLogModal } from "@/components/VisitorLogModal";
 import { LiveActivityToast } from "@/components/LiveActivityToast";
+import { Hk1ExamCenter } from "@/components/Hk1ExamCenter";
+import { AuthModal } from "@/components/AuthModal";
 
-import { Sparkles, ArrowRight } from "lucide-react";
+import { Sparkles, ArrowRight, ShieldCheck, UserCircle2, LogOut } from "lucide-react";
 import { sound } from "@/utils/speech";
 
 const numbers: NumberCardData[] = rawNumbersData as NumberCardData[];
@@ -53,6 +58,25 @@ export default function HomePage() {
   const [mainCategory, setMainCategory] = useState<MainCategory>("letters");
   const [letterMode, setLetterMode] = useState<LetterSubMode>("flashcard");
   const [numberMode, setNumberMode] = useState<NumberSubMode>("card");
+  const [hk1Mode, setHk1Mode] = useState<Hk1SubMode>("toan");
+
+  // Trạng thái Tài khoản & Auth động (SQLite Session)
+  const [currentUser, setCurrentUser] = useState<UserProfile | null>(null);
+  const [isAuthOpen, setIsAuthOpen] = useState(false);
+
+  useEffect(() => {
+    fetch("/api/auth/me", { cache: "no-store" })
+      .then((r) => r.json())
+      .then((json) => {
+        if (json?.user) setCurrentUser(json.user);
+      })
+      .catch(() => {});
+  }, []);
+
+  const handleLogout = async () => {
+    await fetch("/api/auth/logout", { method: "POST" }).catch(() => {});
+    setCurrentUser(null);
+  };
 
   // Trạng thái Trung Tâm Giám Sát Học Tập & Bộ Lọc Tác Giả
   const [isVisitorLogOpen, setIsVisitorLogOpen] = useState(false);
@@ -95,7 +119,12 @@ export default function HomePage() {
 
     const catParam = urlParams.get("cat");
     const modeParam = urlParams.get("mode");
-    if (catParam === "numbers") {
+    if (catParam === "hk1") {
+      setMainCategory("hk1");
+      if (modeParam === "toan" || modeParam === "tieng_viet") {
+        setHk1Mode(modeParam);
+      }
+    } else if (catParam === "numbers") {
       setMainCategory("numbers");
       if (modeParam && ["card", "counting", "writing", "bonds", "guide"].includes(modeParam)) {
         setNumberMode(modeParam as NumberSubMode);
@@ -300,6 +329,8 @@ export default function HomePage() {
         onSelectLetterMode={(mode) => setLetterMode(mode)}
         numberMode={numberMode}
         onSelectNumberMode={(mode) => setNumberMode(mode)}
+        hk1Mode={hk1Mode}
+        onSelectHk1Mode={(mode) => setHk1Mode(mode)}
         letters={letters}
         currentLetter={currentLetter}
         onSelectLetter={(l) => setCurrentLetter(l)}
@@ -324,7 +355,9 @@ export default function HomePage() {
         <header className="sticky top-0 z-20 bg-white/90 backdrop-blur-md border-b border-slate-200/80 px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3 shadow-xs">
           <div className="flex items-center gap-3 min-w-0 flex-1">
             <span className="w-10 h-10 rounded-2xl bg-linear-to-br from-violet-500 to-indigo-600 text-white font-black text-lg flex items-center justify-center shadow-xs shrink-0">
-              {mainCategory === "numbers"
+              {mainCategory === "hk1"
+                ? "🎓"
+                : mainCategory === "numbers"
                 ? currentNumber.number
                 : letterMode === "strokes"
                 ? currentStroke.id
@@ -341,7 +374,11 @@ export default function HomePage() {
             <div className="min-w-0 flex-1">
               <div className="flex items-center gap-2">
                 <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200 shrink-0 hidden sm:inline-block">
-                  {mainCategory === "letters" ? "Tiếng Việt Tiểu Học" : "Toán Học Lớp 1"}
+                  {mainCategory === "hk1"
+                    ? "Ôn Tập Kiểm Tra HK1"
+                    : mainCategory === "letters"
+                    ? "Tiếng Việt Tiểu Học"
+                    : "Toán Học Lớp 1"}
                 </span>
                 <span className="text-xs font-bold text-violet-600 truncate">
                   {mainCategory === "numbers"
@@ -407,8 +444,42 @@ export default function HomePage() {
               </span>
             </button>
 
+            {/* Nút Tài khoản / Admin Dashboard */}
+            {currentUser ? (
+              <div className="flex items-center gap-1.5">
+                {currentUser.role === "admin" && (
+                  <Link
+                    href="/admin"
+                    className="min-h-[44px] px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-300 text-xs font-black flex items-center gap-1.5 active:scale-95 transition-all"
+                  >
+                    <ShieldCheck className="w-4 h-4" />
+                    <span className="hidden md:inline">Admin</span>
+                  </Link>
+                )}
+                <button
+                  type="button"
+                  onClick={handleLogout}
+                  className="min-h-[44px] px-3 py-1.5 rounded-xl bg-violet-50 hover:bg-violet-100 text-violet-800 text-xs font-bold border border-violet-200 flex items-center gap-1.5 active:scale-95"
+                  title="Bấm để đăng xuất"
+                >
+                  <UserCircle2 className="w-4 h-4" />
+                  <span className="max-w-[90px] truncate hidden sm:inline">{currentUser.display_name}</span>
+                  <LogOut className="w-3.5 h-3.5 text-slate-400" />
+                </button>
+              </div>
+            ) : (
+              <button
+                type="button"
+                onClick={() => setIsAuthOpen(true)}
+                className="min-h-[44px] px-3 py-1.5 rounded-xl bg-white hover:bg-slate-100 text-slate-700 text-xs font-black border border-slate-200 flex items-center gap-1.5 active:scale-95 transition-all"
+              >
+                <UserCircle2 className="w-4 h-4 text-violet-600" />
+                <span className="hidden sm:inline">Đăng nhập</span>
+              </button>
+            )}
+
             {/* Nút lùi / tới nhanh */}
-            {letterMode !== "grader" && letterMode !== "workbook" && (
+            {mainCategory !== "hk1" && letterMode !== "grader" && letterMode !== "workbook" && (
               <>
                 <button
                   onClick={handleTopPrev}
@@ -574,6 +645,14 @@ export default function HomePage() {
               )}
             </>
           )}
+          {mainCategory === "hk1" && (
+            <Hk1ExamCenter
+              subject={hk1Mode}
+              onChangeSubject={(s) => setHk1Mode(s)}
+              currentUser={currentUser}
+              onOpenAuth={() => setIsAuthOpen(true)}
+            />
+          )}
         </section>
       </main>
 
@@ -585,7 +664,14 @@ export default function HomePage() {
         onToggleOwnerExcluded={handleToggleOwnerExcluded}
       />
 
-      {/* 4. TOAST THÔNG BÁO HOẠT ĐỘNG THỜI GIAN THỰC (SOCIAL PROOF) */}
+      {/* 4. MODAL ĐĂNG NHẬP / ĐĂNG KÝ TÀI KHOẢN */}
+      <AuthModal
+        isOpen={isAuthOpen}
+        onClose={() => setIsAuthOpen(false)}
+        onAuthenticated={(u) => setCurrentUser(u)}
+      />
+
+      {/* 5. TOAST THÔNG BÁO HOẠT ĐỘNG THỜI GIAN THỰC (SOCIAL PROOF) */}
       <LiveActivityToast onOpenModal={() => setIsVisitorLogOpen(true)} />
     </div>
   );

@@ -61,7 +61,9 @@ export interface LetterCardData {
   };
 }
 
-export type MainCategory = "letters" | "numbers";
+export type MainCategory = "letters" | "numbers" | "hk1";
+
+export type Hk1SubMode = "toan" | "tieng_viet";
 
 export type LetterSubMode =
   | "flashcard"

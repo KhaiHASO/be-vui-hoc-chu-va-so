@@ -5,6 +5,7 @@ import {
   MainCategory,
   LetterSubMode,
   NumberSubMode,
+  Hk1SubMode,
   LetterCardData,
   BasicStroke,
   DigraphData,
@@ -26,6 +27,7 @@ import {
   Maximize2,
   Minimize2,
   Award,
+  GraduationCap,
 } from "lucide-react";
 import { sound } from "@/utils/speech";
 
@@ -36,6 +38,8 @@ interface SidebarNavProps {
   onSelectLetterMode: (mode: LetterSubMode) => void;
   numberMode: NumberSubMode;
   onSelectNumberMode: (mode: NumberSubMode) => void;
+  hk1Mode?: Hk1SubMode;
+  onSelectHk1Mode?: (mode: Hk1SubMode) => void;
   letters: LetterCardData[];
   currentLetter: LetterCardData;
   onSelectLetter: (letter: LetterCardData) => void;
@@ -61,6 +65,8 @@ export function SidebarNav({
   onSelectLetterMode,
   numberMode,
   onSelectNumberMode,
+  hk1Mode = "toan",
+  onSelectHk1Mode,
   letters,
   currentLetter,
   onSelectLetter,
@@ -112,6 +118,11 @@ export function SidebarNav({
     { mode: "writing" as NumberSubMode, label: "Bé Tập Viết Số", icon: PenTool },
     { mode: "bonds" as NumberSubMode, label: "Tách - Gộp Số (5 Trò)", icon: Calculator },
     { mode: "guide" as NumberSubMode, label: "Góc Ba Mẹ", icon: HeartHandshake },
+  ];
+
+  const hk1SubItems = [
+    { mode: "toan" as Hk1SubMode, label: "Ôn Tập Toán HK1 (3 Mức)", icon: Calculator },
+    { mode: "tieng_viet" as Hk1SubMode, label: "Ôn Tập Tiếng Việt HK1 (3 Mức)", icon: BookOpen },
   ];
 
   const SidebarContent = (
@@ -182,8 +193,8 @@ export function SidebarNav({
         </button>
       </div>
 
-      {/* 2. Hai Hạng Mục Lớn (Tabs Chính) */}
-      <div className="p-3 border-b border-slate-800">
+      {/* 2. Ba Hạng Mục Lớn (Tabs Chính) */}
+      <div className="p-3 border-b border-slate-800 space-y-2">
         <div className="grid grid-cols-2 gap-2 p-1 bg-slate-800/80 rounded-2xl">
           <button
             onClick={() => {
@@ -215,15 +226,61 @@ export function SidebarNav({
             <span>Học Số</span>
           </button>
         </div>
+
+        <button
+          onClick={() => {
+            sound.playTone(783.99, 0.1);
+            onSelectMainCategory("hk1");
+            setIsMobileOpen(false);
+          }}
+          className={`w-full min-h-[46px] py-2.5 px-3 rounded-2xl font-black text-xs sm:text-sm flex items-center justify-center gap-2 transition-all active:scale-95 border ${
+            mainCategory === "hk1"
+              ? "bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 border-amber-300 shadow-md"
+              : "bg-slate-800/90 text-amber-300 border-amber-500/30 hover:bg-slate-800"
+          }`}
+        >
+          <GraduationCap className="w-4 h-4 shrink-0" />
+          <span>Ôn Tập Cuối HK1 (Mới)</span>
+        </button>
       </div>
 
       {/* 3. Danh Sách Menu Con Của Hạng Mục Đang Chọn */}
       <div className="flex-1 overflow-y-auto p-3 space-y-1.5 scrollbar-thin">
         <div className="px-3 py-1.5 text-xs font-bold text-slate-400 uppercase tracking-wider">
-          {mainCategory === "letters" ? "Hoạt Động Tiếng Việt" : "Hoạt Động Toán Học"}
+          {mainCategory === "letters"
+            ? "Hoạt Động Tiếng Việt"
+            : mainCategory === "numbers"
+            ? "Hoạt Động Toán Học"
+            : "Ôn Tập Kiểm Tra HK1"}
         </div>
 
-        {mainCategory === "letters"
+        {mainCategory === "hk1"
+          ? hk1SubItems.map((item) => {
+              const Icon = item.icon;
+              const isActive = hk1Mode === item.mode;
+              return (
+                <button
+                  key={item.mode}
+                  onClick={() => {
+                    sound.playTone(440, 0.08);
+                    onSelectHk1Mode?.(item.mode);
+                    setIsMobileOpen(false);
+                  }}
+                  className={`w-full min-h-[48px] px-3.5 py-2.5 rounded-2xl font-bold text-xs sm:text-sm flex items-center justify-between transition-all active:scale-95 ${
+                    isActive
+                      ? "bg-gradient-to-r from-amber-500 to-orange-500 text-slate-950 shadow-md font-black"
+                      : "text-slate-300 hover:bg-slate-800/80 hover:text-white"
+                  }`}
+                >
+                  <div className="flex items-center gap-3">
+                    <Icon className={`w-4 h-4 ${isActive ? "text-slate-900" : "text-slate-400"}`} />
+                    <span>{item.label}</span>
+                  </div>
+                  {isActive && <ChevronRight className="w-4 h-4 text-slate-900/80" />}
+                </button>
+              );
+            })
+          : mainCategory === "letters"
           ? letterSubItems.map((item) => {
               const Icon = item.icon;
               const isActive = letterMode === item.mode;
@@ -426,7 +483,7 @@ export function SidebarNav({
             <span className="text-lg">⭐</span>
             <span className="font-black text-sm tracking-tight">Bé Vui Học</span>
             <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-violet-600 text-white">
-              {mainCategory === "letters" ? "🅰️ Học Chữ" : "🔢 Học Số"}
+              {mainCategory === "letters" ? "🅰️ Học Chữ" : mainCategory === "numbers" ? "🔢 Học Số" : "🎓 Ôn HK1"}
             </span>
           </div>
         </div>

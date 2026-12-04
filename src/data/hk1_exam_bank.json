@@ -1,0 +1,2042 @@
+[
+  {
+    "subject": "toan",
+    "level": 1,
+    "topic": "Đọc số",
+    "question_type": "mcq",
+    "prompt": "Số 0 đọc là gì?",
+    "visual_hint": "",
+    "options": [
+      "Không",
+      "Một",
+      "Hai"
+    ],
+    "correct_answer": "Không",
+    "explanation": "Số 0 đọc là 'Không'.",
+    "tier": "free",
+    "source_ref": "Ngân hàng đề Toán HK1 Khối 1 (2026-2027)"
+  },
+  {
+    "subject": "toan",
+    "level": 1,
+    "topic": "Đọc số",
+    "question_type": "mcq",
+    "prompt": "Số 5 đọc là gì?",
+    "visual_hint": "",
+    "options": [
+      "Lăm",
+      "Băm",
+      "Năm"
+    ],
+    "correct_answer": "Năm",
+    "explanation": "Số 5 đứng một mình đọc chuẩn là 'Năm'.",
+    "tier": "free",
+    "source_ref": "Ngân hàng đề Toán HK1 Khối 1 (2026-2027)"
+  },
+  {
+    "subject": "toan",
+    "level": 1,
+    "topic": "Đọc số",
+    "question_type": "mcq",
+    "prompt": "Số 7 đọc là gì?",
+    "visual_hint": "",
+    "options": [
+      "Tám",
+      "Bảy",
+      "Sáu"
+    ],
+    "correct_answer": "Bảy",
+    "explanation": "Số 7 đọc là 'Bảy'.",
+    "tier": "free",
+    "source_ref": "Ngân hàng đề Toán HK1 Khối 1 (2026-2027)"
+  },
+  {
+    "subject": "toan",
+    "level": 1,
+    "topic": "Đọc số",
+    "question_type": "mcq",
+    "prompt": "Số 9 đọc là gì?",
+    "visual_hint": "",
+    "options": [
+      "Tám",
+      "Mười",
+      "Chín"
+    ],
+    "correct_answer": "Chín",
+    "explanation": "Số 9 đọc là 'Chín'.",
+    "tier": "free",
+    "source_ref": "Ngân hàng đề Toán HK1 Khối 1 (2026-2027)"
+  },
+  {
+    "subject": "toan",
+    "level": 1,
+    "topic": "Đọc số",
+    "question_type": "mcq",
+    "prompt": "Số 10 đọc là gì?",
+    "visual_hint": "",
+    "options": [
+      "Tám",
+      "Chín",
+      "Mười"
+    ],
+    "correct_answer": "Mười",
+    "explanation": "Số 10 đọc là 'Mười'.",
+    "tier": "free",
+    "source_ref": "Ngân hàng đề Toán HK1 Khối 1 (2026-2027)"
+  },
+  {
+    "subject": "toan",
+    "level": 1,
+    "topic": "Viết số",
+    "question_type": "mcq",
+    "prompt": "Số “Ba” viết là:",
+    "visual_hint": "",
+    "options": [
+      "5",
+      "7",
+      "3"
+    ],
+    "correct_answer": "3",
+    "explanation": "Số 'Ba' viết bằng chữ số 3.",
+    "tier": "free",
+    "source_ref": "Ngân hàng đề Toán HK1 Khối 1 (2026-2027)"
+  },
+  {
+    "subject": "toan",
+    "level": 1,
+    "topic": "Viết số",
+    "question_type": "mcq",
+    "prompt": "Số “Bốn” viết là:",
+    "visual_hint": "",
+    "options": [
+      "6",
+      "5",
+      "4"
+    ],
+    "correct_answer": "4",
+    "explanation": "Số 'Bốn' viết bằng chữ số 4.",
+    "tier": "free",
+    "source_ref": "Ngân hàng đề Toán HK1 Khối 1 (2026-2027)"
+  },
+  {
+    "subject": "toan",
+    "level": 1,
+    "topic": "Viết số",
+    "question_type": "mcq",
+    "prompt": "Số “Sáu” viết là:",
+    "visual_hint": "",
+    "options": [
+      "8",
+      "6",
+      "7"
+    ],
+    "correct_answer": "6",
+    "explanation": "Số 'Sáu' viết bằng chữ số 6.",
+    "tier": "free",
+    "source_ref": "Ngân hàng đề Toán HK1 Khối 1 (2026-2027)"
+  },
+  {
+    "subject": "toan",
+    "level": 1,
+    "topic": "Viết số",
+    "question_type": "mcq",
+    "prompt": "Số “Tám” viết là:",
+    "visual_hint": "",
+    "options": [
+      "9",
+      "10",
+      "8"
+    ],
+    "correct_answer": "8",
+    "explanation": "Số 'Tám' viết bằng chữ số 8.",
+    "tier": "free",
+    "source_ref": "Ngân hàng đề Toán HK1 Khối 1 (2026-2027)"
+  },
+  {
+    "subject": "toan",
+    "level": 1,
+    "topic": "Viết số",
+    "question_type": "mcq",
+    "prompt": "Số “Mười” viết là:",
+    "visual_hint": "",
+    "options": [
+      "7",
+      "10",
+      "8"
+    ],
+    "correct_answer": "10",
+    "explanation": "Số 'Mười' viết là 10.",
+    "tier": "free",
+    "source_ref": "Ngân hàng đề Toán HK1 Khối 1 (2026-2027)"
+  },
+  {
+    "subject": "toan",
+    "level": 1,
+    "topic": "Đếm số",
+    "question_type": "mcq",
+    "prompt": "Hình bên dưới có mấy con chim?",
+    "visual_hint": "🐦 🐦 🐦 🐦  🐦 🐦 🐦 🐦",
+    "options": [
+      "8",
+      "9",
+      "7"
+    ],
+    "correct_answer": "8",
+    "explanation": "Đếm lần lượt từng chú chim: có tất cả 8 con chim.",
+    "tier": "free",
+    "source_ref": "Ngân hàng đề Toán HK1 Khối 1 (2026-2027)"
+  },
+  {
+    "subject": "toan",
+    "level": 1,
+    "topic": "Đếm số",
+    "question_type": "mcq",
+    "prompt": "Hình bên dưới có mấy cây nấm?",
+    "visual_hint": "🍄 🍄 🍄 🍄 🍄 🍄 🍄",
+    "options": [
+      "9",
+      "7",
+      "8"
+    ],
+    "correct_answer": "7",
+    "explanation": "Đếm từng cây nấm: có tất cả 7 cây nấm.",
+    "tier": "free",
+    "source_ref": "Ngân hàng đề Toán HK1 Khối 1 (2026-2027)"
+  },
+  {
+    "subject": "toan",
+    "level": 1,
+    "topic": "Đếm số",
+    "question_type": "mcq",
+    "prompt": "Hình bên dưới có mấy quả bí ngô?",
+    "visual_hint": "🎃 🎃 🎃 🎃 🎃 🎃",
+    "options": [
+      "7",
+      "5",
+      "6"
+    ],
+    "correct_answer": "6",
+    "explanation": "Đếm từng quả bí ngô: có tất cả 6 quả.",
+    "tier": "free",
+    "source_ref": "Ngân hàng đề Toán HK1 Khối 1 (2026-2027)"
+  },
+  {
+    "subject": "toan",
+    "level": 1,
+    "topic": "Đếm số",
+    "question_type": "mcq",
+    "prompt": "Hình bên dưới có mấy ngôi sao?",
+    "visual_hint": "⭐ ⭐ ⭐ ⭐ ⭐",
+    "options": [
+      "4",
+      "5",
+      "6"
+    ],
+    "correct_answer": "5",
+    "explanation": "Đếm lần lượt: có tất cả 5 ngôi sao.",
+    "tier": "free",
+    "source_ref": "Ngân hàng đề Toán HK1 Khối 1 (2026-2027)"
+  },
+  {
+    "subject": "toan",
+    "level": 1,
+    "topic": "Đếm số",
+    "question_type": "mcq",
+    "prompt": "Hình bên dưới có mấy chú chim cánh cụt?",
+    "visual_hint": "🐧 🐧 🐧 🐧 🐧  🐧 🐧 🐧 🐧",
+    "options": [
+      "10",
+      "7",
+      "9"
+    ],
+    "correct_answer": "9",
+    "explanation": "Đếm lần lượt: có tất cả 9 chú chim cánh cụt.",
+    "tier": "free",
+    "source_ref": "Ngân hàng đề Toán HK1 Khối 1 (2026-2027)"
+  },
+  {
+    "subject": "toan",
+    "level": 1,
+    "topic": "Hình học",
+    "question_type": "mcq",
+    "prompt": "Hình bên dưới có mấy hình vuông màu xanh?",
+    "visual_hint": "🟦 🟦 🟦 🟦 🟦",
+    "options": [
+      "4",
+      "5",
+      "6"
+    ],
+    "correct_answer": "5",
+    "explanation": "Đếm từng hình vuông xanh: có 5 hình vuông.",
+    "tier": "free",
+    "source_ref": "Ngân hàng đề Toán HK1 Khối 1 (2026-2027)"
+  },
+  {
+    "subject": "toan",
+    "level": 1,
+    "topic": "Hình học",
+    "question_type": "mcq",
+    "prompt": "Hình bên dưới có mấy hình tròn?",
+    "visual_hint": "🟠 🟠 🟠 🟠",
+    "options": [
+      "4",
+      "6",
+      "5"
+    ],
+    "correct_answer": "4",
+    "explanation": "Đếm từng hình tròn: có 4 hình tròn.",
+    "tier": "free",
+    "source_ref": "Ngân hàng đề Toán HK1 Khối 1 (2026-2027)"
+  },
+  {
+    "subject": "toan",
+    "level": 1,
+    "topic": "Số liền trước - liền sau",
+    "question_type": "mcq",
+    "prompt": "Số liền sau của số 6 là số nào?",
+    "visual_hint": "",
+    "options": [
+      "5",
+      "7",
+      "8"
+    ],
+    "correct_answer": "7",
+    "explanation": "Số liền sau của 6 là 6 + 1 = 7.",
+    "tier": "free",
+    "source_ref": "Ngân hàng đề Toán HK1 Khối 1 (2026-2027)"
+  },
+  {
+    "subject": "toan",
+    "level": 1,
+    "topic": "Số liền trước - liền sau",
+    "question_type": "mcq",
+    "prompt": "Số liền trước của số 9 là số nào?",
+    "visual_hint": "",
+    "options": [
+      "8",
+      "10",
+      "7"
+    ],
+    "correct_answer": "8",
+    "explanation": "Số liền trước của 9 là 9 − 1 = 8.",
+    "tier": "free",
+    "source_ref": "Ngân hàng đề Toán HK1 Khối 1 (2026-2027)"
+  },
+  {
+    "subject": "toan",
+    "level": 1,
+    "topic": "Phép tính phạm vi 10",
+    "question_type": "mcq",
+    "prompt": "Kết quả của phép tính 4 + 3 là:",
+    "visual_hint": "",
+    "options": [
+      "6",
+      "7",
+      "8"
+    ],
+    "correct_answer": "7",
+    "explanation": "4 thêm 3 bằng 7.",
+    "tier": "free",
+    "source_ref": "Ngân hàng đề Toán HK1 Khối 1 (2026-2027)"
+  },
+  {
+    "subject": "toan",
+    "level": 2,
+    "topic": "Xếp số theo thứ tự",
+    "question_type": "mcq",
+    "prompt": "Các số: 5, 0, 7, 4, 3 được xếp theo thứ tự từ bé đến lớn là:",
+    "visual_hint": "",
+    "options": [
+      "0, 3, 5, 7, 4",
+      "0, 3, 4, 5, 7",
+      "3, 4, 0, 5, 7"
+    ],
+    "correct_answer": "0, 3, 4, 5, 7",
+    "explanation": "Thứ tự tăng dần từ bé đến lớn: 0 < 3 < 4 < 5 < 7.",
+    "tier": "free",
+    "source_ref": "Ngân hàng đề Toán HK1 Khối 1 (2026-2027)"
+  },
+  {
+    "subject": "toan",
+    "level": 2,
+    "topic": "Xếp số theo thứ tự",
+    "question_type": "mcq",
+    "prompt": "Các số: 9, 6, 1, 8, 2 được xếp theo thứ tự từ bé đến lớn là:",
+    "visual_hint": "",
+    "options": [
+      "2, 1, 6, 8, 9",
+      "6, 2, 1, 8, 9",
+      "1, 2, 6, 8, 9"
+    ],
+    "correct_answer": "1, 2, 6, 8, 9",
+    "explanation": "Thứ tự tăng dần: 1 < 2 < 6 < 8 < 9.",
+    "tier": "free",
+    "source_ref": "Ngân hàng đề Toán HK1 Khối 1 (2026-2027)"
+  },
+  {
+    "subject": "toan",
+    "level": 2,
+    "topic": "Xếp số theo thứ tự",
+    "question_type": "mcq",
+    "prompt": "Các số: 3, 8, 5, 7, 10 được xếp theo thứ tự từ bé đến lớn là:",
+    "visual_hint": "",
+    "options": [
+      "3, 5, 7, 8, 10",
+      "5, 3, 7, 8, 10",
+      "10, 8, 7, 5, 3"
+    ],
+    "correct_answer": "3, 5, 7, 8, 10",
+    "explanation": "Thứ tự tăng dần: 3 < 5 < 7 < 8 < 10.",
+    "tier": "free",
+    "source_ref": "Ngân hàng đề Toán HK1 Khối 1 (2026-2027)"
+  },
+  {
+    "subject": "toan",
+    "level": 2,
+    "topic": "Xếp số theo thứ tự",
+    "question_type": "mcq",
+    "prompt": "Các số: 0, 4, 9, 1, 6 được xếp theo thứ tự từ lớn đến bé là:",
+    "visual_hint": "",
+    "options": [
+      "9, 6, 4, 1, 0",
+      "0, 1, 4, 6, 9",
+      "9, 4, 6, 1, 0"
+    ],
+    "correct_answer": "9, 6, 4, 1, 0",
+    "explanation": "Thứ tự giảm dần từ lớn đến bé: 9 > 6 > 4 > 1 > 0.",
+    "tier": "free",
+    "source_ref": "Ngân hàng đề Toán HK1 Khối 1 (2026-2027)"
+  },
+  {
+    "subject": "toan",
+    "level": 2,
+    "topic": "Điền số còn thiếu",
+    "question_type": "mcq",
+    "prompt": "Cho phép tính: 7 + … = 10. Số thích hợp điền vào chỗ chấm là:",
+    "visual_hint": "",
+    "options": [
+      "3",
+      "2",
+      "1"
+    ],
+    "correct_answer": "3",
+    "explanation": "7 + 3 = 10 nên số cần điền là 3.",
+    "tier": "free",
+    "source_ref": "Ngân hàng đề Toán HK1 Khối 1 (2026-2027)"
+  },
+  {
+    "subject": "toan",
+    "level": 2,
+    "topic": "Điền số còn thiếu",
+    "question_type": "mcq",
+    "prompt": "Cho phép tính: 7 + … = 9. Số thích hợp điền vào chỗ chấm là:",
+    "visual_hint": "",
+    "options": [
+      "3",
+      "2",
+      "4"
+    ],
+    "correct_answer": "2",
+    "explanation": "7 + 2 = 9 nên số cần điền là 2.",
+    "tier": "free",
+    "source_ref": "Ngân hàng đề Toán HK1 Khối 1 (2026-2027)"
+  },
+  {
+    "subject": "toan",
+    "level": 2,
+    "topic": "Điền số còn thiếu",
+    "question_type": "mcq",
+    "prompt": "Cho phép tính: 4 + … = 10. Số thích hợp điền vào chỗ chấm là:",
+    "visual_hint": "",
+    "options": [
+      "3",
+      "2",
+      "6"
+    ],
+    "correct_answer": "6",
+    "explanation": "4 + 6 = 10 nên số cần điền là 6.",
+    "tier": "free",
+    "source_ref": "Ngân hàng đề Toán HK1 Khối 1 (2026-2027)"
+  },
+  {
+    "subject": "toan",
+    "level": 2,
+    "topic": "Điền số còn thiếu",
+    "question_type": "mcq",
+    "prompt": "Cho phép tính: 6 + … = 9. Số thích hợp điền vào chỗ chấm là:",
+    "visual_hint": "",
+    "options": [
+      "5",
+      "3",
+      "2"
+    ],
+    "correct_answer": "3",
+    "explanation": "6 + 3 = 9 nên số cần điền là 3.",
+    "tier": "free",
+    "source_ref": "Ngân hàng đề Toán HK1 Khối 1 (2026-2027)"
+  },
+  {
+    "subject": "toan",
+    "level": 2,
+    "topic": "Điền số còn thiếu",
+    "question_type": "mcq",
+    "prompt": "Cho phép tính: 2 + … = 10. Số thích hợp điền vào chỗ chấm là:",
+    "visual_hint": "",
+    "options": [
+      "6",
+      "7",
+      "8"
+    ],
+    "correct_answer": "8",
+    "explanation": "2 + 8 = 10 nên số cần điền là 8.",
+    "tier": "free",
+    "source_ref": "Ngân hàng đề Toán HK1 Khối 1 (2026-2027)"
+  },
+  {
+    "subject": "toan",
+    "level": 2,
+    "topic": "Điền số còn thiếu",
+    "question_type": "mcq",
+    "prompt": "Cho phép tính: 7 + … = 7. Số thích hợp điền vào chỗ chấm là:",
+    "visual_hint": "",
+    "options": [
+      "0",
+      "7",
+      "2"
+    ],
+    "correct_answer": "0",
+    "explanation": "Một số cộng với 0 bằng chính nó: 7 + 0 = 7.",
+    "tier": "free",
+    "source_ref": "Ngân hàng đề Toán HK1 Khối 1 (2026-2027)"
+  },
+  {
+    "subject": "toan",
+    "level": 2,
+    "topic": "Điền số còn thiếu",
+    "question_type": "mcq",
+    "prompt": "Cho phép tính: 9 − … = 1. Số thích hợp điền vào chỗ chấm là:",
+    "visual_hint": "",
+    "options": [
+      "6",
+      "7",
+      "8"
+    ],
+    "correct_answer": "8",
+    "explanation": "9 − 8 = 1 nên số cần điền là 8.",
+    "tier": "free",
+    "source_ref": "Ngân hàng đề Toán HK1 Khối 1 (2026-2027)"
+  },
+  {
+    "subject": "toan",
+    "level": 2,
+    "topic": "Điền số còn thiếu",
+    "question_type": "mcq",
+    "prompt": "Cho phép tính: 7 − … = 2. Số thích hợp điền vào chỗ chấm là:",
+    "visual_hint": "",
+    "options": [
+      "3",
+      "5",
+      "4"
+    ],
+    "correct_answer": "5",
+    "explanation": "7 − 5 = 2 nên số cần điền là 5.",
+    "tier": "free",
+    "source_ref": "Ngân hàng đề Toán HK1 Khối 1 (2026-2027)"
+  },
+  {
+    "subject": "toan",
+    "level": 2,
+    "topic": "Điền số còn thiếu",
+    "question_type": "mcq",
+    "prompt": "Cho phép tính: 10 − … = 1. Số thích hợp điền vào chỗ chấm là:",
+    "visual_hint": "",
+    "options": [
+      "8",
+      "0",
+      "9"
+    ],
+    "correct_answer": "9",
+    "explanation": "10 − 9 = 1 nên số cần điền là 9.",
+    "tier": "free",
+    "source_ref": "Ngân hàng đề Toán HK1 Khối 1 (2026-2027)"
+  },
+  {
+    "subject": "toan",
+    "level": 2,
+    "topic": "Điền số còn thiếu",
+    "question_type": "mcq",
+    "prompt": "Cho phép tính: 9 − … = 5. Số thích hợp điền vào chỗ chấm là:",
+    "visual_hint": "",
+    "options": [
+      "5",
+      "4",
+      "6"
+    ],
+    "correct_answer": "4",
+    "explanation": "9 − 4 = 5 nên số cần điền là 4.",
+    "tier": "free",
+    "source_ref": "Ngân hàng đề Toán HK1 Khối 1 (2026-2027)"
+  },
+  {
+    "subject": "toan",
+    "level": 2,
+    "topic": "Điền số còn thiếu",
+    "question_type": "mcq",
+    "prompt": "Cho phép tính: 5 − … = 5. Số thích hợp điền vào chỗ chấm là:",
+    "visual_hint": "",
+    "options": [
+      "3",
+      "5",
+      "0"
+    ],
+    "correct_answer": "0",
+    "explanation": "5 − 0 = 5 nên số cần điền là 0.",
+    "tier": "free",
+    "source_ref": "Ngân hàng đề Toán HK1 Khối 1 (2026-2027)"
+  },
+  {
+    "subject": "toan",
+    "level": 2,
+    "topic": "So sánh",
+    "question_type": "mcq",
+    "prompt": "Dấu thích hợp điền vào chỗ chấm: 4 + 3 … 8",
+    "visual_hint": "",
+    "options": [
+      ">",
+      "<",
+      "="
+    ],
+    "correct_answer": "<",
+    "explanation": "Ta có 4 + 3 = 7. Vì 7 < 8 nên điền dấu <.",
+    "tier": "free",
+    "source_ref": "Ngân hàng đề Toán HK1 Khối 1 (2026-2027)"
+  },
+  {
+    "subject": "toan",
+    "level": 2,
+    "topic": "So sánh",
+    "question_type": "mcq",
+    "prompt": "Dấu thích hợp điền vào chỗ chấm: 9 − 3 … 6",
+    "visual_hint": "",
+    "options": [
+      ">",
+      "<",
+      "="
+    ],
+    "correct_answer": "=",
+    "explanation": "Ta có 9 − 3 = 6. Vì 6 = 6 nên điền dấu =.",
+    "tier": "free",
+    "source_ref": "Ngân hàng đề Toán HK1 Khối 1 (2026-2027)"
+  },
+  {
+    "subject": "toan",
+    "level": 2,
+    "topic": "So sánh",
+    "question_type": "mcq",
+    "prompt": "Dấu thích hợp điền vào chỗ chấm: 5 + 4 … 8",
+    "visual_hint": "",
+    "options": [
+      ">",
+      "<",
+      "="
+    ],
+    "correct_answer": ">",
+    "explanation": "Ta có 5 + 4 = 9. Vì 9 > 8 nên điền dấu >.",
+    "tier": "free",
+    "source_ref": "Ngân hàng đề Toán HK1 Khối 1 (2026-2027)"
+  },
+  {
+    "subject": "toan",
+    "level": 2,
+    "topic": "Điền dấu phép tính",
+    "question_type": "mcq",
+    "prompt": "Dấu phép tính thích hợp điền vào chỗ chấm: 8 … 3 = 5",
+    "visual_hint": "",
+    "options": [
+      "+",
+      "−",
+      "="
+    ],
+    "correct_answer": "−",
+    "explanation": "8 − 3 = 5 nên điền dấu trừ (−).",
+    "tier": "free",
+    "source_ref": "Ngân hàng đề Toán HK1 Khối 1 (2026-2027)"
+  },
+  {
+    "subject": "toan",
+    "level": 2,
+    "topic": "Điền dấu phép tính",
+    "question_type": "mcq",
+    "prompt": "Dấu phép tính thích hợp điền vào chỗ chấm: 6 … 4 = 10",
+    "visual_hint": "",
+    "options": [
+      "+",
+      "−",
+      "="
+    ],
+    "correct_answer": "+",
+    "explanation": "6 + 4 = 10 nên điền dấu cộng (+).",
+    "tier": "free",
+    "source_ref": "Ngân hàng đề Toán HK1 Khối 1 (2026-2027)"
+  },
+  {
+    "subject": "toan",
+    "level": 3,
+    "topic": "Phép tính 2 bước",
+    "question_type": "mcq",
+    "prompt": "Kết quả của phép tính: 3 + 4 + 2 = ?",
+    "visual_hint": "",
+    "options": [
+      "8",
+      "9",
+      "10"
+    ],
+    "correct_answer": "9",
+    "explanation": "Tính từ trái sang phải: 3 + 4 = 7, sau đó 7 + 2 = 9.",
+    "tier": "free",
+    "source_ref": "Ngân hàng đề Toán HK1 Khối 1 (2026-2027)"
+  },
+  {
+    "subject": "toan",
+    "level": 3,
+    "topic": "Phép tính 2 bước",
+    "question_type": "mcq",
+    "prompt": "Kết quả của phép tính: 10 − 4 + 2 = ?",
+    "visual_hint": "",
+    "options": [
+      "8",
+      "4",
+      "6"
+    ],
+    "correct_answer": "8",
+    "explanation": "Tính từ trái sang phải: 10 − 4 = 6, sau đó 6 + 2 = 8.",
+    "tier": "free",
+    "source_ref": "Ngân hàng đề Toán HK1 Khối 1 (2026-2027)"
+  },
+  {
+    "subject": "toan",
+    "level": 3,
+    "topic": "Phép tính 2 bước",
+    "question_type": "mcq",
+    "prompt": "Kết quả của phép tính: 9 − 5 − 2 = ?",
+    "visual_hint": "",
+    "options": [
+      "2",
+      "3",
+      "4"
+    ],
+    "correct_answer": "2",
+    "explanation": "Tính từ trái sang phải: 9 − 5 = 4, sau đó 4 − 2 = 2.",
+    "tier": "free",
+    "source_ref": "Ngân hàng đề Toán HK1 Khối 1 (2026-2027)"
+  },
+  {
+    "subject": "toan",
+    "level": 3,
+    "topic": "Phép tính 2 bước",
+    "question_type": "mcq",
+    "prompt": "Kết quả của phép tính: 5 + 5 − 3 = ?",
+    "visual_hint": "",
+    "options": [
+      "6",
+      "7",
+      "8"
+    ],
+    "correct_answer": "7",
+    "explanation": "Tính từ trái sang phải: 5 + 5 = 10, sau đó 10 − 3 = 7.",
+    "tier": "free",
+    "source_ref": "Ngân hàng đề Toán HK1 Khối 1 (2026-2027)"
+  },
+  {
+    "subject": "toan",
+    "level": 3,
+    "topic": "Phép tính 2 bước",
+    "question_type": "mcq",
+    "prompt": "Kết quả của phép tính: 8 − 3 + 4 = ?",
+    "visual_hint": "",
+    "options": [
+      "9",
+      "8",
+      "10"
+    ],
+    "correct_answer": "9",
+    "explanation": "8 − 3 = 5, rồi 5 + 4 = 9.",
+    "tier": "free",
+    "source_ref": "Ngân hàng đề Toán HK1 Khối 1 (2026-2027)"
+  },
+  {
+    "subject": "toan",
+    "level": 3,
+    "topic": "Tìm số ẩn",
+    "question_type": "mcq",
+    "prompt": "Số thích hợp điền vào ô trống: 2 + □ + 3 = 9",
+    "visual_hint": "",
+    "options": [
+      "3",
+      "4",
+      "5"
+    ],
+    "correct_answer": "4",
+    "explanation": "Ta có 2 + 3 = 5. Để tổng bằng 9 thì ô trống là 9 − 5 = 4.",
+    "tier": "free",
+    "source_ref": "Ngân hàng đề Toán HK1 Khối 1 (2026-2027)"
+  },
+  {
+    "subject": "toan",
+    "level": 3,
+    "topic": "Tìm số ẩn",
+    "question_type": "mcq",
+    "prompt": "Số thích hợp điền vào ô trống: 10 − □ − 2 = 5",
+    "visual_hint": "",
+    "options": [
+      "2",
+      "3",
+      "4"
+    ],
+    "correct_answer": "3",
+    "explanation": "10 − 2 = 8, mà 8 − 3 = 5 nên ô trống là 3.",
+    "tier": "free",
+    "source_ref": "Ngân hàng đề Toán HK1 Khối 1 (2026-2027)"
+  },
+  {
+    "subject": "toan",
+    "level": 3,
+    "topic": "Tìm số ẩn",
+    "question_type": "mcq",
+    "prompt": "Số thích hợp điền vào chỗ chấm: 4 + 5 = 6 + …",
+    "visual_hint": "",
+    "options": [
+      "2",
+      "3",
+      "4"
+    ],
+    "correct_answer": "3",
+    "explanation": "Vế trái 4 + 5 = 9. Vế phải 6 + 3 = 9 nên điền số 3.",
+    "tier": "free",
+    "source_ref": "Ngân hàng đề Toán HK1 Khối 1 (2026-2027)"
+  },
+  {
+    "subject": "toan",
+    "level": 3,
+    "topic": "Tìm số ẩn",
+    "question_type": "mcq",
+    "prompt": "Số thích hợp điền vào chỗ chấm: 10 − 2 = … + 5",
+    "visual_hint": "",
+    "options": [
+      "3",
+      "4",
+      "2"
+    ],
+    "correct_answer": "3",
+    "explanation": "10 − 2 = 8. Ta có 3 + 5 = 8 nên điền số 3.",
+    "tier": "free",
+    "source_ref": "Ngân hàng đề Toán HK1 Khối 1 (2026-2027)"
+  },
+  {
+    "subject": "toan",
+    "level": 3,
+    "topic": "So sánh biểu thức",
+    "question_type": "mcq",
+    "prompt": "So sánh hai biểu thức: 3 + 5 … 10 − 2",
+    "visual_hint": "",
+    "options": [
+      ">",
+      "<",
+      "="
+    ],
+    "correct_answer": "=",
+    "explanation": "3 + 5 = 8 và 10 − 2 = 8, hai vế bằng nhau.",
+    "tier": "free",
+    "source_ref": "Ngân hàng đề Toán HK1 Khối 1 (2026-2027)"
+  },
+  {
+    "subject": "toan",
+    "level": 3,
+    "topic": "So sánh biểu thức",
+    "question_type": "mcq",
+    "prompt": "So sánh hai biểu thức: 9 − 4 … 2 + 4",
+    "visual_hint": "",
+    "options": [
+      ">",
+      "<",
+      "="
+    ],
+    "correct_answer": "<",
+    "explanation": "9 − 4 = 5 còn 2 + 4 = 6. Vì 5 < 6 nên điền dấu <.",
+    "tier": "free",
+    "source_ref": "Ngân hàng đề Toán HK1 Khối 1 (2026-2027)"
+  },
+  {
+    "subject": "toan",
+    "level": 3,
+    "topic": "Đặc điểm dãy số",
+    "question_type": "mcq",
+    "prompt": "Cho dãy số theo quy luật: 0, 2, 4, 6, …, 10. Số cần điền là:",
+    "visual_hint": "",
+    "options": [
+      "7",
+      "8",
+      "9"
+    ],
+    "correct_answer": "8",
+    "explanation": "Dãy số chẵn tăng thêm 2 đơn vị mỗi bước: 6 + 2 = 8.",
+    "tier": "free",
+    "source_ref": "Ngân hàng đề Toán HK1 Khối 1 (2026-2027)"
+  },
+  {
+    "subject": "toan",
+    "level": 3,
+    "topic": "Đặc điểm dãy số",
+    "question_type": "mcq",
+    "prompt": "Cho dãy số theo quy luật: 1, 3, 5, …, 9. Số cần điền là:",
+    "visual_hint": "",
+    "options": [
+      "6",
+      "7",
+      "8"
+    ],
+    "correct_answer": "7",
+    "explanation": "Dãy số lẻ tăng thêm 2 đơn vị mỗi bước: 5 + 2 = 7.",
+    "tier": "free",
+    "source_ref": "Ngân hàng đề Toán HK1 Khối 1 (2026-2027)"
+  },
+  {
+    "subject": "toan",
+    "level": 3,
+    "topic": "Đặc điểm dãy số",
+    "question_type": "mcq",
+    "prompt": "Số lớn nhất có một chữ số là số nào?",
+    "visual_hint": "",
+    "options": [
+      "8",
+      "9",
+      "10"
+    ],
+    "correct_answer": "9",
+    "explanation": "Các số có một chữ số là 0 đến 9, lớn nhất là 9.",
+    "tier": "free",
+    "source_ref": "Ngân hàng đề Toán HK1 Khối 1 (2026-2027)"
+  },
+  {
+    "subject": "toan",
+    "level": 3,
+    "topic": "Đặc điểm dãy số",
+    "question_type": "mcq",
+    "prompt": "Có bao nhiêu số lớn hơn 3 và bé hơn 8?",
+    "visual_hint": "",
+    "options": [
+      "3 số",
+      "4 số",
+      "5 số"
+    ],
+    "correct_answer": "4 số",
+    "explanation": "Các số đó là 4, 5, 6, 7 — có tất cả 4 số.",
+    "tier": "free",
+    "source_ref": "Ngân hàng đề Toán HK1 Khối 1 (2026-2027)"
+  },
+  {
+    "subject": "toan",
+    "level": 3,
+    "topic": "Toán có lời văn",
+    "question_type": "mcq",
+    "prompt": "Trên cành có 6 con chim, bay tới thêm 3 con chim nữa. Phép tính tìm số chim trên cành là:",
+    "visual_hint": "🐦×6  +  🐦×3",
+    "options": [
+      "6 + 3 = 9",
+      "6 − 3 = 3",
+      "9 − 6 = 3"
+    ],
+    "correct_answer": "6 + 3 = 9",
+    "explanation": "Bay tới thêm nghĩa là làm phép cộng: 6 + 3 = 9 con chim.",
+    "tier": "free",
+    "source_ref": "Ngân hàng đề Toán HK1 Khối 1 (2026-2027)"
+  },
+  {
+    "subject": "toan",
+    "level": 3,
+    "topic": "Toán có lời văn",
+    "question_type": "mcq",
+    "prompt": "Lan có 9 quả táo, Lan cho em 4 quả táo. Lan còn lại mấy quả táo?",
+    "visual_hint": "🍎🍎🍎🍎🍎🍎🍎🍎🍎  ➜  −4",
+    "options": [
+      "4 quả",
+      "5 quả",
+      "6 quả"
+    ],
+    "correct_answer": "5 quả",
+    "explanation": "Cho đi làm phép trừ: 9 − 4 = 5 quả táo.",
+    "tier": "free",
+    "source_ref": "Ngân hàng đề Toán HK1 Khối 1 (2026-2027)"
+  },
+  {
+    "subject": "toan",
+    "level": 3,
+    "topic": "Toán có lời văn",
+    "question_type": "mcq",
+    "prompt": "Mẹ mua 5 cái bánh chưng và 4 cái bánh tét. Mẹ mua tất cả mấy cái bánh?",
+    "visual_hint": "",
+    "options": [
+      "8 cái",
+      "9 cái",
+      "10 cái"
+    ],
+    "correct_answer": "9 cái",
+    "explanation": "Tính tất cả làm phép cộng: 5 + 4 = 9 cái bánh.",
+    "tier": "free",
+    "source_ref": "Ngân hàng đề Toán HK1 Khối 1 (2026-2027)"
+  },
+  {
+    "subject": "toan",
+    "level": 3,
+    "topic": "Hình học vận dụng",
+    "question_type": "mcq",
+    "prompt": "Một khối rubik (khối lập phương) có hình dạng các mặt là hình gì?",
+    "visual_hint": "🎲",
+    "options": [
+      "Hình tròn",
+      "Hình tam giác",
+      "Hình vuông"
+    ],
+    "correct_answer": "Hình vuông",
+    "explanation": "Cả 6 mặt của khối lập phương đều là hình vuông.",
+    "tier": "free",
+    "source_ref": "Ngân hàng đề Toán HK1 Khối 1 (2026-2027)"
+  },
+  {
+    "subject": "toan",
+    "level": 3,
+    "topic": "Toán có lời văn",
+    "question_type": "mcq",
+    "prompt": "Bãi cỏ có 10 con bò, có 3 con đi về chuồng. Phép tính tìm số bò còn lại trên bãi cỏ là:",
+    "visual_hint": "🐄×10  ➜  −3",
+    "options": [
+      "10 + 3 = 13",
+      "10 − 3 = 7",
+      "7 + 3 = 10"
+    ],
+    "correct_answer": "10 − 3 = 7",
+    "explanation": "Đi về chuồng bớt đi 3 con: 10 − 3 = 7 con bò.",
+    "tier": "free",
+    "source_ref": "Ngân hàng đề Toán HK1 Khối 1 (2026-2027)"
+  },
+  {
+    "subject": "tieng_viet",
+    "level": 1,
+    "topic": "Điền âm l hay n",
+    "question_type": "mcq",
+    "prompt": "Điền l hay n vào chỗ trống: “cái …ón”",
+    "visual_hint": "",
+    "options": [
+      "l",
+      "n",
+      "m"
+    ],
+    "correct_answer": "n",
+    "explanation": "Từ đúng chính tả là 'cái nón'.",
+    "tier": "free",
+    "source_ref": "Ngân hàng đề Tiếng Việt HK1 Khối 1 (2026-2027)"
+  },
+  {
+    "subject": "tieng_viet",
+    "level": 1,
+    "topic": "Điền âm l hay n",
+    "question_type": "mcq",
+    "prompt": "Điền l hay n vào chỗ trống: “quả …ê”",
+    "visual_hint": "",
+    "options": [
+      "n",
+      "l",
+      "r"
+    ],
+    "correct_answer": "l",
+    "explanation": "Từ đúng chính tả là 'quả lê'.",
+    "tier": "free",
+    "source_ref": "Ngân hàng đề Tiếng Việt HK1 Khối 1 (2026-2027)"
+  },
+  {
+    "subject": "tieng_viet",
+    "level": 1,
+    "topic": "Điền âm c hay k",
+    "question_type": "mcq",
+    "prompt": "Điền c hay k vào chỗ trống: “cây …éo”",
+    "visual_hint": "",
+    "options": [
+      "c",
+      "k",
+      "q"
+    ],
+    "correct_answer": "k",
+    "explanation": "Trước âm e, ê, i ta viết 'k': cây kéo.",
+    "tier": "free",
+    "source_ref": "Ngân hàng đề Tiếng Việt HK1 Khối 1 (2026-2027)"
+  },
+  {
+    "subject": "tieng_viet",
+    "level": 1,
+    "topic": "Điền âm c hay k",
+    "question_type": "mcq",
+    "prompt": "Điền c hay k vào chỗ trống: “con …á”",
+    "visual_hint": "",
+    "options": [
+      "k",
+      "c",
+      "q"
+    ],
+    "correct_answer": "c",
+    "explanation": "Trước âm a ta viết 'c': con cá.",
+    "tier": "free",
+    "source_ref": "Ngân hàng đề Tiếng Việt HK1 Khối 1 (2026-2027)"
+  },
+  {
+    "subject": "tieng_viet",
+    "level": 1,
+    "topic": "Điền âm c hay k",
+    "question_type": "mcq",
+    "prompt": "Điền c hay k vào chỗ trống: “con …iến”",
+    "visual_hint": "",
+    "options": [
+      "c",
+      "k",
+      "g"
+    ],
+    "correct_answer": "k",
+    "explanation": "Trước âm i (iê) ta viết 'k': con kiến.",
+    "tier": "free",
+    "source_ref": "Ngân hàng đề Tiếng Việt HK1 Khối 1 (2026-2027)"
+  },
+  {
+    "subject": "tieng_viet",
+    "level": 1,
+    "topic": "Điền vần iêm hay yêm",
+    "question_type": "mcq",
+    "prompt": "Điền iêm hay yêm vào chỗ trống: “cái … dãi”",
+    "visual_hint": "",
+    "options": [
+      "iêm",
+      "yêm",
+      "êm"
+    ],
+    "correct_answer": "yêm",
+    "explanation": "Không có âm đầu đứng trước nên viết 'yêm': cái yếm dãi.",
+    "tier": "free",
+    "source_ref": "Ngân hàng đề Tiếng Việt HK1 Khối 1 (2026-2027)"
+  },
+  {
+    "subject": "tieng_viet",
+    "level": 1,
+    "topic": "Điền vần iêm hay yêm",
+    "question_type": "mcq",
+    "prompt": "Điền iêm hay yêm vào chỗ trống: “lúa ch…”",
+    "visual_hint": "",
+    "options": [
+      "yêm",
+      "iêm",
+      "êm"
+    ],
+    "correct_answer": "iêm",
+    "explanation": "Có âm đầu ch đứng trước nên viết 'iêm': lúa chiêm.",
+    "tier": "free",
+    "source_ref": "Ngân hàng đề Tiếng Việt HK1 Khối 1 (2026-2027)"
+  },
+  {
+    "subject": "tieng_viet",
+    "level": 1,
+    "topic": "Điền vần ung hay un",
+    "question_type": "mcq",
+    "prompt": "Điền ung hay un vào chỗ trống: “con c… con”",
+    "visual_hint": "",
+    "options": [
+      "ung",
+      "un",
+      "uông"
+    ],
+    "correct_answer": "un",
+    "explanation": "Từ đúng chính tả là 'con cún con' (vần un).",
+    "tier": "free",
+    "source_ref": "Ngân hàng đề Tiếng Việt HK1 Khối 1 (2026-2027)"
+  },
+  {
+    "subject": "tieng_viet",
+    "level": 1,
+    "topic": "Điền vần ung hay un",
+    "question_type": "mcq",
+    "prompt": "Điền ung hay un vào chỗ trống: “tết tr… thu”",
+    "visual_hint": "",
+    "options": [
+      "un",
+      "ung",
+      "uông"
+    ],
+    "correct_answer": "ung",
+    "explanation": "Từ đúng chính tả là 'tết trung thu' (vần ung).",
+    "tier": "free",
+    "source_ref": "Ngân hàng đề Tiếng Việt HK1 Khối 1 (2026-2027)"
+  },
+  {
+    "subject": "tieng_viet",
+    "level": 1,
+    "topic": "Nhận diện âm vần",
+    "question_type": "mcq",
+    "prompt": "Tiếng “bưởi” có chứa vần nào?",
+    "visual_hint": "",
+    "options": [
+      "ươi",
+      "uôi",
+      "ươu"
+    ],
+    "correct_answer": "ươi",
+    "explanation": "Tiếng 'bưởi' gồm âm đầu b và vần 'ươi' + thanh hỏi.",
+    "tier": "free",
+    "source_ref": "Ngân hàng đề Tiếng Việt HK1 Khối 1 (2026-2027)"
+  },
+  {
+    "subject": "tieng_viet",
+    "level": 1,
+    "topic": "Nhận diện âm vần",
+    "question_type": "mcq",
+    "prompt": "Tiếng “chuối” có chứa vần nào?",
+    "visual_hint": "",
+    "options": [
+      "ươi",
+      "uôi",
+      "ôi"
+    ],
+    "correct_answer": "uôi",
+    "explanation": "Tiếng 'chuối' gồm âm đầu ch và vần 'uôi' + thanh sắc.",
+    "tier": "free",
+    "source_ref": "Ngân hàng đề Tiếng Việt HK1 Khối 1 (2026-2027)"
+  },
+  {
+    "subject": "tieng_viet",
+    "level": 1,
+    "topic": "Nhận diện âm vần",
+    "question_type": "mcq",
+    "prompt": "Tiếng “hươu” có chứa vần nào?",
+    "visual_hint": "",
+    "options": [
+      "ươu",
+      "ưu",
+      "uôn"
+    ],
+    "correct_answer": "ươu",
+    "explanation": "Tiếng 'hươu' gồm âm đầu h và vần 'ươu'.",
+    "tier": "free",
+    "source_ref": "Ngân hàng đề Tiếng Việt HK1 Khối 1 (2026-2027)"
+  },
+  {
+    "subject": "tieng_viet",
+    "level": 1,
+    "topic": "Nhận diện âm vần",
+    "question_type": "mcq",
+    "prompt": "Tiếng “trường” có chứa vần nào?",
+    "visual_hint": "",
+    "options": [
+      "ương",
+      "uông",
+      "ươn"
+    ],
+    "correct_answer": "ương",
+    "explanation": "Tiếng 'trường' gồm âm đầu tr và vần 'ương' + thanh huyền.",
+    "tier": "free",
+    "source_ref": "Ngân hàng đề Tiếng Việt HK1 Khối 1 (2026-2027)"
+  },
+  {
+    "subject": "tieng_viet",
+    "level": 1,
+    "topic": "Nhận diện âm vần",
+    "question_type": "mcq",
+    "prompt": "Tiếng “chiêng” có chứa vần nào?",
+    "visual_hint": "",
+    "options": [
+      "iên",
+      "iêng",
+      "ênh"
+    ],
+    "correct_answer": "iêng",
+    "explanation": "Tiếng 'chiêng' gồm âm đầu ch và vần 'iêng'.",
+    "tier": "free",
+    "source_ref": "Ngân hàng đề Tiếng Việt HK1 Khối 1 (2026-2027)"
+  },
+  {
+    "subject": "tieng_viet",
+    "level": 1,
+    "topic": "Chọn từ đúng",
+    "question_type": "mcq",
+    "prompt": "Chọn từ viết đúng chính tả:",
+    "visual_hint": "",
+    "options": [
+      "cô ráo",
+      "cô giáo",
+      "cô dáo"
+    ],
+    "correct_answer": "cô giáo",
+    "explanation": "Từ viết đúng chính tả là 'cô giáo'.",
+    "tier": "free",
+    "source_ref": "Ngân hàng đề Tiếng Việt HK1 Khối 1 (2026-2027)"
+  },
+  {
+    "subject": "tieng_viet",
+    "level": 1,
+    "topic": "Chọn từ đúng",
+    "question_type": "mcq",
+    "prompt": "Chọn từ viết đúng chính tả:",
+    "visual_hint": "",
+    "options": [
+      "giảng bài",
+      "dảng bài",
+      "rảng bài"
+    ],
+    "correct_answer": "giảng bài",
+    "explanation": "Từ viết đúng chính tả là 'giảng bài'.",
+    "tier": "free",
+    "source_ref": "Ngân hàng đề Tiếng Việt HK1 Khối 1 (2026-2027)"
+  },
+  {
+    "subject": "tieng_viet",
+    "level": 1,
+    "topic": "Chọn từ đúng",
+    "question_type": "mcq",
+    "prompt": "Chọn từ viết đúng chính tả:",
+    "visual_hint": "",
+    "options": [
+      "bánh trưng",
+      "bánh chưng",
+      "bánh tưng"
+    ],
+    "correct_answer": "bánh chưng",
+    "explanation": "Từ viết đúng chính tả là 'bánh chưng'.",
+    "tier": "free",
+    "source_ref": "Ngân hàng đề Tiếng Việt HK1 Khối 1 (2026-2027)"
+  },
+  {
+    "subject": "tieng_viet",
+    "level": 1,
+    "topic": "Chọn từ đúng",
+    "question_type": "mcq",
+    "prompt": "Chọn từ viết đúng chính tả:",
+    "visual_hint": "",
+    "options": [
+      "mạng nhện",
+      "mạng nhẹn",
+      "mạng nện"
+    ],
+    "correct_answer": "mạng nhện",
+    "explanation": "Từ viết đúng chính tả là 'mạng nhện'.",
+    "tier": "free",
+    "source_ref": "Ngân hàng đề Tiếng Việt HK1 Khối 1 (2026-2027)"
+  },
+  {
+    "subject": "tieng_viet",
+    "level": 1,
+    "topic": "Chọn từ đúng",
+    "question_type": "mcq",
+    "prompt": "Chọn từ viết đúng chính tả:",
+    "visual_hint": "",
+    "options": [
+      "điểm mười",
+      "điễm mười",
+      "điểm mừi"
+    ],
+    "correct_answer": "điểm mười",
+    "explanation": "Từ viết đúng chính tả là 'điểm mười'.",
+    "tier": "free",
+    "source_ref": "Ngân hàng đề Tiếng Việt HK1 Khối 1 (2026-2027)"
+  },
+  {
+    "subject": "tieng_viet",
+    "level": 1,
+    "topic": "Chọn từ đúng",
+    "question_type": "mcq",
+    "prompt": "Chọn từ viết đúng chính tả:",
+    "visual_hint": "",
+    "options": [
+      "yêu thương",
+      "iêu thương",
+      "yêu thuơng"
+    ],
+    "correct_answer": "yêu thương",
+    "explanation": "Tiếng 'yêu' đứng không có âm đầu viết bằng 'y': yêu thương.",
+    "tier": "free",
+    "source_ref": "Ngân hàng đề Tiếng Việt HK1 Khối 1 (2026-2027)"
+  },
+  {
+    "subject": "tieng_viet",
+    "level": 2,
+    "topic": "Điền g hay gh",
+    "question_type": "mcq",
+    "prompt": "Điền g hay gh vào chỗ trống: “Bé ôm …ối ngủ ngon lành trên …ế đệm.”",
+    "visual_hint": "",
+    "options": [
+      "g — gh",
+      "gh — g",
+      "g — g"
+    ],
+    "correct_answer": "g — gh",
+    "explanation": "Trước ô viết 'g' (gối), trước ê viết 'gh' (ghế).",
+    "tier": "free",
+    "source_ref": "Ngân hàng đề Tiếng Việt HK1 Khối 1 (2026-2027)"
+  },
+  {
+    "subject": "tieng_viet",
+    "level": 2,
+    "topic": "Điền ng hay ngh",
+    "question_type": "mcq",
+    "prompt": "Điền ng hay ngh vào chỗ trống: “…ỉ hè, gia đình bé …a về quê nội chơi.”",
+    "visual_hint": "",
+    "options": [
+      "Ngh — Ng",
+      "Ng — Ngh",
+      "Ngh — Ngh"
+    ],
+    "correct_answer": "Ngh — Ng",
+    "explanation": "Trước i viết 'ngh' (Nghỉ), trước a viết 'ng' (Nga).",
+    "tier": "free",
+    "source_ref": "Ngân hàng đề Tiếng Việt HK1 Khối 1 (2026-2027)"
+  },
+  {
+    "subject": "tieng_viet",
+    "level": 2,
+    "topic": "Điền ng hay ngh",
+    "question_type": "mcq",
+    "prompt": "Điền ng hay ngh vào chỗ trống: “Chúng em ngồi ngay …ắn và lắng tai …e cô giáo giảng bài.”",
+    "visual_hint": "",
+    "options": [
+      "ng — ngh",
+      "ngh — ng",
+      "ng — ng"
+    ],
+    "correct_answer": "ng — ngh",
+    "explanation": "Trước ă viết 'ng' (ngắn), trước e viết 'ngh' (nghe).",
+    "tier": "free",
+    "source_ref": "Ngân hàng đề Tiếng Việt HK1 Khối 1 (2026-2027)"
+  },
+  {
+    "subject": "tieng_viet",
+    "level": 2,
+    "topic": "Điền vần iên hay iêng",
+    "question_type": "mcq",
+    "prompt": "Điền iên hay iêng: “Trong công v…, chú chim ngói ngh… cái mỏ cất tiếng hót líu lo.”",
+    "visual_hint": "",
+    "options": [
+      "iên — iêng",
+      "iêng — iên",
+      "iên — iên"
+    ],
+    "correct_answer": "iên — iêng",
+    "explanation": "Từ đúng là 'công viên' (iên) và 'nghiêng' (iêng).",
+    "tier": "free",
+    "source_ref": "Ngân hàng đề Tiếng Việt HK1 Khối 1 (2026-2027)"
+  },
+  {
+    "subject": "tieng_viet",
+    "level": 2,
+    "topic": "Điền vần ang hay ăng",
+    "question_type": "mcq",
+    "prompt": "Điền ang hay ăng: “Chúng em l… tai nghe cô giáo gi… bài.”",
+    "visual_hint": "",
+    "options": [
+      "ăng — ang",
+      "ang — ăng",
+      "ăng — ăng"
+    ],
+    "correct_answer": "ăng — ang",
+    "explanation": "Từ đúng là 'lắng tai' (ăng) và 'giảng bài' (ang).",
+    "tier": "free",
+    "source_ref": "Ngân hàng đề Tiếng Việt HK1 Khối 1 (2026-2027)"
+  },
+  {
+    "subject": "tieng_viet",
+    "level": 2,
+    "topic": "Điền dấu hỏi hay ngã",
+    "question_type": "mcq",
+    "prompt": "Điền dấu thanh đúng cho câu: “Trời mưa bé đi cân thận kẻo nga.”",
+    "visual_hint": "",
+    "options": [
+      "cẩn — ngã",
+      "cẫn — ngả",
+      "cẩn — ngả"
+    ],
+    "correct_answer": "cẩn — ngã",
+    "explanation": "Viết đúng là 'cẩn thận' (dấu hỏi) và 'ngã' (dấu ngã).",
+    "tier": "free",
+    "source_ref": "Ngân hàng đề Tiếng Việt HK1 Khối 1 (2026-2027)"
+  },
+  {
+    "subject": "tieng_viet",
+    "level": 2,
+    "topic": "Điền dấu hỏi hay ngã",
+    "question_type": "mcq",
+    "prompt": "Điền dấu thanh đúng cho câu: “Giưa trưa, trời nóng bé ngủ mà áo đâm mồ hôi.”",
+    "visual_hint": "",
+    "options": [
+      "Giữa — đẫm",
+      "Giửa — đẩm",
+      "Giữa — đẩm"
+    ],
+    "correct_answer": "Giữa — đẫm",
+    "explanation": "Viết đúng là 'Giữa trưa' (ngã) và 'đẫm mồ hôi' (ngã).",
+    "tier": "free",
+    "source_ref": "Ngân hàng đề Tiếng Việt HK1 Khối 1 (2026-2027)"
+  },
+  {
+    "subject": "tieng_viet",
+    "level": 2,
+    "topic": "Điền dấu hỏi hay ngã",
+    "question_type": "mcq",
+    "prompt": "Điền dấu thanh đúng cho câu: “Trong giờ vẽ, Nghia bị gay bút chì.”",
+    "visual_hint": "",
+    "options": [
+      "Nghĩa — gãy",
+      "Nghỉa — gảy",
+      "Nghĩa — gảy"
+    ],
+    "correct_answer": "Nghĩa — gãy",
+    "explanation": "Viết đúng là 'Nghĩa' (ngã) và 'gãy bút chì' (ngã).",
+    "tier": "free",
+    "source_ref": "Ngân hàng đề Tiếng Việt HK1 Khối 1 (2026-2027)"
+  },
+  {
+    "subject": "tieng_viet",
+    "level": 2,
+    "topic": "Điền dấu hỏi hay ngã",
+    "question_type": "mcq",
+    "prompt": "Điền dấu thanh đúng cho câu: “Cô dặn chúng em phai suy nghi kĩ trước khi làm bài.”",
+    "visual_hint": "",
+    "options": [
+      "phải — nghĩ",
+      "phãi — nghỉ",
+      "phải — nghỉ"
+    ],
+    "correct_answer": "phải — nghĩ",
+    "explanation": "Viết đúng là 'phải' (hỏi) và 'suy nghĩ' (ngã).",
+    "tier": "free",
+    "source_ref": "Ngân hàng đề Tiếng Việt HK1 Khối 1 (2026-2027)"
+  },
+  {
+    "subject": "tieng_viet",
+    "level": 2,
+    "topic": "Điền dấu hỏi hay ngã",
+    "question_type": "mcq",
+    "prompt": "Điền dấu thanh đúng cho câu: “Bà đưa vong ru bé ngu giữa trưa hè.”",
+    "visual_hint": "",
+    "options": [
+      "võng — ngủ",
+      "vỏng — ngũ",
+      "võng — ngũ"
+    ],
+    "correct_answer": "võng — ngủ",
+    "explanation": "Viết đúng là 'võng' (ngã) và 'ngủ' (hỏi).",
+    "tier": "free",
+    "source_ref": "Ngân hàng đề Tiếng Việt HK1 Khối 1 (2026-2027)"
+  },
+  {
+    "subject": "tieng_viet",
+    "level": 2,
+    "topic": "Điền dấu hỏi hay ngã",
+    "question_type": "mcq",
+    "prompt": "Điền dấu thanh đúng cho câu: “Bố em là ca si. Mẹ em cung là ca sĩ.”",
+    "visual_hint": "",
+    "options": [
+      "sĩ — cũng",
+      "sỉ — củng",
+      "sĩ — củng"
+    ],
+    "correct_answer": "sĩ — cũng",
+    "explanation": "Viết đúng là 'ca sĩ' (ngã) và 'cũng' (ngã).",
+    "tier": "free",
+    "source_ref": "Ngân hàng đề Tiếng Việt HK1 Khối 1 (2026-2027)"
+  },
+  {
+    "subject": "tieng_viet",
+    "level": 2,
+    "topic": "Điền dấu hỏi hay ngã",
+    "question_type": "mcq",
+    "prompt": "Điền dấu thanh đúng cho câu: “Một chú bé đang chăn cừu bông gia vờ kêu cứu.”",
+    "visual_hint": "",
+    "options": [
+      "bỗng — giả",
+      "bổng — giã",
+      "bỗng — giã"
+    ],
+    "correct_answer": "bỗng — giả",
+    "explanation": "Viết đúng là 'bỗng' (ngã) và 'giả vờ' (hỏi).",
+    "tier": "free",
+    "source_ref": "Ngân hàng đề Tiếng Việt HK1 Khối 1 (2026-2027)"
+  },
+  {
+    "subject": "tieng_viet",
+    "level": 2,
+    "topic": "Nối cụm từ thành câu",
+    "question_type": "mcq",
+    "prompt": "Nối vế phù hợp cho: “Cái thang cao …”",
+    "visual_hint": "",
+    "options": [
+      "lênh khênh.",
+      "thênh thang.",
+      "lúc sáng tinh mơ."
+    ],
+    "correct_answer": "lênh khênh.",
+    "explanation": "Câu đúng nghĩa là: 'Cái thang cao lênh khênh.'",
+    "tier": "free",
+    "source_ref": "Ngân hàng đề Tiếng Việt HK1 Khối 1 (2026-2027)"
+  },
+  {
+    "subject": "tieng_viet",
+    "level": 2,
+    "topic": "Nối cụm từ thành câu",
+    "question_type": "mcq",
+    "prompt": "Nối vế phù hợp cho: “Cánh đồng lúa rộng …”",
+    "visual_hint": "",
+    "options": [
+      "thênh thang.",
+      "lênh khênh.",
+      "thăm ông bà nội."
+    ],
+    "correct_answer": "thênh thang.",
+    "explanation": "Câu đúng nghĩa là: 'Cánh đồng lúa rộng thênh thang.'",
+    "tier": "free",
+    "source_ref": "Ngân hàng đề Tiếng Việt HK1 Khối 1 (2026-2027)"
+  },
+  {
+    "subject": "tieng_viet",
+    "level": 2,
+    "topic": "Nối cụm từ thành câu",
+    "question_type": "mcq",
+    "prompt": "Nối vế phù hợp cho: “Chú gà trống gáy …”",
+    "visual_hint": "",
+    "options": [
+      "lúc sáng tinh mơ.",
+      "tung bờm.",
+      "thênh thang."
+    ],
+    "correct_answer": "lúc sáng tinh mơ.",
+    "explanation": "Câu đúng nghĩa là: 'Chú gà trống gáy lúc sáng tinh mơ.'",
+    "tier": "free",
+    "source_ref": "Ngân hàng đề Tiếng Việt HK1 Khối 1 (2026-2027)"
+  },
+  {
+    "subject": "tieng_viet",
+    "level": 2,
+    "topic": "Nối cụm từ thành câu",
+    "question_type": "mcq",
+    "prompt": "Nối vế phù hợp cho: “Ngựa phi …”",
+    "visual_hint": "",
+    "options": [
+      "tung bờm.",
+      "luống rau.",
+      "hương thơm lạ."
+    ],
+    "correct_answer": "tung bờm.",
+    "explanation": "Câu đúng nghĩa là: 'Ngựa phi tung bờm.'",
+    "tier": "free",
+    "source_ref": "Ngân hàng đề Tiếng Việt HK1 Khối 1 (2026-2027)"
+  },
+  {
+    "subject": "tieng_viet",
+    "level": 2,
+    "topic": "Nối cụm từ thành câu",
+    "question_type": "mcq",
+    "prompt": "Nối vế phù hợp cho: “Gió đưa …”",
+    "visual_hint": "",
+    "options": [
+      "hương thơm lạ.",
+      "tung bờm.",
+      "du lịch cùng bố mẹ."
+    ],
+    "correct_answer": "hương thơm lạ.",
+    "explanation": "Câu đúng nghĩa là: 'Gió đưa hương thơm lạ.'",
+    "tier": "free",
+    "source_ref": "Ngân hàng đề Tiếng Việt HK1 Khối 1 (2026-2027)"
+  },
+  {
+    "subject": "tieng_viet",
+    "level": 2,
+    "topic": "Đếm tiếng chứa vần",
+    "question_type": "mcq",
+    "prompt": "Trong câu “Cái thang cao lênh khênh.”, có mấy tiếng chứa vần “ênh”?",
+    "visual_hint": "",
+    "options": [
+      "1 tiếng",
+      "2 tiếng",
+      "3 tiếng"
+    ],
+    "correct_answer": "2 tiếng",
+    "explanation": "Có 2 tiếng chứa vần 'ênh' là: 'lênh' và 'khênh'.",
+    "tier": "free",
+    "source_ref": "Ngân hàng đề Tiếng Việt HK1 Khối 1 (2026-2027)"
+  },
+  {
+    "subject": "tieng_viet",
+    "level": 2,
+    "topic": "Đếm tiếng chứa vần",
+    "question_type": "mcq",
+    "prompt": "Trong câu “Tiếng chiêng ngân vang khắp buôn làng.”, có mấy tiếng chứa vần “iêng”?",
+    "visual_hint": "",
+    "options": [
+      "1 tiếng",
+      "2 tiếng",
+      "3 tiếng"
+    ],
+    "correct_answer": "2 tiếng",
+    "explanation": "Có 2 tiếng chứa vần 'iêng' là: 'Tiếng' và 'chiêng'.",
+    "tier": "free",
+    "source_ref": "Ngân hàng đề Tiếng Việt HK1 Khối 1 (2026-2027)"
+  },
+  {
+    "subject": "tieng_viet",
+    "level": 2,
+    "topic": "Điền vần ăn hay ăng",
+    "question_type": "mcq",
+    "prompt": "Điền ăn hay ăng vào chỗ trống: “Bé giữ gìn sách vở ngay ng… và tr… sạch.”",
+    "visual_hint": "",
+    "options": [
+      "ăn — ăng",
+      "ăng — ăn",
+      "ăn — ăn"
+    ],
+    "correct_answer": "ăn — ăng",
+    "explanation": "Từ đúng là 'ngay ngắn' (ăn) và 'trắng sạch' (ăng).",
+    "tier": "free",
+    "source_ref": "Ngân hàng đề Tiếng Việt HK1 Khối 1 (2026-2027)"
+  },
+  {
+    "subject": "tieng_viet",
+    "level": 3,
+    "topic": "Nhận diện vần trong câu",
+    "question_type": "mcq",
+    "prompt": "Câu nào có tiếng chứa vần “ao”?",
+    "visual_hint": "",
+    "options": [
+      "Chiều hè đầy gió.",
+      "Tôi yêu quý thầy cô giáo.",
+      "Mẹ địu bé lên nương."
+    ],
+    "correct_answer": "Tôi yêu quý thầy cô giáo.",
+    "explanation": "Tiếng 'giáo' trong câu có chứa vần 'ao'.",
+    "tier": "free",
+    "source_ref": "Ngân hàng đề Tiếng Việt HK1 Khối 1 (2026-2027)"
+  },
+  {
+    "subject": "tieng_viet",
+    "level": 3,
+    "topic": "Nhận diện vần trong câu",
+    "question_type": "mcq",
+    "prompt": "Câu nào có tiếng chứa vần “ang”?",
+    "visual_hint": "",
+    "options": [
+      "Cô giáo dạy em tính nhẩm.",
+      "Cái thang cao lênh khênh.",
+      "Củ gừng bé hơn củ riềng."
+    ],
+    "correct_answer": "Cái thang cao lênh khênh.",
+    "explanation": "Tiếng 'thang' có chứa vần 'ang'.",
+    "tier": "free",
+    "source_ref": "Ngân hàng đề Tiếng Việt HK1 Khối 1 (2026-2027)"
+  },
+  {
+    "subject": "tieng_viet",
+    "level": 3,
+    "topic": "Nhận diện vần trong câu",
+    "question_type": "mcq",
+    "prompt": "Câu nào KHÔNG có tiếng chứa vần “at”?",
+    "visual_hint": "",
+    "options": [
+      "Rừng già có nhiều gỗ quý.",
+      "Sân trường em có nhiều cây bóng mát.",
+      "Cánh đồng lúa rộng bát ngát."
+    ],
+    "correct_answer": "Rừng già có nhiều gỗ quý.",
+    "explanation": "'mát', 'bát', 'ngát' đều chứa vần 'at'; câu 'Rừng già có nhiều gỗ quý' không có.",
+    "tier": "free",
+    "source_ref": "Ngân hàng đề Tiếng Việt HK1 Khối 1 (2026-2027)"
+  },
+  {
+    "subject": "tieng_viet",
+    "level": 3,
+    "topic": "Nhận diện vần trong câu",
+    "question_type": "mcq",
+    "prompt": "Câu nào KHÔNG có tiếng chứa vần “am”?",
+    "visual_hint": "",
+    "options": [
+      "Buổi sáng bố mẹ em đều đi làm.",
+      "Em kính trọng thầy cô giáo.",
+      "Cây cam nhà bà sai trĩu quả."
+    ],
+    "correct_answer": "Em kính trọng thầy cô giáo.",
+    "explanation": "'làm' và 'cam' chứa vần 'am'; câu 'Em kính trọng thầy cô giáo' không có.",
+    "tier": "free",
+    "source_ref": "Ngân hàng đề Tiếng Việt HK1 Khối 1 (2026-2027)"
+  },
+  {
+    "subject": "tieng_viet",
+    "level": 3,
+    "topic": "Nhận diện vần trong câu",
+    "question_type": "mcq",
+    "prompt": "Câu nào có tiếng chứa vần “ân”?",
+    "visual_hint": "",
+    "options": [
+      "Mẹ em là cô y tá.",
+      "Em đi xem múa lân.",
+      "Mùa đông trời rất lạnh."
+    ],
+    "correct_answer": "Em đi xem múa lân.",
+    "explanation": "Tiếng 'lân' chứa vần 'ân'.",
+    "tier": "free",
+    "source_ref": "Ngân hàng đề Tiếng Việt HK1 Khối 1 (2026-2027)"
+  },
+  {
+    "subject": "tieng_viet",
+    "level": 3,
+    "topic": "Nhận diện vần trong câu",
+    "question_type": "mcq",
+    "prompt": "Câu nào có tiếng chứa vần “anh”?",
+    "visual_hint": "",
+    "options": [
+      "Bà nội ngồi gói bánh chưng.",
+      "Long chơi đá bóng rất giỏi.",
+      "Chim sơn ca hót rất hay."
+    ],
+    "correct_answer": "Bà nội ngồi gói bánh chưng.",
+    "explanation": "Tiếng 'bánh' chứa vần 'anh'.",
+    "tier": "free",
+    "source_ref": "Ngân hàng đề Tiếng Việt HK1 Khối 1 (2026-2027)"
+  },
+  {
+    "subject": "tieng_viet",
+    "level": 3,
+    "topic": "Nhận diện vần trong câu",
+    "question_type": "mcq",
+    "prompt": "Câu nào KHÔNG có tiếng chứa vần “uôi”?",
+    "visual_hint": "",
+    "options": [
+      "Năm nay em sáu tuổi.",
+      "Cây chuối nhà bà đang ra trái.",
+      "Mẹ cho bé Mai đi siêu thị chơi."
+    ],
+    "correct_answer": "Mẹ cho bé Mai đi siêu thị chơi.",
+    "explanation": "'tuổi' và 'chuối' chứa vần 'uôi'; câu còn lại không có.",
+    "tier": "free",
+    "source_ref": "Ngân hàng đề Tiếng Việt HK1 Khối 1 (2026-2027)"
+  },
+  {
+    "subject": "tieng_viet",
+    "level": 3,
+    "topic": "Nhận diện vần trong câu",
+    "question_type": "mcq",
+    "prompt": "Câu nào có tiếng chứa vần “êt”?",
+    "visual_hint": "",
+    "options": [
+      "Tết đến bé thêm một tuổi.",
+      "Ông em rất vui tính.",
+      "Hôm nay trăng sáng quá."
+    ],
+    "correct_answer": "Tết đến bé thêm một tuổi.",
+    "explanation": "Tiếng 'Tết' chứa vần 'êt'.",
+    "tier": "free",
+    "source_ref": "Ngân hàng đề Tiếng Việt HK1 Khối 1 (2026-2027)"
+  },
+  {
+    "subject": "tieng_viet",
+    "level": 3,
+    "topic": "Nhận diện vần trong câu",
+    "question_type": "mcq",
+    "prompt": "Câu nào KHÔNG có tiếng chứa vần “ương”?",
+    "visual_hint": "",
+    "options": [
+      "Con đường này có nhiều cây xanh.",
+      "Tôi yêu quý thầy cô giáo.",
+      "Mẹ địu bé lên nương."
+    ],
+    "correct_answer": "Tôi yêu quý thầy cô giáo.",
+    "explanation": "'đường' và 'nương' chứa vần 'ương'; câu 'Tôi yêu quý thầy cô giáo' không có.",
+    "tier": "free",
+    "source_ref": "Ngân hàng đề Tiếng Việt HK1 Khối 1 (2026-2027)"
+  },
+  {
+    "subject": "tieng_viet",
+    "level": 3,
+    "topic": "Nhận diện vần trong câu",
+    "question_type": "mcq",
+    "prompt": "Câu nào có tiếng chứa vần “ênh”?",
+    "visual_hint": "",
+    "options": [
+      "Cánh đồng lúa chín rộng mênh mông.",
+      "Buổi sáng Lan đi đến trường.",
+      "Tết trung thu có múa lân."
+    ],
+    "correct_answer": "Cánh đồng lúa chín rộng mênh mông.",
+    "explanation": "Tiếng 'mênh' chứa vần 'ênh'.",
+    "tier": "free",
+    "source_ref": "Ngân hàng đề Tiếng Việt HK1 Khối 1 (2026-2027)"
+  },
+  {
+    "subject": "tieng_viet",
+    "level": 3,
+    "topic": "Nhận diện vần trong câu",
+    "question_type": "mcq",
+    "prompt": "Câu nào có tiếng chứa vần “ông”?",
+    "visual_hint": "",
+    "options": [
+      "Nghỉ hè, bé đi tắm biển rất vui.",
+      "Ngày chủ nhật bé đi công viên chơi.",
+      "Con ong đang hút mật."
+    ],
+    "correct_answer": "Ngày chủ nhật bé đi công viên chơi.",
+    "explanation": "Tiếng 'công' chứa vần 'ông'.",
+    "tier": "free",
+    "source_ref": "Ngân hàng đề Tiếng Việt HK1 Khối 1 (2026-2027)"
+  },
+  {
+    "subject": "tieng_viet",
+    "level": 3,
+    "topic": "Sửa lỗi chính tả",
+    "question_type": "mcq",
+    "prompt": "Trong câu “Đàn iến bay lượng trên trời.”, hai chữ viết sai cần sửa lại là:",
+    "visual_hint": "",
+    "options": [
+      "yến — lượn",
+      "yến — lượng",
+      "iến — lượn"
+    ],
+    "correct_answer": "yến — lượn",
+    "explanation": "Viết đúng là: 'Đàn yến bay lượn trên trời.'",
+    "tier": "free",
+    "source_ref": "Ngân hàng đề Tiếng Việt HK1 Khối 1 (2026-2027)"
+  },
+  {
+    "subject": "tieng_viet",
+    "level": 3,
+    "topic": "Sửa lỗi chính tả",
+    "question_type": "mcq",
+    "prompt": "Trong câu “Đàn bò sứa ăn cỏ chên sườn đồi.”, hai chữ viết sai cần sửa lại là:",
+    "visual_hint": "",
+    "options": [
+      "sữa — trên",
+      "sửa — trên",
+      "sữa — chên"
+    ],
+    "correct_answer": "sữa — trên",
+    "explanation": "Viết đúng là: 'Đàn bò sữa ăn cỏ trên sườn đồi.'",
+    "tier": "free",
+    "source_ref": "Ngân hàng đề Tiếng Việt HK1 Khối 1 (2026-2027)"
+  },
+  {
+    "subject": "tieng_viet",
+    "level": 3,
+    "topic": "Sửa lỗi chính tả",
+    "question_type": "mcq",
+    "prompt": "Trong câu “Buổi xáng ngủ dậy và đi đến chường.”, hai chữ viết sai cần sửa lại là:",
+    "visual_hint": "",
+    "options": [
+      "sáng — trường",
+      "xáng — trường",
+      "sáng — chường"
+    ],
+    "correct_answer": "sáng — trường",
+    "explanation": "Viết đúng là: 'Buổi sáng ngủ dậy và đi đến trường.'",
+    "tier": "free",
+    "source_ref": "Ngân hàng đề Tiếng Việt HK1 Khối 1 (2026-2027)"
+  },
+  {
+    "subject": "tieng_viet",
+    "level": 3,
+    "topic": "Sửa lỗi chính tả",
+    "question_type": "mcq",
+    "prompt": "Trong câu “Anh em trong da đình phải iêu thương nhau.”, hai chữ viết sai cần sửa lại là:",
+    "visual_hint": "",
+    "options": [
+      "gia — yêu",
+      "ra — yêu",
+      "gia — iêu"
+    ],
+    "correct_answer": "gia — yêu",
+    "explanation": "Viết đúng là: 'Anh em trong gia đình phải yêu thương nhau.'",
+    "tier": "free",
+    "source_ref": "Ngân hàng đề Tiếng Việt HK1 Khối 1 (2026-2027)"
+  },
+  {
+    "subject": "tieng_viet",
+    "level": 3,
+    "topic": "Sửa lỗi chính tả",
+    "question_type": "mcq",
+    "prompt": "Trong câu “Buổi tối, trúng em vui ka hát.”, hai chữ viết sai cần sửa lại là:",
+    "visual_hint": "",
+    "options": [
+      "chúng — ca",
+      "trúng — ca",
+      "chúng — ka"
+    ],
+    "correct_answer": "chúng — ca",
+    "explanation": "Viết đúng là: 'Buổi tối, chúng em vui ca hát.'",
+    "tier": "free",
+    "source_ref": "Ngân hàng đề Tiếng Việt HK1 Khối 1 (2026-2027)"
+  },
+  {
+    "subject": "tieng_viet",
+    "level": 3,
+    "topic": "Đọc hiểu đoạn văn",
+    "question_type": "mcq",
+    "prompt": "Đọc đoạn văn: “Nhà bà có giàn gấc nhỏ mà thật sai quả. Bà quý giàn gấc, chăm bẵm kĩ lắm.” — Bà chăm bẵm giàn gấc như thế nào?",
+    "visual_hint": "",
+    "options": [
+      "Chăm bẵm kĩ lắm.",
+      "Ít khi tưới nước.",
+      "Không để ý đến giàn gấc."
+    ],
+    "correct_answer": "Chăm bẵm kĩ lắm.",
+    "explanation": "Câu thứ 2 nêu rõ: 'Bà quý giàn gấc, chăm bẵm kĩ lắm.'",
+    "tier": "free",
+    "source_ref": "Ngân hàng đề Tiếng Việt HK1 Khối 1 (2026-2027)"
+  },
+  {
+    "subject": "tieng_viet",
+    "level": 3,
+    "topic": "Đọc hiểu đoạn văn",
+    "question_type": "mcq",
+    "prompt": "Đọc đoạn văn: “Hải và Việt chơi thả diều ở triền đê. Diều no gió bay cao vút.” — Hai bạn Hải và Việt chơi thả diều ở đâu?",
+    "visual_hint": "",
+    "options": [
+      "Ở sân trường.",
+      "Ở triền đê.",
+      "Ở công viên."
+    ],
+    "correct_answer": "Ở triền đê.",
+    "explanation": "Câu đầu nêu rõ: 'Hải và Việt chơi thả diều ở triền đê.'",
+    "tier": "free",
+    "source_ref": "Ngân hàng đề Tiếng Việt HK1 Khối 1 (2026-2027)"
+  },
+  {
+    "subject": "tieng_viet",
+    "level": 3,
+    "topic": "Đọc hiểu đoạn văn",
+    "question_type": "mcq",
+    "prompt": "Đọc đoạn văn: “Để phòng bệnh, chúng ta phải rửa tay trước khi ăn. Cần rửa tay bằng xà phòng với nước sạch.” — Cần rửa tay bằng gì?",
+    "visual_hint": "",
+    "options": [
+      "Bằng nước lạnh thôi.",
+      "Bằng xà phòng với nước sạch.",
+      "Lau bằng giấy khô."
+    ],
+    "correct_answer": "Bằng xà phòng với nước sạch.",
+    "explanation": "Đoạn văn nêu: 'Cần rửa tay bằng xà phòng với nước sạch.'",
+    "tier": "free",
+    "source_ref": "Ngân hàng đề Tiếng Việt HK1 Khối 1 (2026-2027)"
+  },
+  {
+    "subject": "tieng_viet",
+    "level": 3,
+    "topic": "Đọc hiểu đoạn văn",
+    "question_type": "mcq",
+    "prompt": "Đọc đoạn văn: “Thuở bé cá hồi sống ở sông. Lớn lên, cá hồi bơi ra biển để quen dần với nước mặn.” — Lớn lên cá hồi bơi ra đâu?",
+    "visual_hint": "",
+    "options": [
+      "Bơi vào ao nhỏ.",
+      "Bơi ra biển.",
+      "Ở lại trong suối."
+    ],
+    "correct_answer": "Bơi ra biển.",
+    "explanation": "Câu thứ 2 nêu rõ: 'Lớn lên, cá hồi bơi ra biển để quen dần với nước mặn.'",
+    "tier": "free",
+    "source_ref": "Ngân hàng đề Tiếng Việt HK1 Khối 1 (2026-2027)"
+  }
+]

@@ -17,6 +17,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/?cat=numbers&mode=writing", priority: 0.85, changeFrequency: "monthly" as const },
     { path: "/?cat=numbers&mode=bonds", priority: 0.95, changeFrequency: "weekly" as const },
     { path: "/?cat=numbers&mode=guide", priority: 0.8, changeFrequency: "monthly" as const },
+    { path: "/?cat=hk1&mode=toan", priority: 0.95, changeFrequency: "weekly" as const },
+    { path: "/?cat=hk1&mode=tieng_viet", priority: 0.95, changeFrequency: "weekly" as const },
   ];
 
   return routes.map((r) => ({
