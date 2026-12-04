@@ -2,22 +2,38 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Bé Học Toán & Tiếng Việt Lớp 1 - Thẻ 71 đến 80: Nhận Diện & Tách Gộp Số",
+  metadataBase: new URL("https://bevuihocchuvaso.site"),
+  title: {
+    default: "Bé Vui Học Chữ Và Số — Học Chữ Cái 3D, Tập Viết Ô Ly, AI Chấm Bài & Toán Singapore Lớp 1",
+    template: "%s | Bé Vui Học Chữ Và Số",
+  },
   description:
-    "Nền tảng tương tác giúp học sinh và phụ huynh lớp 1 học nhận diện số, tập đếm số lượng, viết đúng chuẩn nét và thành thạo bảng tách gộp số chuẩn Bộ Giáo Dục.",
+    "Nền tảng học liệu số tương tác miễn phí cho trẻ tiền tiểu học và lớp 1: 29 chữ cái 3D phát âm chuẩn, luyện 11 nét cơ bản, bảng viết ô ly, AI chấm và soi nét chữ đẹp, Vở tập viết 48 trang và Toán tách - gộp Singapore CPA.",
   keywords: [
-    "Toán lớp 1",
-    "Tách gộp số",
-    "Tập đếm số lượng",
-    "Chữ số tiểu học",
-    "Tập viết số",
+    "Bé Vui Học Chữ Và Số",
+    "Học chữ cái tiếng Việt 3D",
+    "Bé tập viết chữ lớp 1",
+    "AI chấm bài tập viết",
+    "Vở học sinh chữ đẹp lớp 1",
+    "Toán lớp 1 Singapore CPA",
+    "Tách gộp số lớp 1",
     "Tiền tiểu học",
-    "Bộ thẻ học tiếng Việt toán 1",
+    "Học liệu số Bộ Giáo Dục",
   ],
-  authors: [{ name: "Dự Án Học Liệu Tiếng Việt & Toán Tiểu Học" }],
+  authors: [{ name: "Dự Án Bé Vui Học Chữ Và Số" }],
+  alternates: {
+    canonical: "/",
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
   openGraph: {
-    title: "Bé Học Toán Lớp 1 - Nhận Diện, Tập Đếm & Tách Gộp Số",
-    description: "Học trực quan 10 con số, trò chơi tập đếm, sơ đồ tách gộp số và luyện viết đúng chuẩn.",
+    title: "Bé Vui Học Chữ Và Số — Học Chữ Cái 3D, Tập Viết AI & Toán Singapore Lớp 1",
+    description:
+      "Khám phá 29 chữ cái 3D, bảng viết ô ly chuẩn Bộ GD&ĐT, AI chấm & soi nét bài viết tay và 5 trò chơi Toán tách - gộp Singapore cho bé tiền tiểu học & lớp 1.",
+    url: "https://bevuihocchuvaso.site",
+    siteName: "Bé Vui Học Chữ Và Số",
     type: "website",
     locale: "vi_VN",
   },

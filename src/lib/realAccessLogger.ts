@@ -6,7 +6,14 @@ const DATA_DIR = path.join(process.cwd(), "data");
 const LOGS_FILE = path.join(DATA_DIR, "real_access_logs.json");
 const MASTER_FILE = path.join(DATA_DIR, "analytics_master.json");
 const GEO_CACHE_FILE = path.join(DATA_DIR, "geoip_cache.json");
-const NGINX_LOG_PATH = "/var/log/nginx/access.log";
+const NGINX_DEDICATED_LOG_PATH = "/var/log/nginx/bevuihocchuvaso.access.log";
+const NGINX_FALLBACK_LOG_PATH = "/var/log/nginx/access.log";
+
+function getActiveNginxLogPath(): string | null {
+  if (fs.existsSync(NGINX_DEDICATED_LOG_PATH)) return NGINX_DEDICATED_LOG_PATH;
+  if (fs.existsSync(NGINX_FALLBACK_LOG_PATH)) return NGINX_FALLBACK_LOG_PATH;
+  return null;
+}
 
 // Danh sách IP của Chủ sản phẩm / Kỹ sư (để tự động nhận diện và loại trừ)
 const DEV_IPS = new Set(["115.76.49.85", "115.76.48.73", "127.0.0.1", "::1", "160.250.4.210"]);
@@ -25,6 +32,8 @@ interface MasterAnalyticsData {
   topModules: { name: string; count: number }[];
   topDevices: { name: string; count: number }[];
   timeline: { date: string; visits: number }[];
+  audioPlaysCount?: number;
+  aiGradingCount?: number;
 }
 
 let masterAnalytics: MasterAnalyticsData = {
@@ -153,13 +162,15 @@ function getVietnamDateString(ms: number = Date.now()): string {
   return vnDate.toISOString().split("T")[0];
 }
 
-function mapActionTypeToModule(actionType: RealAccessLog["actionType"]): string {
+function mapActionTypeToModule(actionType: string): string {
   switch (actionType) {
     case "letter_view":
       return "Học Chữ Cái 3D";
     case "stroke_view":
+    case "strokes":
       return "Nét Cơ Bản";
     case "digraph_view":
+    case "digraphs":
       return "Chữ Ghép";
     case "math_game":
       return "Toán Học Singapore";
@@ -167,8 +178,11 @@ function mapActionTypeToModule(actionType: RealAccessLog["actionType"]): string 
       return "Bé Tập Viết Ô Ly";
     case "ai_grader":
       return "AI Chấm & Soi Nét";
+    case "workbook_view":
     case "resource_download":
       return "Học Liệu Số";
+    case "parent_guide":
+      return "Cẩm Nang Phụ Huynh";
     default:
       return "Trang Chủ Ứng Dụng";
   }
@@ -342,6 +356,7 @@ export async function recordRealEvent(params: {
   const { ip, userAgent, actionType, actionName, path: reqPath = "/", isDevClient = false } = params;
 
   const isDev = isDevClient || DEV_IPS.has(ip);
+  const isNewUniqueIp = !isDev && !geoCache[ip] && !inMemoryLogs.some((l) => l.ip === ip);
   const { device, os, browser } = parseUserAgent(userAgent);
   const geo = await lookupGeoIp(ip);
 
@@ -376,6 +391,14 @@ export async function recordRealEvent(params: {
   // Cập nhật Master Thống kê tích lũy nếu không phải Dev
   if (!isDev) {
     masterAnalytics.totalVisits += 1;
+    if (isNewUniqueIp) {
+      masterAnalytics.uniqueIpsCount += 1;
+    }
+    if (actionType === "ai_grader") {
+      masterAnalytics.aiGradingCount = (masterAnalytics.aiGradingCount ?? 0) + 1;
+    } else if (actionType === "letter_view" || actionType === "stroke_view" || actionType === "digraph_view") {
+      masterAnalytics.audioPlaysCount = (masterAnalytics.audioPlaysCount ?? 0) + 1;
+    }
 
     // Cập nhật timeline ngày hôm nay theo múi giờ Việt Nam (UTC+7)
     const todayStr = getVietnamDateString(timestamp);
@@ -448,11 +471,12 @@ export function getRealStats(clientIp?: string) {
     if (!DEV_IPS.has(ip)) activeCount++;
   }
 
-  // Nếu trên server Linux và có Nginx log, kiểm tra thêm IP thực trong đúng 10 phút gần nhất
-  if (fs.existsSync(NGINX_LOG_PATH)) {
+  // Nếu trên server Linux và có Nginx log riêng của bevuihocchuvaso.site, kiểm tra thêm IP thực trong đúng 10 phút gần nhất
+  const activeNginxLogPath = getActiveNginxLogPath();
+  if (activeNginxLogPath) {
     try {
       const buffer = Buffer.alloc(32768);
-      const fd = fs.openSync(NGINX_LOG_PATH, "r");
+      const fd = fs.openSync(activeNginxLogPath, "r");
       const stat = fs.fstatSync(fd);
       const readSize = Math.min(32768, stat.size);
       const readPos = Math.max(0, stat.size - readSize);

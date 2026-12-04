@@ -88,10 +88,25 @@ export default function HomePage() {
   const [currentStroke, setCurrentStroke] = useState<BasicStroke>(strokes[0]);
   const [currentDigraph, setCurrentDigraph] = useState<DigraphData>(digraphs[0]);
 
-  // Khởi tạo trạng thái Chủ web / Dev (Loại trừ thống kê)
+  // Khởi tạo điều hướng từ URL query (?cat=...&mode=...) và trạng thái Chủ web / Dev
   useEffect(() => {
     if (typeof window === "undefined") return;
     const urlParams = new URLSearchParams(window.location.search);
+
+    const catParam = urlParams.get("cat");
+    const modeParam = urlParams.get("mode");
+    if (catParam === "numbers") {
+      setMainCategory("numbers");
+      if (modeParam && ["card", "counting", "writing", "bonds", "guide"].includes(modeParam)) {
+        setNumberMode(modeParam as NumberSubMode);
+      }
+    } else if (catParam === "letters" || modeParam) {
+      setMainCategory("letters");
+      if (modeParam && ["flashcard", "strokes", "digraphs", "writing", "workbook", "grader"].includes(modeParam)) {
+        setLetterMode(modeParam as LetterSubMode);
+      }
+    }
+
     const isLocalhost =
       window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1";
     const hasOwnerParam =
@@ -418,12 +433,73 @@ export default function HomePage() {
           {mainCategory === "letters" && (
             <>
               {letterMode === "flashcard" && (
-                <LetterFlashcardView
-                  currentLetter={currentLetter}
-                  onNextLetter={handleNextLetter}
-                  onPrevLetter={handlePrevLetter}
-                  onGoToWriting={() => setLetterMode("writing")}
-                />
+                <div className="w-full flex flex-col gap-5">
+                  <LetterFlashcardView
+                    currentLetter={currentLetter}
+                    onNextLetter={handleNextLetter}
+                    onPrevLetter={handlePrevLetter}
+                    onGoToWriting={() => setLetterMode("writing")}
+                  />
+
+                  {/* Gợi ý khám phá nhanh các tính năng nổi bật (tăng tỉ lệ trải nghiệm AI & Toán) */}
+                  <div className="w-full max-w-4xl mx-auto">
+                    <div className="flex items-center justify-between gap-2 mb-2.5 px-1">
+                      <span className="text-xs font-extrabold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
+                        <Sparkles className="w-3.5 h-3.5 text-amber-500 shrink-0" />
+                        <span>Khám phá nhanh tính năng nổi bật</span>
+                      </span>
+                    </div>
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          sound.playTone(587.33, 0.08);
+                          setMainCategory("letters");
+                          setLetterMode("grader");
+                        }}
+                        className="min-h-[56px] min-w-0 p-3.5 rounded-2xl bg-gradient-to-br from-rose-50 to-orange-50 hover:from-rose-100 hover:to-orange-100 border border-rose-200/80 text-left flex items-center justify-between gap-3 active:scale-95 transition-all shadow-2xs"
+                      >
+                        <div className="min-w-0">
+                          <p className="text-sm font-black text-rose-800 truncate">✨ AI Chấm &amp; Soi Nét</p>
+                          <p className="text-xs text-rose-700/80 truncate">Chụp vở viết tay, AI nhận xét ngay</p>
+                        </div>
+                        <ArrowRight className="w-4 h-4 text-rose-600 shrink-0" />
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() => {
+                          sound.playTone(523.25, 0.08);
+                          setMainCategory("numbers");
+                          setNumberMode("bonds");
+                        }}
+                        className="min-h-[56px] min-w-0 p-3.5 rounded-2xl bg-gradient-to-br from-blue-50 to-indigo-50 hover:from-blue-100 hover:to-indigo-100 border border-blue-200/80 text-left flex items-center justify-between gap-3 active:scale-95 transition-all shadow-2xs"
+                      >
+                        <div className="min-w-0">
+                          <p className="text-sm font-black text-blue-800 truncate">⚖️ Toán Singapore CPA</p>
+                          <p className="text-xs text-blue-700/80 truncate">5 trò chơi tách - gộp số trực quan</p>
+                        </div>
+                        <ArrowRight className="w-4 h-4 text-blue-600 shrink-0" />
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() => {
+                          sound.playTone(493.88, 0.08);
+                          setMainCategory("letters");
+                          setLetterMode("workbook");
+                        }}
+                        className="min-h-[56px] min-w-0 p-3.5 rounded-2xl bg-gradient-to-br from-emerald-50 to-teal-50 hover:from-emerald-100 hover:to-teal-100 border border-emerald-200/80 text-left flex items-center justify-between gap-3 active:scale-95 transition-all shadow-2xs"
+                      >
+                        <div className="min-w-0">
+                          <p className="text-sm font-black text-emerald-800 truncate">📖 Vở Chữ Đẹp 48 Trang</p>
+                          <p className="text-xs text-emerald-700/80 truncate">Lật cuốn mẫu chữ lớp 1 chuẩn nét</p>
+                        </div>
+                        <ArrowRight className="w-4 h-4 text-emerald-600 shrink-0" />
+                      </button>
+                    </div>
+                  </div>
+                </div>
               )}
 
               {letterMode === "strokes" && (
