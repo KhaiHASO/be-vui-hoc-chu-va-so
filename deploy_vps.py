@@ -1,10 +1,12 @@
+import os
 import paramiko
 import sys
 import time
 
-HOST = "160.250.4.210"
-USER = "root"
-PASS = "Bevuihocchuvaso@@123"
+HOST = os.environ.get("VPS_HOST", "160.250.4.210")
+USER = os.environ.get("VPS_USER", "root")
+SSH_KEY_PATH = os.path.expanduser(os.environ.get("VPS_SSH_KEY", "~/.ssh/id_ed25519"))
+PASS = os.environ.get("VPS_SSH_PASSWORD")  # Tùy chọn qua biến môi trường nếu không dùng SSH key
 REPO_URL = "https://github.com/KhaiHASO/be-vui-hoc-chu-va-so.git"
 APP_DIR = "/var/www/be-vui-hoc-chu-va-so"
 APP_NAME = "be-vui-hoc-chu-va-so"
@@ -40,7 +42,14 @@ def main():
     ssh.set_missing_host_key_policy(paramiko.AutoAddPolicy())
     
     try:
-        ssh.connect(HOST, username=USER, password=PASS, timeout=20)
+        connect_kwargs = {"hostname": HOST, "username": USER, "timeout": 20}
+        if os.path.exists(SSH_KEY_PATH):
+            connect_kwargs["key_filename"] = SSH_KEY_PATH
+        elif PASS:
+            connect_kwargs["password"] = PASS
+        else:
+            connect_kwargs["look_for_keys"] = True
+        ssh.connect(**connect_kwargs)
         print("✓ Đăng nhập SSH thành công vào VPS!")
     except Exception as e:
         print(f"❌ Lỗi kết nối SSH: {e}")

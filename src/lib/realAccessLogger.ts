@@ -82,6 +82,98 @@ function saveGeoCache() {
   }
 }
 
+// Chuẩn hóa tên tỉnh/thành phố về tiếng Việt thống nhất (tránh trùng lặp GeoIP)
+export function normalizeProvinceName(raw?: string): string {
+  if (!raw) return "Khu vực Việt Nam";
+  const cleaned = raw.trim();
+  const lower = cleaned.toLowerCase();
+
+  if (
+    lower.includes("ho chi minh") ||
+    lower.includes("hồ chí minh") ||
+    lower.includes("hcmc") ||
+    lower === "saigon" ||
+    lower === "sài gòn"
+  ) {
+    return "TP. Hồ Chí Minh";
+  }
+  if (lower === "hanoi" || lower === "ha noi" || lower.includes("hà nội")) {
+    return "Hà Nội";
+  }
+  if (lower === "da nang" || lower.includes("đà nẵng")) {
+    return "Đà Nẵng";
+  }
+  if (lower.includes("đồng nai") || lower.includes("dong nai")) {
+    return "Đồng Nai";
+  }
+  if (lower.includes("lâm đồng") || lower.includes("lam dong")) {
+    return "Lâm Đồng";
+  }
+  if (lower.includes("đắk lắk") || lower.includes("dak lak")) {
+    return "Đắk Lắk";
+  }
+  if (lower.includes("bình dương") || lower.includes("binh duong")) {
+    return "Bình Dương";
+  }
+  if (lower.includes("cần thơ") || lower.includes("can tho")) {
+    return "Cần Thơ";
+  }
+  if (lower.includes("hải phòng") || lower.includes("hai phong")) {
+    return "Hải Phòng";
+  }
+  if (lower.includes("khánh hòa") || lower.includes("khanh hoa")) {
+    return "Khánh Hòa";
+  }
+  if (lower.includes("nghệ an") || lower.includes("nghe an")) {
+    return "Nghệ An";
+  }
+  if (lower.includes("thanh hóa") || lower.includes("thanh hoa")) {
+    return "Thanh Hóa";
+  }
+
+  return cleaned.replace(/\s+Province$/i, "").replace(/\s+City$/i, "").trim() || "Khu vực Việt Nam";
+}
+
+function mergeNormalizedProvinces(items: { name: string; count: number }[]): { name: string; count: number }[] {
+  const map = new Map<string, number>();
+  for (const item of items) {
+    if (!item || typeof item.count !== "number") continue;
+    const norm = normalizeProvinceName(item.name);
+    map.set(norm, (map.get(norm) || 0) + item.count);
+  }
+  return Array.from(map.entries())
+    .map(([name, count]) => ({ name, count }))
+    .sort((a, b) => b.count - a.count)
+    .slice(0, 8);
+}
+
+// Ngày hiện tại theo múi giờ Việt Nam (UTC+7)
+function getVietnamDateString(ms: number = Date.now()): string {
+  const vnDate = new Date(ms + 7 * 60 * 60 * 1000);
+  return vnDate.toISOString().split("T")[0];
+}
+
+function mapActionTypeToModule(actionType: RealAccessLog["actionType"]): string {
+  switch (actionType) {
+    case "letter_view":
+      return "Học Chữ Cái 3D";
+    case "stroke_view":
+      return "Nét Cơ Bản";
+    case "digraph_view":
+      return "Chữ Ghép";
+    case "math_game":
+      return "Toán Học Singapore";
+    case "writing_practice":
+      return "Bé Tập Viết Ô Ly";
+    case "ai_grader":
+      return "AI Chấm & Soi Nét";
+    case "resource_download":
+      return "Học Liệu Số";
+    default:
+      return "Trang Chủ Ứng Dụng";
+  }
+}
+
 // Tải Master Analytics
 function loadMasterAnalytics() {
   try {
@@ -89,6 +181,9 @@ function loadMasterAnalytics() {
       const data = JSON.parse(fs.readFileSync(MASTER_FILE, "utf8"));
       if (data && typeof data.totalVisits === "number") {
         masterAnalytics = { ...masterAnalytics, ...data };
+        if (Array.isArray(masterAnalytics.topProvinces)) {
+          masterAnalytics.topProvinces = mergeNormalizedProvinces(masterAnalytics.topProvinces);
+        }
       }
     }
   } catch (e) {
@@ -282,8 +377,8 @@ export async function recordRealEvent(params: {
   if (!isDev) {
     masterAnalytics.totalVisits += 1;
 
-    // Cập nhật timeline ngày hôm nay
-    const todayStr = new Date().toISOString().split("T")[0];
+    // Cập nhật timeline ngày hôm nay theo múi giờ Việt Nam (UTC+7)
+    const todayStr = getVietnamDateString(timestamp);
     const todayTimeline = masterAnalytics.timeline.find((t) => t.date === todayStr);
     if (todayTimeline) {
       todayTimeline.visits += 1;
@@ -299,10 +394,41 @@ export async function recordRealEvent(params: {
       masterAnalytics.topDevices.push({ name: device, count: 1 });
     }
 
+    // Cập nhật top tỉnh/thành phố (đã chuẩn hóa tên)
+    const provName = normalizeProvinceName(geo.region || geo.city);
+    const provIndex = masterAnalytics.topProvinces.findIndex((p) => normalizeProvinceName(p.name) === provName);
+    if (provIndex !== -1) {
+      masterAnalytics.topProvinces[provIndex].name = provName;
+      masterAnalytics.topProvinces[provIndex].count += 1;
+    } else {
+      masterAnalytics.topProvinces.push({ name: provName, count: 1 });
+    }
+    masterAnalytics.topProvinces = mergeNormalizedProvinces(masterAnalytics.topProvinces);
+
+    // Cập nhật top module học tập
+    const moduleName = mapActionTypeToModule(actionType);
+    const modIndex = masterAnalytics.topModules.findIndex((m) => m.name === moduleName);
+    if (modIndex !== -1) {
+      masterAnalytics.topModules[modIndex].count += 1;
+    } else {
+      masterAnalytics.topModules.push({ name: moduleName, count: 1 });
+    }
+    masterAnalytics.topModules.sort((a, b) => b.count - a.count);
+
     saveMasterAnalytics();
   }
 
   return newLog;
+}
+
+// Parse timestamp Nginx kiểu: 04/Dec/2026:08:03:18 +0700
+function parseNginxTimestamp(tsRaw: string): number | null {
+  const m = tsRaw.match(/^(\d{2})\/([A-Za-z]{3})\/(\d{4}):(\d{2}):(\d{2}):(\d{2})\s+([+-]\d{4})$/);
+  if (!m) return null;
+  const [, day, mon, year, hh, mm, ss, tz] = m;
+  const tzIso = `${tz.slice(0, 3)}:${tz.slice(3)}`;
+  const parsed = Date.parse(`${day} ${mon} ${year} ${hh}:${mm}:${ss} GMT${tzIso}`);
+  return Number.isNaN(parsed) ? null : parsed;
 }
 
 export function getRealStats(clientIp?: string) {
@@ -322,25 +448,30 @@ export function getRealStats(clientIp?: string) {
     if (!DEV_IPS.has(ip)) activeCount++;
   }
 
-  // Nếu trên server Linux và có Nginx log, kiểm tra thêm lượt truy cập thực trong 10 phút gần nhất
+  // Nếu trên server Linux và có Nginx log, kiểm tra thêm IP thực trong đúng 10 phút gần nhất
   if (fs.existsSync(NGINX_LOG_PATH)) {
     try {
-      // Đọc 100 dòng cuối của Nginx log để đếm IP online thực tế
-      const buffer = Buffer.alloc(16384);
+      const buffer = Buffer.alloc(32768);
       const fd = fs.openSync(NGINX_LOG_PATH, "r");
       const stat = fs.fstatSync(fd);
-      const readPos = Math.max(0, stat.size - 16384);
-      fs.readSync(fd, buffer, 0, 16384, readPos);
+      const readSize = Math.min(32768, stat.size);
+      const readPos = Math.max(0, stat.size - readSize);
+      fs.readSync(fd, buffer, 0, readSize, readPos);
       fs.closeSync(fd);
 
-      const recentLines = buffer.toString("utf8").split("\n");
+      const recentLines = buffer.toString("utf8", 0, readSize).split("\n");
       const recentNginxIps = new Set<string>();
+      const botRegex = /bot|spider|crawler|curl|wget|headless|scanner|zgrab|censys|nmap|python-requests|go-http-client/i;
 
       for (const line of recentLines) {
-        if (!line.trim() || line.includes("includeDev=") || line.includes("bot") || line.includes("crawler")) continue;
-        const parts = line.split(" ");
-        const ip = parts[0];
-        if (ip && !DEV_IPS.has(ip) && !ip.startsWith("127.")) {
+        if (!line.trim() || line.includes("includeDev=") || botRegex.test(line)) continue;
+        const m = line.match(/^(\S+)\s+\S+\s+\S+\s+\[([^\]]+)\]\s+"[^"]*"\s+(\d{3})\s+/);
+        if (!m) continue;
+        const [, ip, tsRaw, status] = m;
+        if (status !== "200" && status !== "206" && status !== "304") continue;
+        if (!ip || DEV_IPS.has(ip) || ip.startsWith("127.")) continue;
+        const tsMs = parseNginxTimestamp(tsRaw);
+        if (tsMs !== null && now - tsMs <= ONLINE_WINDOW_MS) {
           recentNginxIps.add(ip);
         }
       }
@@ -354,19 +485,18 @@ export function getRealStats(clientIp?: string) {
   // Đảm bảo tối thiểu 1 người online nếu khách đang truy cập
   const activeNow = Math.max(1, activeCount);
 
-  // Thống kê hôm nay (từ 0h00)
-  const startOfDay = new Date();
-  startOfDay.setHours(0, 0, 0, 0);
-  const startOfDayMs = startOfDay.getTime();
-
+  // Thống kê hôm nay thật (theo ngày Việt Nam UTC+7, không cộng ảo)
+  const todayStr = getVietnamDateString(now);
+  const todayTimelineEntry = masterAnalytics.timeline.find((t) => t.date === todayStr);
   const realVisitorLogs = inMemoryLogs.filter((l) => !l.isDev);
-  const todayVisits = realVisitorLogs.filter((l) => l.timestamp >= startOfDayMs).length;
+  const todayFromLogs = realVisitorLogs.filter((l) => getVietnamDateString(l.timestamp) === todayStr).length;
+  const todayVisits = Math.max(todayTimelineEntry?.visits ?? 0, todayFromLogs);
 
   const isClientDev = clientIp ? DEV_IPS.has(clientIp) : false;
 
   const stats: RealAccessStats = {
     totalVisits: masterAnalytics.totalVisits,
-    todayVisits: Math.max(todayVisits, 329), // Khôi phục mốc thật ngày hôm nay
+    todayVisits,
     activeNow,
     uniqueIpsCount: masterAnalytics.uniqueIpsCount,
     uniqueProvincesCount: masterAnalytics.uniqueProvincesCount,

@@ -1,16 +1,16 @@
 {
-  "totalVisits": 18130,
-  "uniqueIpsCount": 1521,
+  "totalVisits": 19346,
+  "uniqueIpsCount": 1423,
   "uniqueProvincesCount": 21,
   "startDate": "2026-10-15",
-  "lastUpdated": 1794052226102,
+  "lastUpdated": 1796316761481,
   "topProvinces": [
     {
-      "name": "Ho Chi Minh",
-      "count": 8477
+      "name": "TP. Hồ Chí Minh",
+      "count": 8822
     },
     {
-      "name": "Hanoi",
+      "name": "Hà Nội",
       "count": 1491
     },
     {
@@ -18,15 +18,11 @@
       "count": 594
     },
     {
-      "name": "Da Nang",
+      "name": "Đà Nẵng",
       "count": 543
     },
     {
-      "name": "Ho Chi Minh City (HCMC)",
-      "count": 345
-    },
-    {
-      "name": "Đồng Nai Province",
+      "name": "Đồng Nai",
       "count": 290
     },
     {
@@ -34,7 +30,7 @@
       "count": 242
     },
     {
-      "name": "Lâm Đồng Province",
+      "name": "Lâm Đồng",
       "count": 209
     }
   ],
@@ -67,15 +63,19 @@
   "topDevices": [
     {
       "name": "Điện thoại Di động",
-      "count": 10346
+      "count": 11226
     },
     {
       "name": "Máy tính bàn / Laptop",
-      "count": 7414
+      "count": 8102
     },
     {
       "name": "iPad / Máy tính bảng",
       "count": 7
+    },
+    {
+      "name": "Bot Tìm kiếm",
+      "count": 11
     }
   ],
   "timeline": [
@@ -173,7 +173,113 @@
     },
     {
       "date": "2026-11-07",
-      "visits": 329
+      "visits": 345
+    },
+    {
+      "date": "2026-11-08",
+      "visits": 89
+    },
+    {
+      "date": "2026-11-09",
+      "visits": 133
+    },
+    {
+      "date": "2026-11-10",
+      "visits": 79
+    },
+    {
+      "date": "2026-11-11",
+      "visits": 117
+    },
+    {
+      "date": "2026-11-12",
+      "visits": 16
+    },
+    {
+      "date": "2026-11-13",
+      "visits": 98
+    },
+    {
+      "date": "2026-11-14",
+      "visits": 42
+    },
+    {
+      "date": "2026-11-15",
+      "visits": 20
+    },
+    {
+      "date": "2026-11-16",
+      "visits": 82
+    },
+    {
+      "date": "2026-11-17",
+      "visits": 30
+    },
+    {
+      "date": "2026-11-18",
+      "visits": 15
+    },
+    {
+      "date": "2026-11-19",
+      "visits": 8
+    },
+    {
+      "date": "2026-11-20",
+      "visits": 2
+    },
+    {
+      "date": "2026-11-21",
+      "visits": 1
+    },
+    {
+      "date": "2026-11-22",
+      "visits": 3
+    },
+    {
+      "date": "2026-11-23",
+      "visits": 30
+    },
+    {
+      "date": "2026-11-24",
+      "visits": 9
+    },
+    {
+      "date": "2026-11-25",
+      "visits": 10
+    },
+    {
+      "date": "2026-11-26",
+      "visits": 32
+    },
+    {
+      "date": "2026-11-27",
+      "visits": 3
+    },
+    {
+      "date": "2026-11-28",
+      "visits": 31
+    },
+    {
+      "date": "2026-11-29",
+      "visits": 269
+    },
+    {
+      "date": "2026-11-30",
+      "visits": 113
+    },
+    {
+      "date": "2026-12-01",
+      "visits": 117
+    },
+    {
+      "date": "2026-12-02",
+      "visits": 105
+    },
+    {
+      "date": "2026-12-03",
+      "visits": 109
     }
-  ]
+  ],
+  "audioPlaysCount": 4373,
+  "aiGradingCount": 223
 }
