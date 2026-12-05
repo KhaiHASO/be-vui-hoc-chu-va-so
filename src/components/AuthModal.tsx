@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import Link from "next/link";
 import { Lock, LogIn, Phone, ShieldCheck, UserPlus, X } from "lucide-react";
 import type { OAuthProvidersStatus, UserProfile } from "@/types/hk1";
 
@@ -32,8 +33,13 @@ export function AuthModal({
   const [error, setError] = useState(initialError);
 
   useEffect(() => {
-    if (initialError) setError(initialError);
-  }, [initialError]);
+    if (!isOpen) return;
+    if (initialError) {
+      setError(initialError);
+    } else {
+      setError("");
+    }
+  }, [isOpen, initialError]);
 
   if (!isOpen) return null;
 
@@ -163,7 +169,7 @@ export function AuthModal({
               }`}
             >
               <UserPlus className="w-4 h-4" />
-              <span>Đăng ký SĐT</span>
+              <span>Đăng ký</span>
             </button>
             <button
               type="button"
@@ -259,6 +265,18 @@ export function AuthModal({
               {loading ? "Đang xử lý..." : tab === "login" ? "Đăng nhập ngay" : "Tạo tài khoản miễn phí"}
             </button>
           </form>
+
+          <p className="mt-4 text-center text-[11px] text-slate-400 leading-relaxed">
+            Bằng việc tiếp tục, bạn đồng ý với{" "}
+            <Link href="/terms" className="text-violet-600 hover:underline font-semibold">
+              Điều khoản sử dụng
+            </Link>{" "}
+            và{" "}
+            <Link href="/privacy" className="text-violet-600 hover:underline font-semibold">
+              Chính sách bảo mật
+            </Link>
+            .
+          </p>
         </div>
       </div>
     </div>

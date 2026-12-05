@@ -369,7 +369,7 @@ export function Hk1ExamCenter({
                   onClick={onOpenAuth}
                   className="min-h-[44px] px-4 py-2 rounded-xl bg-violet-100 hover:bg-violet-200 text-violet-800 text-xs font-black active:scale-95 transition-all"
                 >
-                  Đăng ký / Đăng nhập SĐT
+                  Đăng ký / Đăng nhập
                 </button>
               )}
             </div>
