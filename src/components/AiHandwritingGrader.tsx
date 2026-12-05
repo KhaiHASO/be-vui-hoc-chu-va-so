@@ -1449,7 +1449,7 @@ export function AiHandwritingGrader() {
                     </div>
                     <div className="min-w-0">
                       <div className="text-[10px] font-bold text-violet-600 uppercase tracking-wider flex items-center gap-1.5">
-                        <span>AI Vision OCR đọc nét:</span>
+                        <span>AI nhận diện chữ:</span>
                         {currentBox.confidence !== undefined && currentBox.confidence > 0 && (
                           <span className="bg-emerald-100 text-emerald-800 text-[9px] font-black px-1.5 py-0.2 rounded-full border border-emerald-200">
                             {currentBox.confidence}% tin cậy

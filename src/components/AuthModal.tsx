@@ -76,9 +76,9 @@ export function AuthModal({
           <div className="flex items-center gap-2.5 min-w-0">
             <ShieldCheck className="w-6 h-6 shrink-0" />
             <div className="min-w-0">
-              <h3 className="text-base font-black truncate">Tài Khoản Phụ Huynh &amp; Bé</h3>
+              <h3 className="text-base font-black truncate">Tài Khoản Phụ Huynh</h3>
               <p className="text-xs text-white/85 truncate">
-                Đăng nhập nhanh 1 chạm để lưu điểm &amp; nhận lượt AI chấm bài
+                Lưu tiến độ học &amp; nhận lượt AI chấm chữ
               </p>
             </div>
           </div>
@@ -247,7 +247,7 @@ export function AuthModal({
 
             {tab === "register" && (
               <p className="text-[11px] text-emerald-700 font-semibold bg-emerald-50 px-3 py-2 rounded-xl border border-emerald-200">
-                ✨ Đăng ký xong được tặng ngay <strong>2 lượt AI chấm vở viết</strong>, mở 10 chữ cái đầu &amp; ôn tập HK1 mỗi ngày!
+                ✨ Tặng ngay <strong>2 lượt AI chấm chữ</strong> &amp; ôn tập mỗi ngày.
               </p>
             )}
 

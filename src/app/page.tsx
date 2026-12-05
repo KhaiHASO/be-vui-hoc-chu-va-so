@@ -35,9 +35,7 @@ import { WritingCanvas } from "@/components/WritingCanvas";
 import { NumberBondsInteractive } from "@/components/NumberBondsInteractive";
 import { ParentGuideView } from "@/components/ParentGuideView";
 
-// Component Nhật Ký Truy Cập & Hoạt Động Trực Tuyến
-import { VisitorLogModal } from "@/components/VisitorLogModal";
-import { LiveActivityToast } from "@/components/LiveActivityToast";
+// Component Hỗ trợ HK1 & Tài Khoản
 import { Hk1ExamCenter } from "@/components/Hk1ExamCenter";
 import { AuthModal } from "@/components/AuthModal";
 import { UpgradeModal } from "@/components/UpgradeModal";
@@ -110,33 +108,8 @@ export default function HomePage() {
     refreshEntitlements();
   };
 
-  // Trạng thái Trung Tâm Giám Sát Học Tập & Bộ Lọc Tác Giả
-  const [isVisitorLogOpen, setIsVisitorLogOpen] = useState(false);
+  // Trạng thái loại trừ Dev khi ghi log nền
   const [isOwnerExcluded, setIsOwnerExcluded] = useState(false);
-  const [visitorStats, setVisitorStats] = useState({ activeNow: 2, totalVisits: 18130 });
-
-  // Tải thống kê thực tế từ server
-  useEffect(() => {
-    const fetchStats = async () => {
-      try {
-        const res = await fetch("/api/visitor-logs?includeDev=0", { cache: "no-store" });
-        if (res.ok) {
-          const json = await res.json();
-          if (json.stats) {
-            setVisitorStats({
-              activeNow: json.stats.activeNow,
-              totalVisits: json.stats.totalVisits,
-            });
-          }
-        }
-      } catch {
-        // Im lặng
-      }
-    };
-    fetchStats();
-    const interval = setInterval(fetchStats, 45000); // 45 giây cập nhật 1 lần
-    return () => clearInterval(interval);
-  }, []);
 
   // Phần tử đang được chọn - lưu giữ trạng thái xuyên suốt quá trình chuyển đổi giữa các tab
   const [currentLetter, setCurrentLetter] = useState<LetterCardData>(letters[0]);
@@ -161,12 +134,12 @@ export default function HomePage() {
       window.history.replaceState({}, "", cleanSearch ? `/?${cleanSearch}` : "/");
     } else if (authError) {
       const errorMap: Record<string, string> = {
-        google_not_configured: "Đăng nhập Google chưa được cấu hình Client ID/Secret trong Admin.",
-        facebook_not_configured: "Đăng nhập Facebook chưa được cấu hình App ID/Secret trong Admin.",
-        account_locked: "Tài khoản này đang tạm khóa. Vui lòng liên hệ Quản trị viên.",
+        google_not_configured: "Đăng nhập Google đang tạm bảo trì, vui lòng dùng Số điện thoại.",
+        facebook_not_configured: "Đăng nhập Facebook đang tạm bảo trì, vui lòng dùng Số điện thoại.",
+        account_locked: "Tài khoản này đang tạm khóa. Vui lòng liên hệ hỗ trợ.",
         google_cancelled: "Bạn đã hủy đăng nhập Google.",
         facebook_cancelled: "Bạn đã hủy đăng nhập Facebook.",
-        oauth_state_invalid: "Phiên đăng nhập không hợp lệ, vui lòng thử lại.",
+        oauth_state_invalid: "Phiên đăng nhập chưa hợp lệ, vui lòng thử lại.",
       };
       setAuthErrorMsg(errorMap[authError] || "Đăng nhập không thành công, vui lòng thử lại.");
       setIsAuthOpen(true);
@@ -204,12 +177,7 @@ export default function HomePage() {
     if (shouldExclude) {
       localStorage.setItem("bevuihoc_owner_mode", "true");
     }
-  }, []);
-
-  const handleToggleOwnerExcluded = (val: boolean) => {
-    setIsOwnerExcluded(val);
-    localStorage.setItem("bevuihoc_owner_mode", val ? "true" : "false");
-  };
+  }, [refreshEntitlements]);
 
   // Ghi nhận lượt truy cập của người dùng thực tế (Tự động loại trừ dev & chủ web)
   useEffect(() => {
@@ -224,7 +192,7 @@ export default function HomePage() {
             actionName = "AI Chấm & Soi Nét Bài Viết Lớp 1";
           } else if (letterMode === "workbook") {
             actionType = "workbook_view";
-            actionName = "Xem Vở Học Sinh Chữ Đẹp 1 (Dữ Liệu Huấn Luyện AI)";
+            actionName = "Xem Vở Mẫu Chữ Đẹp (48 Trang)";
           } else if (letterMode === "writing") {
             actionType = "writing_practice";
             actionName = `Bé tập viết chữ "${currentLetter.letter.toLowerCase()}" thường ô ly`;
@@ -247,7 +215,7 @@ export default function HomePage() {
             actionName = `Bé tập đếm con vật tương tác: Số ${currentNumber.number}`;
           } else if (numberMode === "bonds") {
             actionType = "math_game";
-            actionName = `Tách - Gộp Số Singapore CPA: Số ${currentNumber.number}`;
+            actionName = `Tách - Gộp Số: Số ${currentNumber.number}`;
           } else if (numberMode === "guide") {
             actionType = "parent_guide";
             actionName = "Xem Cẩm Nang Góc Ba Mẹ";
@@ -398,10 +366,6 @@ export default function HomePage() {
         digraphs={digraphs}
         currentDigraph={currentDigraph}
         onSelectDigraph={(dg) => setCurrentDigraph(dg)}
-        onOpenVisitorLog={() => setIsVisitorLogOpen(true)}
-        isOwnerExcluded={isOwnerExcluded}
-        activeOnlineCount={visitorStats.activeNow}
-        totalVisitsCount={visitorStats.totalVisits}
         entitlements={entitlements}
         onRequestUpgrade={handleOpenUpgrade}
       />
@@ -432,16 +396,16 @@ export default function HomePage() {
               <div className="flex items-center gap-2">
                 <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200 shrink-0 hidden sm:inline-block">
                   {mainCategory === "hk1"
-                    ? "Ôn Tập Kiểm Tra HK1"
+                    ? "Ôn Thi HK1"
                     : mainCategory === "letters"
-                    ? "Tiếng Việt Tiểu Học"
-                    : "Toán Học Lớp 1"}
+                    ? "Học Chữ"
+                    : "Học Số"}
                 </span>
                 <span className="text-xs font-bold text-violet-600 truncate">
                   {mainCategory === "hk1"
                     ? hk1Mode === "toan"
-                      ? "Môn Toán Lớp 1"
-                      : "Môn Tiếng Việt Lớp 1"
+                      ? "Toán Lớp 1"
+                      : "Tiếng Việt Lớp 1"
                     : mainCategory === "numbers"
                     ? `Số ${currentNumber.number} (${currentNumber.word})`
                     : letterMode === "strokes"
@@ -449,64 +413,44 @@ export default function HomePage() {
                     : letterMode === "digraphs"
                     ? `Âm ${currentDigraph.name} (${currentDigraph.sample})`
                     : letterMode === "grader"
-                    ? "Trí Tuệ Nhân Tạo Lớp 1"
+                    ? "Chấm Bài Thông Minh"
                     : letterMode === "workbook"
-                    ? "Học Liệu & Dữ Liệu Huấn Luyện AI"
+                    ? "Vở Mẫu Lớp 1"
                     : letterMode === "writing"
-                    ? `Chữ "${currentLetter.letter.toLowerCase()}" thường (${currentLetter.name})`
+                    ? `Chữ "${currentLetter.letter.toLowerCase()}" (${currentLetter.name})`
                     : `Chữ ${currentLetter.letter} (${currentLetter.name})`}
                 </span>
               </div>
               <h2 className="text-sm sm:text-base font-black text-slate-800 truncate">
                 {mainCategory === "hk1"
-                  ? "Ôn Tập & Kiểm Tra Cuối Học Kì 1 (3 Mức Độ)"
+                  ? "Ôn Thi Cuối Học Kì 1"
                   : mainCategory === "letters"
                   ? letterMode === "flashcard"
-                    ? "Khám phá thẻ chữ cái 3D"
+                    ? "Thẻ Chữ Cái 3D"
                     : letterMode === "strokes"
-                    ? `Luyện 11 nét viết cơ bản (Nét ${currentStroke.id}/11)`
+                    ? `Luyện 11 Nét Viết (${currentStroke.id}/11)`
                     : letterMode === "digraphs"
-                    ? `14 Vần ghép & Âm đôi (Âm ${currentDigraph.id - 40}/14)`
+                    ? `14 Vần Ghép (${currentDigraph.id - 40}/14)`
                     : letterMode === "writing"
-                    ? `Tập viết chữ thường ô ly: chữ "${currentLetter.letter.toLowerCase()}"`
+                    ? `Tập viết chữ "${currentLetter.letter.toLowerCase()}"`
                     : letterMode === "workbook"
-                    ? "Vở Học Sinh Chữ Đẹp 1 (48 Trang - Dữ Liệu Huấn Luyện AI)"
-                    : "AI Chấm & Nhận Xét Bài Viết Chữ Đẹp"
+                    ? "Vở Mẫu Chữ Đẹp (48 Trang)"
+                    : "AI Chấm Chữ Viết"
                   : numberMode === "card"
-                  ? "Thẻ học số 3D độ nét cao"
+                  ? "Thẻ Học Số 3D"
                   : numberMode === "counting"
-                  ? "Bé tập đếm con vật tương tác"
+                  ? "Bé Tập Đếm"
                   : numberMode === "writing"
-                  ? "Bảng viết số ô ly Dual-Canvas"
+                  ? "Tập Viết Số Ô Ly"
                   : numberMode === "bonds"
-                  ? "5 Hoạt động Tách - Gộp Singapore CPA"
-                  : "Cẩm nang 3 bước dành cho phụ huynh"}
+                  ? "Tách - Gộp Số"
+                  : "Góc Ba Mẹ"}
               </h2>
             </div>
           </div>
 
           {/* Các nút hành động bên phải Header */}
           <div className="flex flex-wrap items-center justify-end gap-2 ml-auto max-w-full">
-            {/* Huy hiệu Nhật Ký & Số người Online uy tín */}
-            <button
-              onClick={() => {
-                sound.playTone(480, 0.05);
-                setIsVisitorLogOpen(true);
-              }}
-              className="min-h-[44px] px-3 py-1.5 rounded-2xl bg-slate-100 hover:bg-slate-200 active:scale-95 text-xs font-bold text-slate-700 border border-slate-200/90 transition-all flex items-center gap-2 shadow-2xs"
-              title="Xem Trung Tâm Phân Tích & Giám Sát Học Tập"
-            >
-              <div className="relative">
-                <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 block" />
-                <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 absolute inset-0 animate-ping opacity-75" />
-              </div>
-              <span className="font-black text-slate-800">{visitorStats.activeNow} Online</span>
-              <span className="text-slate-300 hidden sm:inline">|</span>
-              <span className="text-indigo-700 font-black hidden sm:inline font-mono">
-                {visitorStats.totalVisits.toLocaleString("vi-VN")} Lượt học
-              </span>
-            </button>
-
             {/* Nút Nâng cấp VIP / Tài khoản / Admin Dashboard */}
             {entitlements?.isVip ? (
               <span className="min-h-[44px] px-3 py-1.5 rounded-xl bg-amber-100 text-amber-900 border border-amber-300 text-xs font-black flex items-center gap-1.5">
@@ -620,8 +564,8 @@ export default function HomePage() {
                         className="min-h-[56px] min-w-0 p-3.5 rounded-2xl bg-gradient-to-br from-rose-50 to-orange-50 hover:from-rose-100 hover:to-orange-100 border border-rose-200/80 text-left flex items-center justify-between gap-3 active:scale-95 transition-all shadow-2xs"
                       >
                         <div className="min-w-0">
-                          <p className="text-sm font-black text-rose-800 truncate">✨ AI Chấm &amp; Soi Nét</p>
-                          <p className="text-xs text-rose-700/80 truncate">Chụp vở viết tay, AI nhận xét ngay</p>
+                          <p className="text-sm font-black text-rose-800 truncate">✨ AI Chấm Chữ</p>
+                          <p className="text-xs text-rose-700/80 truncate">Chụp vở, AI nhận xét ngay</p>
                         </div>
                         <ArrowRight className="w-4 h-4 text-rose-600 shrink-0" />
                       </button>
@@ -636,8 +580,8 @@ export default function HomePage() {
                         className="min-h-[56px] min-w-0 p-3.5 rounded-2xl bg-gradient-to-br from-blue-50 to-indigo-50 hover:from-blue-100 hover:to-indigo-100 border border-blue-200/80 text-left flex items-center justify-between gap-3 active:scale-95 transition-all shadow-2xs"
                       >
                         <div className="min-w-0">
-                          <p className="text-sm font-black text-blue-800 truncate">⚖️ Toán Singapore CPA</p>
-                          <p className="text-xs text-blue-700/80 truncate">5 trò chơi tách - gộp số trực quan</p>
+                          <p className="text-sm font-black text-blue-800 truncate">⚖️ Tách - Gộp Số</p>
+                          <p className="text-xs text-blue-700/80 truncate">5 trò chơi toán vui</p>
                         </div>
                         <ArrowRight className="w-4 h-4 text-blue-600 shrink-0" />
                       </button>
@@ -652,8 +596,8 @@ export default function HomePage() {
                         className="min-h-[56px] min-w-0 p-3.5 rounded-2xl bg-gradient-to-br from-emerald-50 to-teal-50 hover:from-emerald-100 hover:to-teal-100 border border-emerald-200/80 text-left flex items-center justify-between gap-3 active:scale-95 transition-all shadow-2xs"
                       >
                         <div className="min-w-0">
-                          <p className="text-sm font-black text-emerald-800 truncate">📖 Vở Chữ Đẹp 48 Trang</p>
-                          <p className="text-xs text-emerald-700/80 truncate">Lật cuốn mẫu chữ lớp 1 chuẩn nét</p>
+                          <p className="text-sm font-black text-emerald-800 truncate">📖 Vở Mẫu 48 Trang</p>
+                          <p className="text-xs text-emerald-700/80 truncate">Lật xem mẫu chữ lớp 1</p>
                         </div>
                         <ArrowRight className="w-4 h-4 text-emerald-600 shrink-0" />
                       </button>
@@ -750,15 +694,7 @@ export default function HomePage() {
         </section>
       </main>
 
-      {/* 3. MODAL NHẬT KÝ TRUY CẬP VÀ THỐNG KÊ HOẠT ĐỘNG */}
-      <VisitorLogModal
-        isOpen={isVisitorLogOpen}
-        onClose={() => setIsVisitorLogOpen(false)}
-        isOwnerExcluded={isOwnerExcluded}
-        onToggleOwnerExcluded={handleToggleOwnerExcluded}
-      />
-
-      {/* 4. MODAL ĐĂNG NHẬP / ĐĂNG KÝ TÀI KHOẢN */}
+      {/* 3. MODAL ĐĂNG NHẬP / ĐĂNG KÝ TÀI KHOẢN */}
       <AuthModal
         isOpen={isAuthOpen}
         reason={upgradeReason}
@@ -775,7 +711,7 @@ export default function HomePage() {
         }}
       />
 
-      {/* 5. MODAL NÂNG CẤP VIP VIETQR & MÃ KÍCH HOẠT */}
+      {/* 4. MODAL NÂNG CẤP VIP VIETQR & MÃ KÍCH HOẠT */}
       <UpgradeModal
         isOpen={isUpgradeOpen}
         reason={upgradeReason}
@@ -786,9 +722,6 @@ export default function HomePage() {
         onRequireLogin={() => setIsAuthOpen(true)}
         onUpgraded={refreshEntitlements}
       />
-
-      {/* 5. TOAST THÔNG BÁO HOẠT ĐỘNG THỜI GIAN THỰC (SOCIAL PROOF) */}
-      <LiveActivityToast onOpenModal={() => setIsVisitorLogOpen(true)} />
     </div>
   );
 }

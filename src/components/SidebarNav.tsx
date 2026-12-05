@@ -110,25 +110,25 @@ export function SidebarNav({
   };
 
   const letterSubItems = [
-    { mode: "flashcard" as LetterSubMode, label: "Thẻ Chữ Cái 3D (29 Chữ)", icon: BookOpen },
-    { mode: "strokes" as LetterSubMode, label: "11 Nét Cơ Bản", icon: Sparkles },
-    { mode: "digraphs" as LetterSubMode, label: "14 Vần Ghép & Âm Đôi", icon: Sparkles },
-    { mode: "writing" as LetterSubMode, label: "Bé Tập Viết Ô Ly", icon: PenTool },
-    { mode: "grader" as LetterSubMode, label: "AI Chấm Bài Viết ⭐", icon: Award },
-    { mode: "workbook" as LetterSubMode, label: "Vở Tập Viết (Dữ Liệu AI)", icon: BookOpen },
+    { mode: "flashcard" as LetterSubMode, label: "Chữ Cái 3D", icon: BookOpen },
+    { mode: "strokes" as LetterSubMode, label: "11 Nét Viết", icon: Sparkles },
+    { mode: "digraphs" as LetterSubMode, label: "Vần Ghép", icon: Sparkles },
+    { mode: "writing" as LetterSubMode, label: "Tập Viết Chữ", icon: PenTool },
+    { mode: "grader" as LetterSubMode, label: "AI Chấm Chữ", icon: Award },
+    { mode: "workbook" as LetterSubMode, label: "Vở Mẫu Chữ Đẹp", icon: BookOpen },
   ];
 
   const numberSubItems = [
-    { mode: "card" as NumberSubMode, label: "Thẻ Học Số 3D", icon: Hash },
-    { mode: "counting" as NumberSubMode, label: "Bé Tập Đếm", icon: Smile },
-    { mode: "writing" as NumberSubMode, label: "Bé Tập Viết Số", icon: PenTool },
-    { mode: "bonds" as NumberSubMode, label: "Tách - Gộp Số (5 Trò)", icon: Calculator },
+    { mode: "card" as NumberSubMode, label: "Thẻ Số 3D", icon: Hash },
+    { mode: "counting" as NumberSubMode, label: "Tập Đếm", icon: Smile },
+    { mode: "writing" as NumberSubMode, label: "Tập Viết Số", icon: PenTool },
+    { mode: "bonds" as NumberSubMode, label: "Tách - Gộp Số", icon: Calculator },
     { mode: "guide" as NumberSubMode, label: "Góc Ba Mẹ", icon: HeartHandshake },
   ];
 
   const hk1SubItems = [
-    { mode: "toan" as Hk1SubMode, label: "Ôn Tập Toán HK1 (3 Mức)", icon: Calculator },
-    { mode: "tieng_viet" as Hk1SubMode, label: "Ôn Tập Tiếng Việt HK1 (3 Mức)", icon: BookOpen },
+    { mode: "toan" as Hk1SubMode, label: "Toán HK1", icon: Calculator },
+    { mode: "tieng_viet" as Hk1SubMode, label: "Tiếng Việt HK1", icon: BookOpen },
   ];
 
   const SidebarContent = (
@@ -146,12 +146,6 @@ export function SidebarNav({
             <p className="text-xs text-amber-400 font-bold tracking-wide uppercase">
               Chữ Và Số Lớp 1
             </p>
-            <div className="flex items-center gap-1.5 mt-1">
-              <span className="text-[10px] font-mono font-bold text-violet-200 bg-violet-950/90 border border-violet-800/80 px-2 py-0.5 rounded-full flex items-center gap-1">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                bevuihocchuvaso.site
-              </span>
-            </div>
           </div>
         </div>
 
@@ -161,41 +155,6 @@ export function SidebarNav({
           className="lg:hidden min-h-[44px] min-w-[44px] p-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800"
         >
           <X className="w-5 h-5" />
-        </button>
-      </div>
-
-      {/* Thẻ Uy Tín: Số người đang học & Nhật Ký Truy Cập */}
-      <div className="px-3 pt-3">
-        <button
-          onClick={() => {
-            sound.playTone(480, 0.05);
-            onOpenVisitorLog?.();
-          }}
-          className="w-full text-left p-2.5 rounded-2xl bg-slate-800/90 hover:bg-slate-750 active:scale-95 border border-slate-700/80 transition-all flex items-center justify-between group shadow-inner"
-          title="Bấm để xem nhật ký truy cập từ các trường tiểu học"
-        >
-          <div className="flex items-center gap-2.5 min-w-0">
-            <div className="relative shrink-0">
-              <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 block" />
-              <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 absolute inset-0 animate-ping opacity-75" />
-            </div>
-            <div className="min-w-0">
-              <div className="text-xs font-black text-white flex items-center gap-1.5">
-                <span>{activeOnlineCount} đang online</span>
-                {isOwnerExcluded && (
-                  <span className="text-[10px] px-1 py-0.2 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 font-bold">
-                    Chủ web
-                  </span>
-                )}
-              </div>
-              <div className="text-[11px] text-slate-400 font-semibold group-hover:text-violet-300 transition-colors truncate">
-                Trung tâm Phân tích &gt;
-              </div>
-            </div>
-          </div>
-          <span className="text-xs font-black text-amber-400 bg-amber-400/10 px-2 py-0.5 rounded-lg border border-amber-400/20 shrink-0 font-mono">
-            {totalVisitsCount > 1000 ? `${(totalVisitsCount / 1000).toFixed(1)}k` : totalVisitsCount}
-          </span>
         </button>
       </div>
 
@@ -246,7 +205,7 @@ export function SidebarNav({
           }`}
         >
           <GraduationCap className="w-4 h-4 shrink-0" />
-          <span>Ôn Tập Cuối HK1 (Mới)</span>
+          <span>Ôn Thi Học Kì 1</span>
         </button>
       </div>
 
@@ -254,10 +213,10 @@ export function SidebarNav({
       <div className="flex-1 overflow-y-auto p-3 space-y-1.5 scrollbar-thin">
         <div className="px-3 py-1.5 text-xs font-bold text-slate-400 uppercase tracking-wider">
           {mainCategory === "letters"
-            ? "Hoạt Động Tiếng Việt"
+            ? "Môn Tiếng Việt"
             : mainCategory === "numbers"
-            ? "Hoạt Động Toán Học"
-            : "Ôn Tập Kiểm Tra HK1"}
+            ? "Môn Toán"
+            : "Ôn Thi Học Kì 1"}
         </div>
 
         {mainCategory === "hk1"
@@ -342,9 +301,9 @@ export function SidebarNav({
         {mainCategory === "hk1" ? (
           <div className="pt-4 border-t border-slate-800/80 px-2">
             <div className="p-3 rounded-2xl bg-slate-800/90 border border-slate-700/80 text-[11px] text-slate-300 space-y-1">
-              <div className="font-black text-amber-300">🎓 Chuẩn Thông Tư 27</div>
+              <div className="font-black text-amber-300">🎓 Luyện Thi Lớp 1</div>
               <p className="text-[11px] text-slate-400 leading-relaxed">
-                120 câu hỏi Toán &amp; Tiếng Việt chia 3 mức độ: Nhận biết, Thông hiểu, Vận dụng &amp; Thi thử tổng hợp.
+                Bài tập Toán &amp; Tiếng Việt chia 3 mức độ từ cơ bản đến nâng cao.
               </p>
             </div>
           </div>
@@ -357,11 +316,11 @@ export function SidebarNav({
                 : letterMode === "digraphs"
                 ? "Chọn Nhanh 14 Vần Ghép:"
                 : letterMode === "writing"
-                ? "Chọn Chữ Thường Tập Viết:"
+                ? "Chọn Chữ Tập Viết:"
                 : letterMode === "workbook"
-                ? "Dữ Liệu Vở 48 Trang:"
+                ? "Vở Mẫu Lớp 1:"
                 : "Chọn Nhanh Chữ Cái:"
-              : "Chọn Nhanh Số Học:"}
+              : "Chọn Nhanh Số:"}
           </div>
 
           {mainCategory === "letters" ? (
@@ -369,10 +328,10 @@ export function SidebarNav({
               <div className="px-2 space-y-1.5">
                 <div className="p-2.5 rounded-xl bg-slate-800/90 border border-slate-700/80 text-[11px] text-slate-300">
                   <div className="font-black text-amber-300 flex items-center gap-1.5 mb-1">
-                    <span>📚 48 Trang Ghim Lồng</span>
+                    <span>📚 Vở Mẫu 48 Trang</span>
                   </div>
                   <p className="text-[10px] text-slate-400 leading-relaxed">
-                    Bao phủ trọn vẹn 35 tuần học Lớp 1. Nguồn Ground Truth huấn luyện AI bóc tách vi sai nét mực.
+                    48 trang vở mẫu tập viết chuẩn Lớp 1 theo 35 tuần học.
                   </p>
                 </div>
               </div>
@@ -545,24 +504,19 @@ export function SidebarNav({
 
         <div className="flex items-center gap-1.5">
           <button
-            onClick={() => {
-              sound.playTone(480, 0.05);
-              onOpenVisitorLog?.();
-            }}
-            className="min-h-[40px] px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-95 text-xs font-bold text-emerald-400 border border-slate-700 flex items-center gap-1.5"
-            title="Xem Trung Tâm Phân Tích & Giám Sát Học Tập"
+            onClick={() => onSelectMainCategory(mainCategory === "hk1" ? "letters" : "hk1")}
+            className={`min-h-[40px] px-2.5 py-1.5 rounded-xl text-xs font-bold border active:scale-95 ${
+              mainCategory === "hk1"
+                ? "bg-amber-400 text-slate-950 border-amber-300"
+                : "bg-slate-800 hover:bg-slate-700 text-amber-300 border-slate-700"
+            }`}
           >
-            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-            <span className="hidden sm:inline">Online:</span>
-            <span>{activeOnlineCount}</span>
-            <span className="text-[10px] text-amber-300 font-mono">
-              ({totalVisitsCount > 1000 ? `${(totalVisitsCount / 1000).toFixed(1)}k` : totalVisitsCount})
-            </span>
+            🎓 HK1
           </button>
 
           <button
             onClick={() => onSelectMainCategory(mainCategory === "letters" ? "numbers" : "letters")}
-            className="min-h-[40px] px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-amber-400 border border-slate-700 active:scale-95"
+            className="min-h-[40px] px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-white border border-slate-700 active:scale-95"
           >
             {mainCategory === "letters" ? "🔢 Học Số" : "🅰️ Học Chữ"}
           </button>

@@ -181,9 +181,9 @@ export function UpgradeModal({
               <Crown className="w-6 h-6 text-yellow-100" />
             </div>
             <div className="min-w-0">
-              <h2 className="text-lg sm:text-xl font-black truncate">Nâng Cấp Tài Khoản VIP — Bé Học Toàn Diện</h2>
+              <h2 className="text-lg sm:text-xl font-black truncate">Nâng Cấp Tài Khoản VIP</h2>
               <p className="text-xs sm:text-sm text-white/90 truncate">
-                {reason || "Mở khóa trọn bộ 29 chữ cái, đề thi HK1 3 mức độ, Vở 48 trang & 100 lượt AI chấm bài"}
+                {reason || "Mở trọn bộ chữ, số, đề thi HK1 & AI chấm chữ"}
               </p>
             </div>
           </div>
@@ -318,10 +318,10 @@ export function UpgradeModal({
                   <div className="py-8 text-center space-y-2">
                     <QrCode className="w-12 h-12 text-slate-400 mx-auto" />
                     <p className="text-xs font-bold text-slate-600">
-                      Quản trị viên chưa cấu hình số tài khoản VietQR.
+                      Hiện chưa có mã QR thanh toán tự động.
                     </p>
                     <p className="text-xs text-slate-500">
-                      Vui lòng bấm &quot;Tôi đã chuyển khoản&quot; hoặc liên hệ Zalo {bankSnapshot.support_zalo || "Admin"} kèm mã đơn{" "}
+                      Vui lòng bấm &quot;Tôi đã chuyển khoản&quot; hoặc liên hệ Zalo {bankSnapshot.support_zalo || "Hỗ trợ"} kèm mã đơn{" "}
                       <strong>{activeOrder.order_code}</strong>.
                     </p>
                   </div>
@@ -345,7 +345,7 @@ export function UpgradeModal({
                     {activeOrder.status === "paid"
                       ? "✓ Đã thanh toán"
                       : activeOrder.status === "waiting_confirm"
-                      ? "⏳ Chờ Admin xác nhận"
+                      ? "⏳ Đang chờ xác nhận"
                       : "Chờ chuyển khoản"}
                   </span>
                 </div>
@@ -408,7 +408,7 @@ export function UpgradeModal({
                       className="flex-1 min-h-[48px] px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 disabled:opacity-60 text-white text-sm font-black active:scale-95 transition-all"
                     >
                       {activeOrder.status === "waiting_confirm"
-                        ? "Đã báo chuyển khoản — Admin đang duyệt..."
+                        ? "Đã báo chuyển khoản — Đang xác nhận..."
                         : confirming
                         ? "Đang gửi xác nhận..."
                         : "✓ Tôi đã chuyển khoản xong"}
@@ -425,7 +425,7 @@ export function UpgradeModal({
 
                 <p className="text-[11px] text-slate-500 flex items-center gap-1.5">
                   <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
-                  <span>Hệ thống tự động kích hoạt trong 5 giây qua Webhook hoặc Admin duyệt nhanh qua Zalo.</span>
+                  <span>Tài khoản sẽ được kích hoạt tự động sau khi xác nhận giao dịch hoặc hỗ trợ nhanh qua Zalo.</span>
                 </p>
               </div>
             </div>

@@ -115,28 +115,23 @@ export function WorkbookTrainingView({
             <div className="flex flex-wrap items-center gap-2">
               <span className="text-xs font-black uppercase tracking-wider px-3 py-1 rounded-full bg-violet-500/30 text-violet-200 border border-violet-400/40 flex items-center gap-1.5">
                 <Sparkles className="w-3.5 h-3.5 text-amber-300" />
-                Dữ Liệu Huấn Luyện AI • Ground Truth Sư Phạm
+                Vở Luyện Viết Chuẩn Lớp 1
               </span>
               <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
-                48 Trang Chuẩn Khổ Dọc
+                48 Trang Mẫu Chữ
               </span>
               <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30">
-                311 Vector Nét Đỏ #dc2626
+                Lộ Trình 35 Tuần Học
               </span>
             </div>
 
             <h1 className="text-xl sm:text-2xl lg:text-3xl font-black tracking-tight text-white flex items-center gap-2.5">
               <span>📚 Vở Học Sinh Chữ Đẹp 1</span>
-              <span className="text-xs sm:text-sm font-bold text-violet-300 font-mono bg-violet-950/80 px-2.5 py-1 rounded-xl border border-violet-700/60">
-                Bản Điện Tử 48 Trang
-              </span>
             </h1>
 
             <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              Tập hợp toàn bộ 48 trang sách chuẩn mực từ giáo trình thực nghiệm của cô giáo{" "}
-              <strong className="text-amber-300">Nguyễn Thị Phương Anh</strong>. Đây là bộ dữ liệu
-              nguyên bản (Ground Truth) dùng để huấn luyện mô hình Thị giác máy tính AI chấm nét chữ
-              viết tay, căn chỉnh 4 dòng kẻ ô ly và đối sánh độ cong, độ rộng vi sai từng nét mực.
+              Trọn bộ 48 trang mẫu chữ chuẩn của cô giáo{" "}
+              <strong className="text-amber-300">Nguyễn Thị Phương Anh</strong> giúp bé quan sát dòng kẻ ô ly và luyện viết chữ đẹp tại nhà.
             </p>
           </div>
 
@@ -149,21 +144,21 @@ export function WorkbookTrainingView({
                 target="_blank"
                 rel="noopener noreferrer"
                 className="min-h-[44px] px-4 py-2.5 rounded-2xl bg-slate-800 hover:bg-slate-700 active:scale-95 text-xs sm:text-sm font-bold text-white border border-slate-700 transition-all flex items-center gap-2 shadow-sm"
-                title="Tải toàn bộ file PDF gốc 48 trang (22 MB)"
+                title="Tải file PDF in tập viết (48 trang)"
               >
                 <Download className="w-4 h-4 text-amber-400" />
-                <span>Tải PDF Gốc (22 MB)</span>
+                <span>Tải PDF In Tập Viết</span>
               </a>
             ) : (
               <button
                 type="button"
                 onClick={() =>
-                  onRequestUpgrade?.("Tài khoản VIP được mở trọn 48 trang Vở Chữ Đẹp & tải file PDF gốc 22MB để in cho bé!")
+                  onRequestUpgrade?.("Tài khoản VIP được mở trọn 48 trang Vở Chữ Đẹp & tải file PDF để in cho bé!")
                 }
                 className="min-h-[44px] px-4 py-2.5 rounded-2xl bg-amber-500/20 hover:bg-amber-500/30 active:scale-95 text-xs sm:text-sm font-bold text-amber-200 border border-amber-400/40 transition-all flex items-center gap-2 shadow-sm"
               >
                 <Lock className="w-4 h-4 text-amber-300" />
-                <span>Tải PDF Gốc (VIP)</span>
+                <span>Tải PDF (VIP)</span>
               </button>
             )}
 
@@ -172,7 +167,7 @@ export function WorkbookTrainingView({
               className="min-h-[44px] px-4 py-2.5 rounded-2xl bg-linear-to-r from-violet-600 to-indigo-600 hover:from-violet-500 hover:to-indigo-500 active:scale-95 text-xs sm:text-sm font-black text-white shadow-md transition-all flex items-center gap-2"
             >
               <Award className="w-4 h-4 text-yellow-300" />
-              <span>Thử AI Chấm Bài ⭐</span>
+              <span>AI Chấm Chữ</span>
             </button>
           </div>
         </div>
@@ -399,7 +394,7 @@ export function WorkbookTrainingView({
 
                 {currentPage.isGroundTruthHighlight && (
                   <span className="text-xs font-black px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-900 shadow-2xs flex items-center gap-1">
-                    ⭐ AI Ground Truth Vàng
+                    ⭐ Bài Trọng Tâm
                   </span>
                 )}
               </div>
@@ -428,36 +423,21 @@ export function WorkbookTrainingView({
                 </div>
               </div>
 
-              {/* Vai trò trong Huấn Luyện AI */}
-              <div className="p-3.5 rounded-2xl bg-linear-to-r from-violet-50 to-indigo-50 border border-violet-200/70 space-y-1.5">
-                <div className="flex items-center gap-1.5 text-xs font-black text-violet-900">
-                  <Sparkles className="w-4 h-4 text-violet-600" />
-                  <span>Vai Trò Trong Huấn Luyện Thị Giác Máy Tính AI:</span>
-                </div>
-                <p className="text-xs text-slate-700 leading-relaxed font-medium">
-                  {currentPage.aiRole}
-                </p>
-              </div>
-
-              {/* Góc Bàn Bạc Sư Phạm Cùng Phụ Huynh */}
+              {/* Hướng dẫn luyện viết cho phụ huynh */}
               <div className="p-3.5 rounded-2xl bg-amber-50/70 border border-amber-200/70 space-y-1.5">
                 <div className="flex items-center gap-1.5 text-xs font-black text-amber-900">
                   <BookOpen className="w-4 h-4 text-amber-600" />
-                  <span>Góc Bàn Bạc Sư Phạm (Cô Giáo Nguyễn Thị Phương Anh):</span>
+                  <span>Hướng Dẫn Sư Phạm (Cô Nguyễn Thị Phương Anh):</span>
                 </div>
                 <p className="text-xs text-slate-700 leading-relaxed font-medium">
                   {currentPage.pedagogicalNote}
                 </p>
               </div>
 
-              {/* Mẫu Vector Chữ Đỏ Chuẩn Mực (#dc2626) liên quan */}
               {currentPage.relatedMasters.length > 0 && (
                 <div className="space-y-2 pt-2 border-t border-slate-100">
                   <div className="text-xs font-bold text-slate-600 flex items-center justify-between">
-                    <span>Mẫu Vector Chữ Đỏ Đối Soát (#dc2626):</span>
-                    <span className="text-[10px] text-violet-600 font-bold">
-                      {currentPage.relatedMasters.length} mẫu có sẵn
-                    </span>
+                    <span>Chữ mẫu luyện tập trong trang:</span>
                   </div>
                   <div className="flex flex-wrap gap-2">
                     {currentPage.relatedMasters.map((m, idx) => (
@@ -613,10 +593,9 @@ export function WorkbookTrainingView({
                       P.{page.pageNumber}
                     </span>
 
-                    {/* Badge Ground Truth Vàng */}
                     {page.isGroundTruthHighlight && (
                       <span className="absolute top-2 right-2 px-1.5 py-0.5 rounded-lg bg-amber-400 text-slate-900 font-bold text-[9px] shadow-xs">
-                        ⭐ AI Gold
+                        ⭐ Trọng tâm
                       </span>
                     )}
                   </div>
@@ -639,7 +618,7 @@ export function WorkbookTrainingView({
         </div>
       )}
 
-      {/* 4. KHU VỰC BÀN BẠC SƯ PHẠM & CƠ SỞ KHOA HỌC DỮ LIỆU */}
+      {/* 4. HƯỚNG DẪN ĐỒNG HÀNH CÙNG BÉ */}
       <div className="p-5 sm:p-6 rounded-3xl bg-white border border-slate-200/90 shadow-xs space-y-4">
         <div className="flex items-center gap-2.5">
           <div className="w-9 h-9 rounded-2xl bg-amber-100 text-amber-800 flex items-center justify-center font-black">
@@ -647,10 +626,10 @@ export function WorkbookTrainingView({
           </div>
           <div>
             <h3 className="text-base sm:text-lg font-black text-slate-900">
-              Cơ Sở Khoa Học & Mối Liên Kết Giữa Sách In Và Trí Tuệ Nhân Tạo
+              3 Bước Luyện Chữ Đẹp Hiệu Quả Cho Bé Lớp 1
             </h3>
             <p className="text-xs text-slate-500">
-              Giải thích vì sao Vở Học Sinh Chữ Đẹp 1 là trái tim của hệ thống công nghệ
+              Kết hợp tập viết trên vở giấy và AI chấm bài
             </p>
           </div>
         </div>
@@ -661,11 +640,10 @@ export function WorkbookTrainingView({
               <span className="w-5 h-5 rounded-full bg-violet-600 text-white flex items-center justify-center text-[10px]">
                 1
               </span>
-              <span>Sách In & Vở Viết Tay Thật</span>
+              <span>Xem Mẫu &amp; Viết Vở Giấy</span>
             </div>
             <p className="text-xs text-slate-600 leading-relaxed">
-              Trẻ em lớp Một bắt buộc phải viết thật trên giấy ô ly bằng bút chì/bút mực để phát triển
-              cơ ngón tay và xúc giác. Công nghệ không bao giờ thay thế trang giấy trắng và chiếc bút.
+              Bé quan sát chữ mẫu đúng 4 dòng kẻ ô ly rồi viết trực tiếp bằng bút chì lên vở tập viết.
             </p>
           </div>
 
@@ -674,11 +652,10 @@ export function WorkbookTrainingView({
               <span className="w-5 h-5 rounded-full bg-rose-600 text-white flex items-center justify-center text-[10px]">
                 2
               </span>
-              <span>311 Vector Nét Đỏ (#dc2626)</span>
+              <span>Chữ Mẫu Chuẩn Sư Phạm</span>
             </div>
             <p className="text-xs text-slate-600 leading-relaxed">
-              Toàn bộ chữ mẫu của giáo viên được số hóa thành vector màu đỏ độc quyền. Đây là thước đo
-              ma trận chuẩn mực tuyệt đối để đối sánh vi sai với chữ viết tay của bé.
+              Mỗi bài học bám sát 35 tuần học lớp 1 với điểm đặt bút, độ cao và nét nối chuẩn mực.
             </p>
           </div>
 
@@ -687,11 +664,10 @@ export function WorkbookTrainingView({
               <span className="w-5 h-5 rounded-full bg-emerald-600 text-white flex items-center justify-center text-[10px]">
                 3
               </span>
-              <span>AI Thị Giác & Cẩm Nang Cha Mẹ</span>
+              <span>Chụp Ảnh Cho AI Chấm</span>
             </div>
             <p className="text-xs text-slate-600 leading-relaxed">
-              Điện thoại chụp ảnh trang vở ➜ AI nhận diện chính xác từng nét, soi kính lúp 4 ô ly và
-              hướng dẫn phụ huynh uốn nắn kịp thời mà không cần kiến thức sư phạm chuyên sâu.
+              Phụ huynh chụp trang vở để AI chỉ ra nét cần sửa ngay tại nhà, dễ hiểu và tiết kiệm thời gian.
             </p>
           </div>
         </div>

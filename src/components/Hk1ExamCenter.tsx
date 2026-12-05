@@ -54,8 +54,8 @@ const MODE_CONFIG: Array<{
   {
     mode: "level_1",
     title: "Mức 1 — Nhận biết",
-    subtitle: "Ghi nhớ, đọc viết, đếm số & nhận diện âm vần cơ bản",
-    badge: "🌱 Dùng thử miễn phí",
+    subtitle: "Đọc viết, đếm số & âm vần cơ bản",
+    badge: "🌱 Cơ bản",
     gradient: "from-emerald-50 to-teal-50",
     border: "border-emerald-200 hover:border-emerald-400",
     textColor: "text-emerald-800",
@@ -64,7 +64,7 @@ const MODE_CONFIG: Array<{
   {
     mode: "level_2",
     title: "Mức 2 — Thông hiểu",
-    subtitle: "So sánh, điền số, chính tả g/gh, ng/ngh & dấu thanh",
+    subtitle: "So sánh, điền số & quy tắc chính tả",
     badge: "🚀 Khá giỏi",
     gradient: "from-sky-50 to-blue-50",
     border: "border-sky-200 hover:border-sky-400",
@@ -74,7 +74,7 @@ const MODE_CONFIG: Array<{
   {
     mode: "level_3",
     title: "Mức 3 — Vận dụng",
-    subtitle: "Tính 2 bước, tìm số ẩn, đọc hiểu đoạn văn & sửa lỗi",
+    subtitle: "Tính 2 bước, đọc hiểu & sửa lỗi",
     badge: "🏆 Nâng cao",
     gradient: "from-amber-50 to-orange-50",
     border: "border-amber-200 hover:border-amber-400",
@@ -84,8 +84,8 @@ const MODE_CONFIG: Array<{
   {
     mode: "mock_exam",
     title: "Thi Thử Đề Tổng Hợp HK1",
-    subtitle: "10 câu trộn chuẩn ma trận: 40% Mức 1 · 40% Mức 2 · 20% Mức 3",
-    badge: "⭐ Chuẩn Thông tư 27",
+    subtitle: "10 câu tổng hợp đủ 3 mức độ",
+    badge: "⭐ Đề Thi Thử",
     gradient: "from-violet-50 to-fuchsia-50",
     border: "border-violet-300 hover:border-violet-500",
     textColor: "text-violet-900",
@@ -290,13 +290,13 @@ export function Hk1ExamCenter({
           <div className="min-w-0">
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/20 text-xs font-extrabold mb-2">
               <GraduationCap className="w-4 h-4 shrink-0" />
-              <span>Ngân Hàng Đề Chuẩn HK1 Khối 1 (2026–2027)</span>
+              <span>Ôn Tập Cuối Học Kì 1 · Lớp 1</span>
             </div>
             <h2 className="text-xl sm:text-2xl font-black tracking-tight">
-              Ôn Tập &amp; Kiểm Tra Cuối Học Kì 1
+              Ôn Thi Học Kì 1
             </h2>
             <p className="text-xs sm:text-sm text-white/90 mt-1">
-              Luyện tập 3 mức độ (Nhận biết · Thông hiểu · Vận dụng) — Chấm điểm thật &amp; lưu Database tức thì
+              Luyện 3 mức độ từ cơ bản đến nâng cao — chấm điểm tự động.
             </p>
           </div>
 
@@ -338,24 +338,18 @@ export function Hk1ExamCenter({
           <div className="rounded-3xl bg-white border border-slate-200 p-4 sm:p-5 shadow-xs flex flex-wrap items-center justify-between gap-4">
             <div className="flex-1 min-w-[220px]">
               <label className="block text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-1.5">
-                Tên học sinh làm bài
+                Tên của bé
               </label>
               <input
                 type="text"
                 value={studentName}
                 onChange={(e) => setStudentName(e.target.value)}
-                placeholder="Nhập tên của bé (vd: Bé Minh Anh - Lớp 1A)..."
+                placeholder="vd: Bé Minh Anh..."
                 className="w-full min-h-[44px] px-4 py-2 rounded-xl border border-slate-300 text-sm font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-violet-500"
               />
             </div>
 
             <div className="flex flex-wrap items-center gap-2.5">
-              <div className="px-3.5 py-2 rounded-2xl bg-slate-100 text-xs font-bold text-slate-700">
-                Kho đề {subject === "toan" ? "Toán" : "Tiếng Việt"}:{" "}
-                <span className="font-black text-indigo-700">{bankCounts.total} câu</span>{" "}
-                (M1: {bankCounts.level1} · M2: {bankCounts.level2} · M3: {bankCounts.level3})
-              </div>
-
               {paywallActive && !isVip && entitlements && (
                 <button
                   type="button"
@@ -364,7 +358,7 @@ export function Hk1ExamCenter({
                 >
                   <Crown className="w-4 h-4 text-amber-600" />
                   <span>
-                    Dùng thử hôm nay: {entitlements.hk1DailyUsed}/{entitlements.hk1DailyLimit} lượt ({entitlements.hk1QuestionLimit} câu) · Nâng cấp VIP
+                    Dùng thử: {entitlements.hk1DailyUsed}/{entitlements.hk1DailyLimit} lượt hôm nay · Nâng cấp VIP
                   </span>
                 </button>
               )}
@@ -413,21 +407,19 @@ export function Hk1ExamCenter({
                   </div>
                   <div className="min-w-0">
                     <h3 className={`text-base sm:text-lg font-black ${item.textColor}`}>{item.title}</h3>
-                    <p className="text-xs sm:text-sm text-slate-600 mt-1">
-                      {locked ? `${item.subtitle} (Mở khóa với gói VIP)` : item.subtitle}
-                    </p>
+                    <p className="text-xs sm:text-sm text-slate-600 mt-1">{item.subtitle}</p>
                   </div>
                 </button>
               );
             })}
           </div>
 
-          {/* Lịch sử làm bài gần đây từ SQLite Database */}
+          {/* Lịch sử làm bài gần đây */}
           {recentHistory.length > 0 && (
             <div className="rounded-3xl bg-white border border-slate-200 p-4 sm:p-5 shadow-xs">
               <div className="flex items-center gap-2 mb-3">
                 <History className="w-4 h-4 text-indigo-600" />
-                <h3 className="text-sm font-black text-slate-800">Lịch Sử Làm Bài Gần Đây (Lưu Từ Database)</h3>
+                <h3 className="text-sm font-black text-slate-800">Bài Làm Gần Đây</h3>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 {recentHistory.slice(0, 6).map((att) => (

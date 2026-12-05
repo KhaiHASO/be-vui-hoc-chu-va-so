@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { requireAdminUser } from "@/lib/auth";
 import {
   recordRealEvent,
   getRealStats,
@@ -9,6 +10,11 @@ import {
 } from "@/lib/realAccessLogger";
 
 export async function GET(req: NextRequest) {
+  const admin = await requireAdminUser();
+  if (!admin) {
+    return NextResponse.json({ success: false, error: "Forbidden" }, { status: 403 });
+  }
+
   try {
     const rawIp =
       req.headers.get("x-real-ip") ||
@@ -30,9 +36,9 @@ export async function GET(req: NextRequest) {
       clientIp: maskIp(rawIp),
       clientLocation: `${clientGeo.city}, ${clientGeo.region} (${clientGeo.isp})`,
     });
-  } catch (err: any) {
+  } catch (err: unknown) {
     console.error("Lỗi khi đọc nhật ký truy cập thực tế:", err);
-    return NextResponse.json({ success: false, error: err.message }, { status: 500 });
+    return NextResponse.json({ success: false, error: "Internal Server Error" }, { status: 500 });
   }
 }
 
@@ -44,50 +50,51 @@ export async function POST(req: NextRequest) {
       "127.0.0.1";
     const userAgent = req.headers.get("user-agent") || "";
 
-    let body: any = {};
+    let body: Record<string, unknown> = {};
     try {
       body = await req.json();
     } catch {
       // Body trống
     }
 
-    const {
-      actionType = "page_view",
-      actionName = "Trải nghiệm học tập tương tác",
-      path = "/",
-      isDev = false,
-    } = body;
+    const actionType = (String(body.actionType || "page_view")) as Parameters<typeof recordRealEvent>[0]["actionType"];
+    const actionName = String(body.actionName || "Trải nghiệm học tập tương tác");
+    const reqPath = String(body.path || "/");
+    const isDev = Boolean(body.isDev);
 
-    const newLog = await recordRealEvent({
+    await recordRealEvent({
       ip: rawIp,
       userAgent,
       actionType,
       actionName,
-      path,
+      path: reqPath,
       isDevClient: isDev,
     });
 
     return NextResponse.json({
       success: true,
       recorded: true,
-      entry: newLog,
     });
-  } catch (err: any) {
+  } catch (err: unknown) {
     console.error("Lỗi khi ghi nhận nhật ký truy cập thực tế:", err);
-    return NextResponse.json({ success: false, error: err.message }, { status: 500 });
+    return NextResponse.json({ success: false, error: "Internal Server Error" }, { status: 500 });
   }
 }
 
-export async function DELETE(req: NextRequest) {
+export async function DELETE() {
+  const admin = await requireAdminUser();
+  if (!admin) {
+    return NextResponse.json({ success: false, error: "Forbidden" }, { status: 403 });
+  }
+
   try {
-    // Chỉ reset danh sách hiển thị tạm thời, bảo vệ Master Analytics lịch sử
     clearAllLogs();
     return NextResponse.json({
       success: true,
       message: "Đã làm mới danh sách nhật ký hiển thị.",
     });
-  } catch (err: any) {
+  } catch (err: unknown) {
     console.error("Lỗi khi làm mới nhật ký:", err);
-    return NextResponse.json({ success: false, error: err.message }, { status: 500 });
+    return NextResponse.json({ success: false, error: "Internal Server Error" }, { status: 500 });
   }
 }
