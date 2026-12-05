@@ -194,7 +194,7 @@ export async function POST(req: NextRequest) {
     const clientIp = forwarded ? forwarded.split(",")[0].trim() : req.headers.get("x-real-ip") || "127.0.0.1";
     const ent = computeEntitlements(currentUser, clientIp);
 
-    if (ent.paywallActive && !ent.isVip) {
+    if (ent.paywallActive) {
       if (!currentUser) {
         return NextResponse.json(
           {
@@ -204,28 +204,43 @@ export async function POST(req: NextRequest) {
           { status: 401 }
         );
       }
-      if (ent.aiUsedCount >= ent.aiQuotaLimit) {
-        return NextResponse.json(
-          {
-            error: `Bạn đã dùng hết ${ent.aiQuotaLimit} lượt AI chấm bài miễn phí. Nâng cấp gói VIP để mở 100 lượt/kì!`,
-            code: "VIP_REQUIRED",
-          },
-          { status: 403 }
-        );
-      }
-    }
-
-    // Ghi nhận 1 lượt chấm bài đầy đủ (không trừ lặp ở bước soi chi tiết spot_inspect)
-    if (mode !== "spot_inspect" && currentUser && image) {
-      try {
+      if (currentUser.role !== "admin") {
+        const docSample = String(fullImage || image || cropImage || fileName || "unknown");
+        const docKey = crypto
+          .createHash("md5")
+          .update(docSample.slice(0, 6000) + ":" + docSample.length)
+          .digest("hex");
         const db = getDb();
         const now = Date.now();
-        db.prepare("UPDATE users SET ai_used_count = ai_used_count + 1 WHERE id = ?").run(currentUser.id);
-        db.prepare(
-          "INSERT INTO usage_logs (user_id, client_ip, feature, date_vn, created_at) VALUES (?, ?, 'ai_grader', ?, ?)"
-        ).run(currentUser.id, clientIp, getVietnamDateKey(now), now);
-      } catch {
-        // non-fatal
+        const twoHoursAgo = now - 2 * 60 * 60 * 1000;
+        const recentForDoc = db
+          .prepare(
+            "SELECT id FROM usage_logs WHERE user_id = ? AND feature = 'ai_grader' AND detail = ? AND created_at > ? LIMIT 1"
+          )
+          .get(currentUser.id, docKey, twoHoursAgo);
+
+        if (!recentForDoc) {
+          if (ent.aiUsedCount >= ent.aiQuotaLimit) {
+            return NextResponse.json(
+              {
+                error: ent.isVip
+                  ? `Bạn đã sử dụng hết ${ent.aiQuotaLimit} lượt AI chấm chữ trong gói hiện tại. Gia hạn hoặc nâng cấp thêm để tiếp tục!`
+                  : `Bạn đã dùng hết ${ent.aiQuotaLimit} lượt AI chấm chữ miễn phí. Nâng cấp gói VIP để nhận thêm lượt chấm chữ!`,
+                code: "VIP_REQUIRED",
+              },
+              { status: 403 }
+            );
+          }
+
+          try {
+            db.prepare("UPDATE users SET ai_used_count = ai_used_count + 1 WHERE id = ?").run(currentUser.id);
+            db.prepare(
+              "INSERT INTO usage_logs (user_id, client_ip, feature, date_vn, detail, created_at) VALUES (?, ?, 'ai_grader', ?, ?, ?)"
+            ).run(currentUser.id, clientIp, getVietnamDateKey(now), docKey, now);
+          } catch {
+            // non-fatal
+          }
+        }
       }
     }
 

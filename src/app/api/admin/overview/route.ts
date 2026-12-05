@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { requireAdminUser } from "@/lib/auth";
-import { getDb, getVietnamDateKey } from "@/lib/db";
+import { getAllSettings, getDb, getVietnamDateKey } from "@/lib/db";
 import { getRealStats } from "@/lib/realAccessLogger";
 
 export async function GET() {
@@ -102,6 +102,10 @@ export async function GET() {
     }
 
     const { stats: trafficStats } = getRealStats();
+    const settings = getAllSettings();
+    const waitingConfirmRow = db
+      .prepare("SELECT COUNT(*) as cnt FROM orders WHERE status = 'waiting_confirm'")
+      .get() as { cnt: number };
 
     return NextResponse.json({
       success: true,
@@ -112,6 +116,13 @@ export async function GET() {
       attemptStats,
       userStats,
       revenueStats,
+      paymentStatus: {
+        configured: Boolean((settings.bank_account_no || "").trim() && (settings.bank_bin || "").trim()),
+        bank_name: settings.bank_name || "",
+        bank_account_no: settings.bank_account_no || "",
+        bank_account_name: settings.bank_account_name || "",
+        waitingConfirmCount: waitingConfirmRow?.cnt || 0,
+      },
       pendingOrders,
       recentAttempts,
       dailySeries: Array.from(dailyMap.values()),

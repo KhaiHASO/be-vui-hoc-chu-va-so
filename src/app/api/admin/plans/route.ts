@@ -11,6 +11,7 @@ export async function GET() {
   const rows = db.prepare("SELECT * FROM pricing_plans ORDER BY sort_order ASC, id ASC").all() as Array<Record<string, unknown>>;
   const plans = rows.map((p) => ({
     ...p,
+    ai_quota: Number(p.ai_quota ?? 30),
     features: JSON.parse(String(p.features_json || "[]")),
     is_popular: Boolean(p.is_popular),
     is_active: Boolean(p.is_active),
@@ -32,6 +33,7 @@ export async function POST(req: NextRequest) {
     const priceVnd = Math.max(0, Math.round(Number(body.price_vnd) || 0));
     const durationDays = Math.max(1, Math.round(Number(body.duration_days) || 30));
     const tier = body.tier === "school" ? "school" : "pro";
+    const aiQuota = Math.max(0, Math.round(Number(body.ai_quota ?? 30)));
     const features = Array.isArray(body.features) ? body.features : [];
     const isPopular = body.is_popular ? 1 : 0;
 
@@ -42,12 +44,12 @@ export async function POST(req: NextRequest) {
     const db = getDb();
     const info = db
       .prepare(
-        `INSERT INTO pricing_plans (code, name, description, price_vnd, duration_days, tier, features_json, is_popular, is_active, sort_order)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, 1, 99)`
+        `INSERT INTO pricing_plans (code, name, description, price_vnd, duration_days, tier, ai_quota, features_json, is_popular, is_active, sort_order)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 1, 99)`
       )
-      .run(code, name, description, priceVnd, durationDays, tier, JSON.stringify(features), isPopular);
+      .run(code, name, description, priceVnd, durationDays, tier, aiQuota, JSON.stringify(features), isPopular);
 
-    logAdminAudit(admin.id, admin.username, "CREATE_PLAN", code, `${name} (${priceVnd}đ / ${durationDays} ngày)`);
+    logAdminAudit(admin.id, admin.username, "CREATE_PLAN", code, `${name} (${priceVnd}đ / ${durationDays} ngày / ${aiQuota} AI)`);
     return NextResponse.json({ success: true, id: Number(info.lastInsertRowid) }, { status: 201 });
   } catch (err) {
     console.error("POST /api/admin/plans error:", err);

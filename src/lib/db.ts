@@ -190,6 +190,10 @@ function initSchemaAndSeed(db: DatabaseSync) {
   ensureColumn(db, "users", "avatar_url", "TEXT NOT NULL DEFAULT ''");
   ensureColumn(db, "users", "auth_provider", "TEXT NOT NULL DEFAULT 'local'");
   ensureColumn(db, "users", "provider_id", "TEXT NOT NULL DEFAULT ''");
+  ensureColumn(db, "users", "ai_quota_bonus", "INTEGER NOT NULL DEFAULT 0");
+  ensureColumn(db, "pricing_plans", "ai_quota", "INTEGER NOT NULL DEFAULT 30");
+  ensureColumn(db, "orders", "ai_quota", "INTEGER NOT NULL DEFAULT 0");
+  ensureColumn(db, "usage_logs", "detail", "TEXT NOT NULL DEFAULT ''");
 
   db.exec(`
     CREATE INDEX IF NOT EXISTS idx_users_provider ON users(auth_provider, provider_id);
@@ -299,12 +303,17 @@ function initSchemaAndSeed(db: DatabaseSync) {
       },
     ];
     const pStmt = db.prepare(`
-      INSERT INTO pricing_plans (code, name, description, price_vnd, duration_days, tier, features_json, is_popular, is_active, sort_order)
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?, 1, ?)
+      INSERT INTO pricing_plans (code, name, description, price_vnd, duration_days, tier, ai_quota, features_json, is_popular, is_active, sort_order)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?)
     `);
+    const aiQuotaByCode: Record<string, number> = { hk1_30d: 30, semester_180d: 100, year_365d: 250 };
     for (const p of plans) {
-      pStmt.run(p.code, p.name, p.description, p.price_vnd, p.duration_days, p.tier, JSON.stringify(p.features), p.is_popular, p.sort_order);
+      pStmt.run(p.code, p.name, p.description, p.price_vnd, p.duration_days, p.tier, aiQuotaByCode[p.code] ?? 30, JSON.stringify(p.features), p.is_popular, p.sort_order);
     }
+  } else {
+    db.prepare("UPDATE pricing_plans SET ai_quota = 30 WHERE code = 'hk1_30d' AND (ai_quota IS NULL OR ai_quota <= 0)").run();
+    db.prepare("UPDATE pricing_plans SET ai_quota = 100 WHERE code = 'semester_180d' AND (ai_quota IS NULL OR ai_quota <= 0 OR ai_quota = 30)").run();
+    db.prepare("UPDATE pricing_plans SET ai_quota = 250 WHERE code = 'year_365d' AND (ai_quota IS NULL OR ai_quota <= 0 OR ai_quota = 30)").run();
   }
 
   // 4. Seed System Settings (if missing)
@@ -323,10 +332,10 @@ function initSchemaAndSeed(db: DatabaseSync) {
     free_hk1_daily_limit: "1",
     free_ai_quota: "2",
     pro_ai_quota: "100",
-    bank_bin: "970422",
-    bank_name: "MB Bank",
-    bank_account_no: "",
-    bank_account_name: "BE VUI HOC CHU VA SO",
+    bank_bin: "970405",
+    bank_name: "Agribank",
+    bank_account_no: "5900205275181",
+    bank_account_name: "NGUYEN THI PHUONG ANH",
     support_zalo: "",
     webhook_secret: crypto.randomBytes(16).toString("hex"),
     google_client_id: "",
@@ -374,4 +383,17 @@ export function getAllSettings(): Record<string, string> {
 
 export function getVietnamDateKey(ms: number = Date.now()): string {
   return new Date(ms + 7 * 60 * 60 * 1000).toISOString().split("T")[0];
+}
+
+export function buildVietQrUrl(
+  settings: Record<string, string>,
+  amountVnd: number,
+  orderCode: string
+): string {
+  const bankBin = (settings.bank_bin || "").trim();
+  const accountNo = (settings.bank_account_no || "").trim();
+  const accountName = (settings.bank_account_name || "NGUYEN THI PHUONG ANH").trim();
+  if (!bankBin || !accountNo) return "";
+  const safeAmount = Math.max(0, Math.round(Number(amountVnd) || 0));
+  return `https://img.vietqr.io/image/${encodeURIComponent(bankBin)}-${encodeURIComponent(accountNo)}-compact2.png?amount=${safeAmount}&addInfo=${encodeURIComponent(orderCode)}&accountName=${encodeURIComponent(accountName)}`;
 }

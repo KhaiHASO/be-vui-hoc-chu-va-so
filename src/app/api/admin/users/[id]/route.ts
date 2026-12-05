@@ -2,6 +2,20 @@ import { NextRequest, NextResponse } from "next/server";
 import { grantUserVipDays, requireAdminUser } from "@/lib/auth";
 import { getDb, hashPassword, logAdminAudit } from "@/lib/db";
 
+function fetchAdminUserSnapshot(db: ReturnType<typeof getDb>, userId: number) {
+  const row = db
+    .prepare(
+      `SELECT u.id, u.username, u.phone, u.email, u.avatar_url, u.auth_provider, u.display_name, u.role, u.tier, u.tier_expires_at,
+              u.ai_used_count, u.ai_quota_bonus, u.is_locked, u.admin_note, u.grade, u.school_name, u.created_at, u.last_login_at,
+              (SELECT COUNT(*) FROM exam_attempts a WHERE a.user_id = u.id) as attempts_count,
+              (SELECT ROUND(AVG(score_10), 1) FROM exam_attempts a WHERE a.user_id = u.id) as avg_score,
+              (SELECT COALESCE(SUM(o.amount_vnd), 0) FROM orders o WHERE o.user_id = u.id AND o.status = 'paid') as total_spent
+       FROM users u WHERE u.id = ?`
+    )
+    .get(userId) as Record<string, unknown> | undefined;
+  return row ? { ...row, is_locked: Boolean(row.is_locked) } : null;
+}
+
 export async function PATCH(req: NextRequest, context: { params: Promise<{ id: string }> }) {
   const admin = await requireAdminUser();
   if (!admin) {
@@ -31,11 +45,35 @@ export async function PATCH(req: NextRequest, context: { params: Promise<{ id: s
         const targetTier = body.tier === "school" ? "school" : "pro";
         const newExp = grantUserVipDays(userId, days, targetTier);
         logAdminAudit(admin.id, admin.username, "GRANT_VIP", targetName, `Cộng +${days} ngày ${targetTier.toUpperCase()}`);
-        return NextResponse.json({ success: true, tier_expires_at: newExp });
+        return NextResponse.json({
+          success: true,
+          tier_expires_at: newExp,
+          user: fetchAdminUserSnapshot(db, userId),
+        });
       }
     }
 
-    // 2. Đặt lại mật khẩu cho phụ huynh
+    // 2. Cộng thêm lượt AI chấm chữ
+    if (body.addAiQuota !== undefined) {
+      const addCount = Math.round(Number(body.addAiQuota));
+      if (addCount > 0) {
+        db.prepare("UPDATE users SET ai_quota_bonus = COALESCE(ai_quota_bonus, 0) + ? WHERE id = ?").run(
+          addCount,
+          userId
+        );
+        logAdminAudit(admin.id, admin.username, "ADD_AI_QUOTA", targetName, `Cộng thêm +${addCount} lượt AI`);
+        return NextResponse.json({ success: true, user: fetchAdminUserSnapshot(db, userId) });
+      }
+    }
+
+    // 3. Đặt lại số lượt AI đã dùng về 0
+    if (body.resetAiUsed === true) {
+      db.prepare("UPDATE users SET ai_used_count = 0 WHERE id = ?").run(userId);
+      logAdminAudit(admin.id, admin.username, "RESET_AI_USED", targetName, "Reset số lượt AI đã dùng về 0");
+      return NextResponse.json({ success: true, user: fetchAdminUserSnapshot(db, userId) });
+    }
+
+    // 4. Đặt lại mật khẩu cho phụ huynh
     if (body.newPassword !== undefined) {
       const newPass = String(body.newPassword || "");
       if (newPass.length < 6) {
@@ -44,10 +82,10 @@ export async function PATCH(req: NextRequest, context: { params: Promise<{ id: s
       db.prepare("UPDATE users SET password_hash = ? WHERE id = ?").run(hashPassword(newPass), userId);
       db.prepare("DELETE FROM sessions WHERE user_id = ?").run(userId);
       logAdminAudit(admin.id, admin.username, "RESET_PASSWORD", targetName, "Đặt lại mật khẩu mới");
-      return NextResponse.json({ success: true });
+      return NextResponse.json({ success: true, user: fetchAdminUserSnapshot(db, userId) });
     }
 
-    // 3. Cập nhật thông tin gói / quyền / khóa / ghi chú
+    // 5. Cập nhật thông tin gói / quyền / khóa / ghi chú
     const tier = ["free", "pro", "school"].includes(body.tier) ? body.tier : existing.tier;
     const role = ["student", "teacher", "admin"].includes(body.role) ? body.role : existing.role;
     const isLocked = body.is_locked !== undefined ? (body.is_locked ? 1 : 0) : existing.is_locked;
@@ -83,7 +121,7 @@ export async function PATCH(req: NextRequest, context: { params: Promise<{ id: s
       `tier=${tier}, role=${role}, locked=${Boolean(isLocked)}`
     );
 
-    return NextResponse.json({ success: true });
+    return NextResponse.json({ success: true, user: fetchAdminUserSnapshot(db, userId) });
   } catch (err) {
     console.error("PATCH /api/admin/users/[id] error:", err);
     return NextResponse.json({ success: false, error: "Không thể cập nhật tài khoản." }, { status: 500 });

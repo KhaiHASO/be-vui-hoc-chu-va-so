@@ -51,13 +51,19 @@ export async function POST(req: NextRequest) {
 
     db.exec("BEGIN");
     try {
-      db.prepare("UPDATE vouchers SET used_count = used_count + 1 WHERE id = ?").run(voucher.id);
+      const upd = db
+        .prepare("UPDATE vouchers SET used_count = used_count + 1 WHERE id = ? AND is_active = 1 AND used_count < max_uses")
+        .run(voucher.id);
+      if (Number(upd.changes) !== 1) {
+        db.exec("ROLLBACK");
+        return NextResponse.json({ success: false, error: "Mã kích hoạt đã hết lượt hoặc vừa bị khóa." }, { status: 400 });
+      }
       db.prepare("INSERT INTO voucher_redemptions (voucher_id, user_id, redeemed_at) VALUES (?, ?, ?)").run(
         voucher.id,
         user.id,
         now
       );
-      newExpiresAt = grantUserVipDays(user.id, voucher.duration_days, voucher.tier);
+      newExpiresAt = grantUserVipDays(user.id, voucher.duration_days, voucher.tier, 30);
 
       const maxRow = db.prepare("SELECT COALESCE(MAX(id), 0) as maxId FROM orders").get() as { maxId: number };
       const orderCode = `BVHV${1001 + (maxRow?.maxId || 0)}`;

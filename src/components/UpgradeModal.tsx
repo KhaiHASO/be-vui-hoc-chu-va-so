@@ -1,18 +1,21 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useCallback } from "react";
 import {
   CheckCircle2,
+  Clock,
   Copy,
   Crown,
+  Download,
   Gift,
   QrCode,
+  Receipt,
   ShieldCheck,
   Sparkles,
   X,
 } from "lucide-react";
 import confetti from "canvas-confetti";
-import type { PricingPlan, UserProfile } from "@/types/hk1";
+import type { EntitlementsInfo, PricingPlan, UserProfile } from "@/types/hk1";
 
 interface PaymentInfo {
   bank_bin: string;
@@ -29,6 +32,7 @@ interface ActiveOrder {
   amount_vnd: number;
   duration_days: number;
   status: string;
+  created_at?: number;
   qrUrl: string;
 }
 
@@ -38,6 +42,7 @@ interface UpgradeModalProps {
   plans: PricingPlan[];
   paymentInfo: PaymentInfo;
   currentUser: UserProfile | null;
+  entitlements?: EntitlementsInfo | null;
   onClose: () => void;
   onRequireLogin: () => void;
   onUpgraded: () => void;
@@ -49,15 +54,18 @@ export function UpgradeModal({
   plans,
   paymentInfo,
   currentUser,
+  entitlements,
   onClose,
   onRequireLogin,
   onUpgraded,
 }: UpgradeModalProps) {
-  const [tab, setTab] = useState<"plans" | "voucher">("plans");
+  const [tab, setTab] = useState<"plans" | "voucher" | "orders">("plans");
   const [activeOrder, setActiveOrder] = useState<ActiveOrder | null>(null);
+  const [myOrders, setMyOrders] = useState<ActiveOrder[]>([]);
   const [bankSnapshot, setBankSnapshot] = useState<PaymentInfo>(paymentInfo);
   const [creatingOrder, setCreatingOrder] = useState(false);
   const [confirming, setConfirming] = useState(false);
+  const [downloadingQr, setDownloadingQr] = useState(false);
   const [copiedKey, setCopiedKey] = useState("");
   const [voucherCode, setVoucherCode] = useState("");
   const [voucherMsg, setVoucherMsg] = useState("");
@@ -67,24 +75,45 @@ export function UpgradeModal({
     setBankSnapshot(paymentInfo);
   }, [paymentInfo]);
 
-  // Tự động kiểm tra mỗi 5s khi đang mở mã QR để tự nhận biết nếu Webhook kích hoạt
+  const fetchMyOrders = useCallback(async () => {
+    if (!currentUser) return [];
+    try {
+      const res = await fetch("/api/payments/orders", { cache: "no-store" });
+      if (!res.ok) return [];
+      const json = await res.json();
+      if (json.success && Array.isArray(json.orders)) {
+        setMyOrders(json.orders);
+        if (json.bankInfo) setBankSnapshot(json.bankInfo);
+        return json.orders as ActiveOrder[];
+      }
+    } catch {
+      // ignore
+    }
+    return [];
+  }, [currentUser]);
+
   useEffect(() => {
-    if (!isOpen || !activeOrder || activeOrder.status === "paid") return;
+    if (isOpen && currentUser) {
+      fetchMyOrders();
+    } else if (!currentUser) {
+      setMyOrders([]);
+    }
+  }, [isOpen, currentUser, fetchMyOrders]);
+
+  // Kiểm tra đúng trạng thái của đơn hàng đang mở mỗi 5s (hỗ trợ cả mua mới và gia hạn VIP)
+  useEffect(() => {
+    if (!isOpen || !currentUser || !activeOrder || activeOrder.status === "paid") return;
     const timer = setInterval(async () => {
-      try {
-        const res = await fetch("/api/entitlements", { cache: "no-store" });
-        const json = await res.json();
-        if (json?.entitlements?.isVip) {
-          setActiveOrder((o) => (o ? { ...o, status: "paid" } : null));
-          confetti({ particleCount: 90, spread: 70, origin: { y: 0.6 } });
-          onUpgraded();
-        }
-      } catch {
-        // ignore
+      const latestOrders = await fetchMyOrders();
+      const matched = latestOrders.find((o) => o.id === activeOrder.id);
+      if (matched && matched.status === "paid") {
+        setActiveOrder(matched);
+        confetti({ particleCount: 90, spread: 70, origin: { y: 0.6 } });
+        onUpgraded();
       }
     }, 5000);
     return () => clearInterval(timer);
-  }, [isOpen, activeOrder, onUpgraded]);
+  }, [isOpen, currentUser, activeOrder, fetchMyOrders, onUpgraded]);
 
   if (!isOpen) return null;
 
@@ -95,6 +124,29 @@ export function UpgradeModal({
       setTimeout(() => setCopiedKey(""), 2000);
     } catch {
       // ignore
+    }
+  };
+
+  const handleDownloadQr = async () => {
+    if (!activeOrder?.qrUrl) return;
+    setDownloadingQr(true);
+    try {
+      const res = await fetch(activeOrder.qrUrl);
+      if (!res.ok) throw new Error("fetch failed");
+      const blob = await res.blob();
+      const ext = blob.type.includes("svg") ? "svg" : "png";
+      const objUrl = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = objUrl;
+      a.download = `VietQR_${activeOrder.order_code}.${ext}`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(objUrl), 2000);
+    } catch {
+      window.open(activeOrder.qrUrl, "_blank", "noopener,noreferrer");
+    } finally {
+      setDownloadingQr(false);
     }
   };
 
@@ -119,6 +171,7 @@ export function UpgradeModal({
       }
       setActiveOrder(json.order);
       if (json.bankInfo) setBankSnapshot(json.bankInfo);
+      fetchMyOrders();
     } catch {
       setErrorMsg("Lỗi kết nối máy chủ.");
     } finally {
@@ -137,7 +190,12 @@ export function UpgradeModal({
       const json = await res.json();
       if (res.ok && json.success) {
         setActiveOrder({ ...activeOrder, status: json.status });
+        fetchMyOrders();
+      } else {
+        setErrorMsg(json.error || "Không cập nhật được trạng thái đơn.");
       }
+    } catch {
+      setErrorMsg("Lỗi kết nối máy chủ.");
     } finally {
       setConfirming(false);
     }
@@ -165,11 +223,25 @@ export function UpgradeModal({
       }
       setVoucherMsg(json.message);
       confetti({ particleCount: 90, spread: 70, origin: { y: 0.6 } });
+      fetchMyOrders();
       onUpgraded();
     } catch {
       setErrorMsg("Lỗi kết nối máy chủ.");
     }
   };
+
+  const recentPendingOrder = myOrders.find(
+    (o) =>
+      (o.status === "pending" || o.status === "waiting_confirm") &&
+      (!o.created_at || o.created_at >= Date.now() - 24 * 60 * 60 * 1000)
+  );
+
+  const isActiveVip = Boolean(entitlements?.isVip && !entitlements.demoFreeAll);
+  const vipDaysLeft =
+    isActiveVip && entitlements?.tierExpiresAt && entitlements.tierExpiresAt > Date.now()
+      ? Math.max(1, Math.ceil((entitlements.tierExpiresAt - Date.now()) / 86400000))
+      : null;
+  const aiRemaining = entitlements ? Math.max(0, entitlements.aiQuotaLimit - entitlements.aiUsedCount) : 0;
 
   return (
     <div className="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
@@ -200,9 +272,49 @@ export function UpgradeModal({
         </div>
 
         {/* Body */}
-        <div className="p-4 sm:p-6 overflow-y-auto space-y-5">
+        <div className="p-4 sm:p-6 overflow-y-auto space-y-4">
+          {/* Thẻ Thành Viên VIP hiện tại (nếu đang là VIP) */}
+          {isActiveVip && entitlements && (
+            <div className="p-3.5 rounded-2xl bg-gradient-to-r from-amber-50 to-orange-50 border border-amber-200 flex flex-wrap items-center justify-between gap-2 text-xs">
+              <div className="flex items-center gap-2.5 min-w-0">
+                <Crown className="w-5 h-5 text-amber-600 shrink-0" />
+                <div>
+                  <div className="font-black text-amber-950">
+                    Đang sử dụng gói VIP
+                    {vipDaysLeft !== null && entitlements.tierExpiresAt
+                      ? ` · Còn ${vipDaysLeft} ngày (đến ${new Date(entitlements.tierExpiresAt).toLocaleDateString("vi-VN")})`
+                      : ""}
+                  </div>
+                  <div className="text-amber-800">
+                    Lượt AI chấm chữ còn lại: <strong>{aiRemaining}/{entitlements.aiQuotaLimit}</strong> · Gia hạn gói mới sẽ được cộng dồn thêm ngày và lượt AI.
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* Banner tiếp tục đơn đang chờ */}
+          {!activeOrder && recentPendingOrder && tab === "plans" && (
+            <div className="p-3.5 rounded-2xl bg-indigo-50 border border-indigo-200 flex flex-wrap items-center justify-between gap-2 text-xs">
+              <div className="flex items-center gap-2 text-indigo-950 font-bold">
+                <Clock className="w-4 h-4 text-indigo-600 shrink-0" />
+                <span>
+                  Đơn <strong className="font-mono">{recentPendingOrder.order_code}</strong> (
+                  {recentPendingOrder.amount_vnd.toLocaleString("vi-VN")}đ) đang chờ thanh toán
+                </span>
+              </div>
+              <button
+                type="button"
+                onClick={() => setActiveOrder(recentPendingOrder)}
+                className="min-h-[38px] px-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-black active:scale-95"
+              >
+                Xem lại mã QR
+              </button>
+            </div>
+          )}
+
           {!activeOrder && (
-            <div className="flex items-center gap-2 border-b border-slate-200 pb-3">
+            <div className="flex flex-wrap items-center gap-2 border-b border-slate-200 pb-3">
               <button
                 type="button"
                 onClick={() => {
@@ -229,6 +341,21 @@ export function UpgradeModal({
                 <Gift className="w-4 h-4" />
                 <span>Nhập Mã Kích Hoạt</span>
               </button>
+              {currentUser && myOrders.length > 0 && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setTab("orders");
+                    setErrorMsg("");
+                  }}
+                  className={`min-h-[42px] px-4 rounded-xl text-xs sm:text-sm font-black flex items-center gap-2 ${
+                    tab === "orders" ? "bg-indigo-100 text-indigo-900" : "text-slate-500 hover:bg-slate-100"
+                  }`}
+                >
+                  <Receipt className="w-4 h-4" />
+                  <span>Đơn Của Tôi ({myOrders.length})</span>
+                </button>
+              )}
             </div>
           )}
 
@@ -286,7 +413,7 @@ export function UpgradeModal({
                         : "bg-slate-900 hover:bg-slate-800 text-white"
                     }`}
                   >
-                    {currentUser ? "Chọn Gói & Thanh Toán QR" : "Đăng nhập SĐT để Nâng cấp"}
+                    {currentUser ? "Chọn Gói & Thanh Toán QR" : "Đăng nhập để Nâng cấp"}
                   </button>
                 </div>
               ))}
@@ -313,6 +440,15 @@ export function UpgradeModal({
                     <p className="text-xs font-bold text-slate-500 mt-2 text-center">
                       Mở App Ngân hàng bất kỳ để quét mã VietQR (đã điền sẵn số tiền &amp; nội dung)
                     </p>
+                    <button
+                      type="button"
+                      disabled={downloadingQr}
+                      onClick={handleDownloadQr}
+                      className="mt-2.5 min-h-[40px] px-4 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-slate-800 text-xs font-black inline-flex items-center gap-1.5 active:scale-95"
+                    >
+                      <Download className="w-3.5 h-3.5" />
+                      <span>{downloadingQr ? "Đang tải..." : "Tải ảnh mã QR"}</span>
+                    </button>
                   </>
                 ) : (
                   <div className="py-8 text-center space-y-2">
@@ -381,9 +517,15 @@ export function UpgradeModal({
                   </div>
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-slate-500">Số tiền:</span>
-                    <span className="font-black text-lg text-rose-600">
-                      {activeOrder.amount_vnd.toLocaleString("vi-VN")}đ
-                    </span>
+                    <button
+                      type="button"
+                      onClick={() => copyText("amount", String(activeOrder.amount_vnd))}
+                      className="font-black text-lg text-rose-600 flex items-center gap-1.5 hover:text-rose-700"
+                    >
+                      <span>{activeOrder.amount_vnd.toLocaleString("vi-VN")}đ</span>
+                      <Copy className="w-3.5 h-3.5" />
+                      {copiedKey === "amount" && <span className="text-[11px] text-emerald-600">Đã chép!</span>}
+                    </button>
                   </div>
                   <div className="flex items-center justify-between gap-2 pt-2 border-t border-slate-200">
                     <span className="text-slate-500">Nội dung CK (bắt buộc):</span>
@@ -459,6 +601,60 @@ export function UpgradeModal({
                 Kích hoạt VIP ngay
               </button>
             </form>
+          )}
+
+          {/* TAB 3: ĐƠN CỦA TÔI */}
+          {tab === "orders" && !activeOrder && (
+            <div className="space-y-2.5">
+              {myOrders.map((ord) => (
+                <div
+                  key={ord.id}
+                  className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs"
+                >
+                  <div className="min-w-0 space-y-0.5">
+                    <div className="flex items-center gap-2 flex-wrap">
+                      <span className="font-mono font-black text-indigo-700">{ord.order_code}</span>
+                      <span
+                        className={`px-2 py-0.5 rounded-full text-[11px] font-black ${
+                          ord.status === "paid"
+                            ? "bg-emerald-100 text-emerald-800"
+                            : ord.status === "waiting_confirm"
+                            ? "bg-amber-100 text-amber-800"
+                            : ord.status === "pending"
+                            ? "bg-sky-100 text-sky-800"
+                            : "bg-slate-200 text-slate-600"
+                        }`}
+                      >
+                        {ord.status === "paid"
+                          ? "Đã thanh toán"
+                          : ord.status === "waiting_confirm"
+                          ? "Đang xác nhận"
+                          : ord.status === "pending"
+                          ? "Chờ chuyển khoản"
+                          : "Đã hủy"}
+                      </span>
+                    </div>
+                    <div className="font-bold text-slate-800">
+                      {ord.plan_name} · {ord.amount_vnd.toLocaleString("vi-VN")}đ ({ord.duration_days} ngày)
+                    </div>
+                    {ord.created_at && (
+                      <div className="text-slate-500">{new Date(ord.created_at).toLocaleString("vi-VN")}</div>
+                    )}
+                  </div>
+
+                  {(ord.status === "pending" || ord.status === "waiting_confirm") && (
+                    <button
+                      type="button"
+                      onClick={() => setActiveOrder(ord)}
+                      className="min-h-[40px] px-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-black inline-flex items-center gap-1.5 active:scale-95"
+                    >
+                      <QrCode className="w-3.5 h-3.5" />
+                      <span>Xem mã QR</span>
+                    </button>
+                  )}
+                </div>
+              ))}
+            </div>
           )}
         </div>
       </div>

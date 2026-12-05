@@ -64,10 +64,10 @@ export default function HomePage() {
   const [entitlements, setEntitlements] = useState<EntitlementsInfo | null>(null);
   const [plans, setPlans] = useState<PricingPlan[]>([]);
   const [paymentInfo, setPaymentInfo] = useState({
-    bank_bin: "970422",
-    bank_name: "MB Bank",
-    bank_account_no: "",
-    bank_account_name: "BE VUI HOC CHU VA SO",
+    bank_bin: "970405",
+    bank_name: "Agribank",
+    bank_account_no: "5900205275181",
+    bank_account_name: "NGUYEN THI PHUONG ANH",
     support_zalo: "",
   });
   const [isAuthOpen, setIsAuthOpen] = useState(false);
@@ -253,11 +253,21 @@ export default function HomePage() {
     isOwnerExcluded,
   ]);
 
+  const isLetterIndexLocked = (idx: number) =>
+    Boolean(entitlements?.paywallActive && !entitlements.isVip && idx >= entitlements.allowedLetters);
+
+  const isNumberIndexLocked = (idx: number) =>
+    Boolean(entitlements?.paywallActive && !entitlements.isVip && idx >= entitlements.allowedNumbers);
+
   // Điều hướng qua lại chữ cái tiếp theo/trước đó
   const handleNextLetter = () => {
     sound.playTone(523.25, 0.08);
     const currIdx = letters.findIndex((l) => l.id === currentLetter.id);
     const nextIdx = (currIdx + 1) % letters.length;
+    if (isLetterIndexLocked(nextIdx)) {
+      handleOpenUpgrade("Mở khóa trọn bộ 29 chữ cái 3D & 10 con số cho bé!");
+      return;
+    }
     setCurrentLetter(letters[nextIdx]);
   };
 
@@ -265,6 +275,10 @@ export default function HomePage() {
     sound.playTone(440, 0.08);
     const currIdx = letters.findIndex((l) => l.id === currentLetter.id);
     const prevIdx = (currIdx - 1 + letters.length) % letters.length;
+    if (isLetterIndexLocked(prevIdx)) {
+      handleOpenUpgrade("Mở khóa trọn bộ 29 chữ cái 3D & 10 con số cho bé!");
+      return;
+    }
     setCurrentLetter(letters[prevIdx]);
   };
 
@@ -303,6 +317,10 @@ export default function HomePage() {
     sound.playTone(587.33, 0.08);
     const currIdx = numbers.findIndex((n) => n.id === currentNumber.id);
     const nextIdx = (currIdx + 1) % numbers.length;
+    if (isNumberIndexLocked(nextIdx)) {
+      handleOpenUpgrade("Mở khóa trọn bộ 29 chữ cái 3D & 10 con số cho bé!");
+      return;
+    }
     setCurrentNumber(numbers[nextIdx]);
   };
 
@@ -310,6 +328,10 @@ export default function HomePage() {
     sound.playTone(493.88, 0.08);
     const currIdx = numbers.findIndex((n) => n.id === currentNumber.id);
     const prevIdx = (currIdx - 1 + numbers.length) % numbers.length;
+    if (isNumberIndexLocked(prevIdx)) {
+      handleOpenUpgrade("Mở khóa trọn bộ 29 chữ cái 3D & 10 con số cho bé!");
+      return;
+    }
     setCurrentNumber(numbers[prevIdx]);
   };
 
@@ -453,12 +475,21 @@ export default function HomePage() {
           <div className="flex flex-wrap items-center justify-end gap-2 ml-auto max-w-full">
             {/* Nút Nâng cấp VIP / Tài khoản / Admin Dashboard */}
             {entitlements?.isVip ? (
-              <span className="min-h-[44px] px-3 py-1.5 rounded-xl bg-amber-100 text-amber-900 border border-amber-300 text-xs font-black flex items-center gap-1.5">
+              <button
+                type="button"
+                onClick={() => handleOpenUpgrade("")}
+                className="min-h-[44px] px-3 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 text-xs font-black flex items-center gap-1.5 active:scale-95 transition-all"
+                title="Xem quyền lợi VIP & Gia hạn"
+              >
                 <Crown className="w-4 h-4 text-amber-600" />
                 <span className="hidden md:inline">
-                  {entitlements.demoFreeAll ? "Demo Full" : "VIP"}
+                  {entitlements.demoFreeAll
+                    ? "Demo Full"
+                    : entitlements.tierExpiresAt && entitlements.tierExpiresAt > Date.now()
+                    ? `VIP · ${Math.max(1, Math.ceil((entitlements.tierExpiresAt - Date.now()) / 86400000))} ngày`
+                    : "VIP"}
                 </span>
-              </span>
+              </button>
             ) : (
               <button
                 type="button"
@@ -624,7 +655,14 @@ export default function HomePage() {
                 <LetterWritingCanvas currentLetter={currentLetter} />
               )}
 
-              {letterMode === "grader" && <AiHandwritingGrader />}
+              {letterMode === "grader" && (
+                <AiHandwritingGrader
+                  entitlements={entitlements}
+                  onRequestAuth={() => setIsAuthOpen(true)}
+                  onRequestUpgrade={handleOpenUpgrade}
+                  onUsageUpdated={refreshEntitlements}
+                />
+              )}
 
               {letterMode === "workbook" && (
                 <WorkbookTrainingView
@@ -632,10 +670,16 @@ export default function HomePage() {
                   onRequestUpgrade={handleOpenUpgrade}
                   onGoToWriting={(targetLetter) => {
                     if (targetLetter) {
-                      const found = letters.find(
+                      const idx = letters.findIndex(
                         (l) => l.letter.toLowerCase() === targetLetter.toLowerCase()
                       );
-                      if (found) setCurrentLetter(found);
+                      if (idx >= 0) {
+                        if (isLetterIndexLocked(idx)) {
+                          handleOpenUpgrade("Mở khóa trọn bộ 29 chữ cái 3D & tập viết cho bé!");
+                          return;
+                        }
+                        setCurrentLetter(letters[idx]);
+                      }
                     }
                     setLetterMode("writing");
                   }}
@@ -718,6 +762,7 @@ export default function HomePage() {
         plans={plans}
         paymentInfo={paymentInfo}
         currentUser={currentUser}
+        entitlements={entitlements}
         onClose={() => setIsUpgradeOpen(false)}
         onRequireLogin={() => setIsAuthOpen(true)}
         onUpgraded={refreshEntitlements}

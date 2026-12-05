@@ -36,8 +36,10 @@ import {
   Minus,
   Zap,
   Target,
+  Crown,
 } from "lucide-react";
 import { HandwritingBoundingBox } from "@/types/letter";
+import type { EntitlementsInfo } from "@/types/hk1";
 import { sound } from "@/utils/speech";
 import { getTeacherMasterUrl } from "@/data/workbookMasters";
 
@@ -242,7 +244,19 @@ function getStatusTheme(loai: HandwritingBoundingBox["loai"], isUnrec?: boolean)
 
 // ─── Main Component: AiHandwritingGrader ──────────────────────────────────────
 
-export function AiHandwritingGrader() {
+interface AiHandwritingGraderProps {
+  entitlements?: EntitlementsInfo | null;
+  onRequestAuth?: () => void;
+  onRequestUpgrade?: (reason: string) => void;
+  onUsageUpdated?: () => void;
+}
+
+export function AiHandwritingGrader({
+  entitlements,
+  onRequestAuth,
+  onRequestUpgrade,
+  onUsageUpdated,
+}: AiHandwritingGraderProps = {}) {
   // ── Document State ──
   const [imageDataUrl, setImageDataUrl] = useState<string | null>(null);
   const [docName, setDocName] = useState<string>("");
@@ -539,6 +553,8 @@ export function AiHandwritingGrader() {
 
         if (res.ok) {
           const spotData = await res.json();
+          setError(null);
+          onUsageUpdated?.();
           setBoxes((prev) =>
             prev.map((b) =>
               b.id === targetBox.id
@@ -559,6 +575,15 @@ export function AiHandwritingGrader() {
                 : b
             )
           );
+        } else {
+          const errJson = await res.json().catch(() => ({}));
+          const msg = errJson.error || "Không thể chấm chữ lúc này.";
+          setError(msg);
+          if (res.status === 401 || errJson.code === "LOGIN_REQUIRED") {
+            onRequestAuth?.();
+          } else if (res.status === 403 || errJson.code === "VIP_REQUIRED") {
+            onRequestUpgrade?.(msg);
+          }
         }
       } catch (err) {
         console.warn("Spot inspect error:", err);
@@ -566,7 +591,7 @@ export function AiHandwritingGrader() {
         setIsSpotLoading(false);
       }
     },
-    [docName, imageDataUrl]
+    [docName, imageDataUrl, onRequestAuth, onRequestUpgrade, onUsageUpdated]
   );
 
   // ── Create & Inspect New Box ──
@@ -776,11 +801,52 @@ export function AiHandwritingGrader() {
 
 
 
+  const aiRemaining = entitlements ? Math.max(0, entitlements.aiQuotaLimit - entitlements.aiUsedCount) : 0;
+
+  const quotaBanner = entitlements?.paywallActive ? (
+    <div className="mb-4 px-4 py-2.5 rounded-2xl border flex flex-wrap items-center justify-between gap-2 text-xs font-bold bg-white border-slate-200 shadow-2xs">
+      {!entitlements.isVip && entitlements.effectiveTier === "guest" ? (
+        <>
+          <span className="text-slate-700">🎁 Đăng nhập miễn phí để nhận 2 lượt AI chấm chữ</span>
+          <button
+            type="button"
+            onClick={() => onRequestAuth?.()}
+            className="min-h-[36px] px-3.5 rounded-xl bg-violet-600 hover:bg-violet-700 text-white font-black active:scale-95"
+          >
+            Đăng nhập
+          </button>
+        </>
+      ) : !entitlements.isVip ? (
+        <>
+          <span className="text-slate-700">
+            ✨ Lượt AI miễn phí: còn <strong className="text-violet-700">{aiRemaining}/{entitlements.aiQuotaLimit}</strong> lượt
+          </span>
+          <button
+            type="button"
+            onClick={() => onRequestUpgrade?.("Nâng cấp VIP để mở khóa thêm lượt AI chấm chữ cho bé!")}
+            className="min-h-[36px] px-3.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 text-white font-black inline-flex items-center gap-1 active:scale-95"
+          >
+            <Crown className="w-3.5 h-3.5" />
+            <span>Nâng cấp VIP</span>
+          </button>
+        </>
+      ) : (
+        <span className="text-amber-900 flex items-center gap-1.5">
+          <Crown className="w-4 h-4 text-amber-600 shrink-0" />
+          <span>
+            Thành viên VIP · Còn <strong>{aiRemaining}/{entitlements.aiQuotaLimit}</strong> lượt AI chấm chữ
+          </span>
+        </span>
+      )}
+    </div>
+  ) : null;
+
   // ── If no document is selected yet: Clean, friendly Zero-Friction Entry ──
   if (!imageDataUrl) {
     return (
       <div className="w-full flex flex-col items-center py-6 sm:py-10 px-4 sm:px-6">
         <div className="w-full max-w-3xl">
+          {quotaBanner}
           {/* Main Upload Dropzone */}
           <div
             onClick={() => fileInputRef.current?.click()}
@@ -884,6 +950,20 @@ export function AiHandwritingGrader() {
   // ── Render: The 2-Column Split Workspace ──
   return (
     <div className="w-full py-2 sm:py-4 px-2 sm:px-6 pb-12">
+      <div className="w-full max-w-7xl mx-auto">
+        {quotaBanner}
+        {error && (
+          <div className="mb-4 p-3.5 rounded-2xl bg-rose-50 border border-rose-200 text-rose-700 text-xs sm:text-sm font-bold flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2">
+              <AlertTriangle className="w-4 h-4 shrink-0" />
+              <span>{error}</span>
+            </div>
+            <button type="button" onClick={() => setError(null)} className="p-1 hover:bg-rose-100 rounded-lg">
+              <X className="w-4 h-4" />
+            </button>
+          </div>
+        )}
+      </div>
       <div className="w-full max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 items-start">
 
         {/* ═══════════════════════════════════════════════════════════════════════

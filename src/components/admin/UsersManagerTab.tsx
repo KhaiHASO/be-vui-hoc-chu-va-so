@@ -48,6 +48,9 @@ export function UsersManagerTab({ currentAdminId }: { currentAdminId: number }) 
       return;
     }
     setMsg(feedback);
+    if (json.user) {
+      setSelectedUser(json.user);
+    }
     await loadUsers();
   };
 
@@ -147,7 +150,10 @@ export function UsersManagerTab({ currentAdminId }: { currentAdminId: number }) 
                       <div className="font-bold text-slate-800">
                         {u.attempts_count} bài {u.avg_score !== null ? `(TB ${u.avg_score})` : ""}
                       </div>
-                      <div className="text-slate-500">AI đã chấm: {u.ai_used_count} lượt</div>
+                      <div className="text-slate-500">
+                        AI đã chấm: {u.ai_used_count}
+                        {u.ai_quota_bonus ? ` / ${u.ai_quota_bonus} lượt` : " lượt"}
+                      </div>
                     </td>
                     <td className="p-3.5 font-black text-emerald-700 text-xs">
                       {(u.total_spent || 0).toLocaleString("vi-VN")}đ
@@ -245,6 +251,36 @@ export function UsersManagerTab({ currentAdminId }: { currentAdminId: number }) 
                     className="min-h-[40px] px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold"
                   >
                     Hạ về Free
+                  </button>
+                </div>
+              </div>
+
+              <div className="pt-3 border-t border-slate-100">
+                <p className="text-xs font-bold text-slate-500 uppercase mb-2">
+                  Quản lý lượt AI chấm chữ (Đã dùng: {selectedUser.ai_used_count} · Hạn mức thưởng:{" "}
+                  {selectedUser.ai_quota_bonus || 0})
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  {[10, 30].map((addNum) => (
+                    <button
+                      key={addNum}
+                      type="button"
+                      onClick={() =>
+                        patchUser(selectedUser.id, { addAiQuota: addNum }, `Đã cộng thêm +${addNum} lượt AI!`)
+                      }
+                      className="min-h-[38px] px-3 rounded-xl bg-violet-100 hover:bg-violet-200 text-violet-900 text-xs font-black"
+                    >
+                      +{addNum} lượt AI
+                    </button>
+                  ))}
+                  <button
+                    type="button"
+                    onClick={() =>
+                      patchUser(selectedUser.id, { resetAiUsed: true }, "Đã đặt lại số lượt AI đã dùng về 0.")
+                    }
+                    className="min-h-[38px] px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold"
+                  >
+                    Reset lượt đã dùng
                   </button>
                 </div>
               </div>

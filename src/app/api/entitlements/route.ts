@@ -23,6 +23,7 @@ export async function GET(req: NextRequest) {
       price_vnd: p.price_vnd,
       duration_days: p.duration_days,
       tier: p.tier,
+      ai_quota: Number(p.ai_quota || 30),
       features: JSON.parse(String(p.features_json || "[]")),
       is_popular: Boolean(p.is_popular),
       is_active: Boolean(p.is_active),
@@ -31,10 +32,10 @@ export async function GET(req: NextRequest) {
 
     const settings = getAllSettings();
     const paymentInfo = {
-      bank_bin: settings.bank_bin || "970422",
-      bank_name: settings.bank_name || "MB Bank",
-      bank_account_no: settings.bank_account_no || "",
-      bank_account_name: settings.bank_account_name || "BE VUI HOC CHU VA SO",
+      bank_bin: settings.bank_bin || "970405",
+      bank_name: settings.bank_name || "Agribank",
+      bank_account_no: settings.bank_account_no || "5900205275181",
+      bank_account_name: settings.bank_account_name || "NGUYEN THI PHUONG ANH",
       support_zalo: settings.support_zalo || "",
     };
 

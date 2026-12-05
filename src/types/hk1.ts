@@ -70,6 +70,7 @@ export interface UserProfile {
   tier: AccountTier;
   tier_expires_at: number | null;
   ai_used_count: number;
+  ai_quota_bonus?: number;
   is_locked: boolean;
   admin_note: string;
   grade: string;
@@ -91,6 +92,7 @@ export interface PricingPlan {
   price_vnd: number;
   duration_days: number;
   tier: "pro" | "school";
+  ai_quota?: number;
   features: string[];
   is_popular: boolean;
   is_active: boolean;
@@ -108,6 +110,7 @@ export interface OrderRecord {
   amount_vnd: number;
   duration_days: number;
   tier: "pro" | "school";
+  ai_quota?: number;
   status: "pending" | "waiting_confirm" | "paid" | "cancelled";
   payment_method: string;
   payment_ref: string;

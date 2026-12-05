@@ -18,6 +18,8 @@ export async function PATCH(req: NextRequest, context: { params: Promise<{ id: s
     const body = await req.json();
     const action = String(body.action || "");
     const note = body.note !== undefined ? String(body.note).trim() : undefined;
+    const paymentRefRaw = body.payment_ref ?? body.paymentRef;
+    const paymentRef = paymentRefRaw !== undefined ? String(paymentRefRaw).trim().slice(0, 120) : undefined;
 
     const db = getDb();
     const order = db.prepare("SELECT * FROM orders WHERE id = ?").get(orderId) as
@@ -28,6 +30,7 @@ export async function PATCH(req: NextRequest, context: { params: Promise<{ id: s
           duration_days: number;
           amount_vnd: number;
           tier: "pro" | "school";
+          ai_quota?: number;
           status: string;
         }
       | undefined;
@@ -40,23 +43,39 @@ export async function PATCH(req: NextRequest, context: { params: Promise<{ id: s
       if (order.status === "paid") {
         return NextResponse.json({ success: false, error: "Đơn hàng này đã được duyệt trước đó." }, { status: 400 });
       }
+      if (order.status === "cancelled") {
+        return NextResponse.json({ success: false, error: "Không thể duyệt đơn hàng đã bị hủy." }, { status: 400 });
+      }
       const now = Date.now();
+      const aiBonus = Math.max(0, Number(order.ai_quota || 0));
       let newExpiresAt = now;
+
       db.exec("BEGIN");
       try {
-        db.prepare(
-          `UPDATE orders
-           SET status = 'paid', paid_at = ?, approved_by = ?, note = COALESCE(?, note)
-           WHERE id = ?`
-        ).run(now, admin.username, note ?? null, order.id);
+        const upd = db
+          .prepare(
+            `UPDATE orders
+             SET status = 'paid',
+                 paid_at = ?,
+                 approved_by = ?,
+                 payment_ref = COALESCE(?, payment_ref),
+                 note = COALESCE(?, note)
+             WHERE id = ? AND status IN ('pending', 'waiting_confirm')`
+          )
+          .run(now, admin.username, paymentRef ?? null, note ?? null, order.id);
 
-        newExpiresAt = grantUserVipDays(order.user_id, order.duration_days, order.tier);
+        if (Number(upd.changes) !== 1) {
+          db.exec("ROLLBACK");
+          return NextResponse.json({ success: false, error: "Đơn hàng không còn ở trạng thái chờ duyệt." }, { status: 409 });
+        }
+
+        newExpiresAt = grantUserVipDays(order.user_id, order.duration_days, order.tier, aiBonus);
         logAdminAudit(
           admin.id,
           admin.username,
           "APPROVE_ORDER",
           order.order_code,
-          `Duyệt đơn ${order.order_code} (+${order.duration_days} ngày VIP, ${order.amount_vnd.toLocaleString("vi-VN")}đ)`
+          `Duyệt đơn ${order.order_code} (+${order.duration_days} ngày VIP, +${aiBonus} lượt AI, ${order.amount_vnd.toLocaleString("vi-VN")}đ)${paymentRef ? ` · Ref: ${paymentRef}` : ""}`
         );
         db.exec("COMMIT");
       } catch (err) {

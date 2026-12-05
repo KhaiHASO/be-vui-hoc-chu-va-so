@@ -53,7 +53,7 @@ export async function getCurrentUser(): Promise<UserProfile | null> {
     const row = db
       .prepare(
         `SELECT u.id, u.username, u.phone, u.email, u.avatar_url, u.auth_provider, u.display_name, u.role, u.tier, u.tier_expires_at,
-                u.ai_used_count, u.is_locked, u.admin_note, u.grade, u.school_name, u.created_at, u.last_login_at
+                u.ai_used_count, u.ai_quota_bonus, u.is_locked, u.admin_note, u.grade, u.school_name, u.created_at, u.last_login_at
          FROM sessions s
          JOIN users u ON u.id = s.user_id
          WHERE s.token = ? AND s.expires_at > ?`
@@ -144,7 +144,12 @@ export function computeEntitlements(user: UserProfile | null, clientIp: string =
       hk1DailyLimit: 999,
       hk1DailyUsed,
       hk1QuestionLimit: 10,
-      aiQuotaLimit: Number(settings.pro_ai_quota || 100),
+      aiQuotaLimit:
+        user?.role === "admin"
+          ? 9999
+          : user && (user.ai_quota_bonus || 0) > 0
+          ? user.ai_quota_bonus!
+          : Number(settings.pro_ai_quota || 100),
       aiUsedCount: user?.ai_used_count ?? 0,
     };
   }
@@ -190,7 +195,12 @@ export function computeEntitlements(user: UserProfile | null, clientIp: string =
   };
 }
 
-export function grantUserVipDays(userId: number, days: number, tier: "pro" | "school" = "pro"): number {
+export function grantUserVipDays(
+  userId: number,
+  days: number,
+  tier: "pro" | "school" = "pro",
+  aiQuotaBonus: number = 0
+): number {
   const db = getDb();
   const row = db.prepare("SELECT tier, tier_expires_at FROM users WHERE id = ?").get(userId) as
     | { tier: string; tier_expires_at: number | null }
@@ -201,7 +211,14 @@ export function grantUserVipDays(userId: number, days: number, tier: "pro" | "sc
       ? row.tier_expires_at
       : now;
   const newExpiresAt = baseTime + days * 24 * 60 * 60 * 1000;
-  db.prepare("UPDATE users SET tier = ?, tier_expires_at = ? WHERE id = ?").run(tier, newExpiresAt, userId);
+  const bonus = Math.max(0, Math.round(Number(aiQuotaBonus) || 0));
+  if (bonus > 0) {
+    db.prepare(
+      "UPDATE users SET tier = ?, tier_expires_at = ?, ai_quota_bonus = COALESCE(ai_quota_bonus, 0) + ? WHERE id = ?"
+    ).run(tier, newExpiresAt, bonus, userId);
+  } else {
+    db.prepare("UPDATE users SET tier = ?, tier_expires_at = ? WHERE id = ?").run(tier, newExpiresAt, userId);
+  }
   return newExpiresAt;
 }
 

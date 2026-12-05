@@ -52,6 +52,26 @@ export function SettingsConfigTab({ onSettingsUpdated }: { onSettingsUpdated?: (
       ? `${window.location.origin}/api/payments/webhook`
       : "https://bevuihocchuvaso.site/api/payments/webhook";
 
+  const BANK_PRESETS = [
+    { bin: "970405", name: "Agribank" },
+    { bin: "970422", name: "MB Bank" },
+    { bin: "970436", name: "Vietcombank" },
+    { bin: "970407", name: "Techcombank" },
+    { bin: "970418", name: "BIDV" },
+    { bin: "970415", name: "VietinBank" },
+    { bin: "970416", name: "ACB" },
+    { bin: "970432", name: "VPBank" },
+    { bin: "970423", name: "TPBank" },
+  ];
+
+  const previewBin = (settings.bank_bin || "").trim();
+  const previewAcc = (settings.bank_account_no || "").trim();
+  const previewName = (settings.bank_account_name || "NGUYEN THI PHUONG ANH").trim();
+  const previewQrUrl =
+    previewBin && previewAcc
+      ? `https://img.vietqr.io/image/${encodeURIComponent(previewBin)}-${encodeURIComponent(previewAcc)}-compact2.png?amount=49000&addInfo=BVH1001&accountName=${encodeURIComponent(previewName)}`
+      : "";
+
   return (
     <form onSubmit={handleSave} className="space-y-6">
       {savedMsg && (
@@ -104,6 +124,7 @@ export function SettingsConfigTab({ onSettingsUpdated }: { onSettingsUpdated?: (
             { key: "guest_free_numbers", label: "Khách: Số lượng con số mở" },
             { key: "guest_workbook_pages", label: "Khách: Trang Vở Chữ Đẹp" },
             { key: "guest_hk1_questions", label: "Khách: Số câu HK1 / lần" },
+            { key: "guest_hk1_daily_limit", label: "Khách: Lượt ôn HK1 / ngày" },
             { key: "free_letters", label: "Free: Số chữ cái mở" },
             { key: "free_numbers", label: "Free: Số lượng con số mở" },
             { key: "free_workbook_pages", label: "Free: Trang Vở Chữ Đẹp" },
@@ -132,53 +153,92 @@ export function SettingsConfigTab({ onSettingsUpdated }: { onSettingsUpdated?: (
           <Webhook className="w-4 h-4 text-indigo-600" />
           <span>Thông Tin Nhận Tiền VietQR &amp; Webhook Tự Động (SePay / Casso)</span>
         </h3>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
-          <div>
-            <label className="block font-bold text-slate-600 mb-1">Mã BIN Ngân hàng (vd: MB=970422, VCB=970436, TCB=970407)</label>
-            <input
-              type="text"
-              value={settings.bank_bin ?? ""}
-              onChange={(e) => updateField("bank_bin", e.target.value)}
-              className="w-full min-h-[40px] px-3 rounded-xl border border-slate-300 font-mono font-bold"
-            />
+        <div className="p-3 rounded-2xl bg-indigo-50/70 border border-indigo-200 flex flex-wrap items-center gap-3 text-xs">
+          <span className="font-black text-indigo-950">Chọn nhanh Ngân hàng:</span>
+          <select
+            value={settings.bank_bin ?? ""}
+            onChange={(e) => {
+              const found = BANK_PRESETS.find((b) => b.bin === e.target.value);
+              if (found) {
+                setSettings((prev) => ({ ...prev, bank_bin: found.bin, bank_name: found.name }));
+              }
+            }}
+            className="min-h-[38px] px-3 rounded-xl border border-indigo-300 bg-white font-bold text-slate-800"
+          >
+            <option value="">-- Chọn ngân hàng phổ biến --</option>
+            {BANK_PRESETS.map((b) => (
+              <option key={b.bin} value={b.bin}>
+                {b.name} (BIN: {b.bin})
+              </option>
+            ))}
+          </select>
+        </div>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+          <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <div>
+              <label className="block font-bold text-slate-600 mb-1">Mã BIN Ngân hàng (Agribank=970405, MB=970422...)</label>
+              <input
+                type="text"
+                value={settings.bank_bin ?? ""}
+                onChange={(e) => updateField("bank_bin", e.target.value)}
+                className="w-full min-h-[40px] px-3 rounded-xl border border-slate-300 font-mono font-bold"
+              />
+            </div>
+            <div>
+              <label className="block font-bold text-slate-600 mb-1">Tên Ngân hàng hiển thị</label>
+              <input
+                type="text"
+                value={settings.bank_name ?? ""}
+                onChange={(e) => updateField("bank_name", e.target.value)}
+                className="w-full min-h-[40px] px-3 rounded-xl border border-slate-300 font-bold"
+              />
+            </div>
+            <div>
+              <label className="block font-bold text-slate-600 mb-1">Số tài khoản nhận tiền</label>
+              <input
+                type="text"
+                value={settings.bank_account_no ?? ""}
+                onChange={(e) => updateField("bank_account_no", e.target.value)}
+                placeholder="Nhập STK để tự sinh mã QR"
+                className="w-full min-h-[40px] px-3 rounded-xl border border-slate-300 font-mono font-black"
+              />
+            </div>
+            <div>
+              <label className="block font-bold text-slate-600 mb-1">Tên chủ tài khoản (Không dấu)</label>
+              <input
+                type="text"
+                value={settings.bank_account_name ?? ""}
+                onChange={(e) => updateField("bank_account_name", e.target.value)}
+                className="w-full min-h-[40px] px-3 rounded-xl border border-slate-300 font-bold"
+              />
+            </div>
+            <div className="sm:col-span-2">
+              <label className="block font-bold text-slate-600 mb-1">SĐT Zalo hỗ trợ phụ huynh</label>
+              <input
+                type="text"
+                value={settings.support_zalo ?? ""}
+                onChange={(e) => updateField("support_zalo", e.target.value)}
+                placeholder="vd: 0912345678"
+                className="w-full min-h-[40px] px-3 rounded-xl border border-slate-300 font-bold"
+              />
+            </div>
           </div>
-          <div>
-            <label className="block font-bold text-slate-600 mb-1">Tên Ngân hàng hiển thị</label>
-            <input
-              type="text"
-              value={settings.bank_name ?? ""}
-              onChange={(e) => updateField("bank_name", e.target.value)}
-              className="w-full min-h-[40px] px-3 rounded-xl border border-slate-300 font-bold"
-            />
-          </div>
-          <div>
-            <label className="block font-bold text-slate-600 mb-1">Số tài khoản nhận tiền</label>
-            <input
-              type="text"
-              value={settings.bank_account_no ?? ""}
-              onChange={(e) => updateField("bank_account_no", e.target.value)}
-              placeholder="Nhập STK để tự sinh mã QR"
-              className="w-full min-h-[40px] px-3 rounded-xl border border-slate-300 font-mono font-black"
-            />
-          </div>
-          <div>
-            <label className="block font-bold text-slate-600 mb-1">Tên chủ tài khoản (Không dấu)</label>
-            <input
-              type="text"
-              value={settings.bank_account_name ?? ""}
-              onChange={(e) => updateField("bank_account_name", e.target.value)}
-              className="w-full min-h-[40px] px-3 rounded-xl border border-slate-300 font-bold"
-            />
-          </div>
-          <div>
-            <label className="block font-bold text-slate-600 mb-1">SĐT Zalo hỗ trợ phụ huynh</label>
-            <input
-              type="text"
-              value={settings.support_zalo ?? ""}
-              onChange={(e) => updateField("support_zalo", e.target.value)}
-              placeholder="vd: 0912345678"
-              className="w-full min-h-[40px] px-3 rounded-xl border border-slate-300 font-bold"
-            />
+
+          <div className="lg:col-span-4 p-3.5 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col items-center text-center">
+            <span className="text-[11px] font-black text-slate-700 mb-2">
+              Xem trước mã VietQR thực tế (Mẫu 49.000đ)
+            </span>
+            {previewQrUrl ? (
+              <img
+                src={previewQrUrl}
+                alt="Xem trước VietQR"
+                className="w-44 h-44 object-contain rounded-xl border border-slate-200 bg-white p-1.5 shadow-xs"
+              />
+            ) : (
+              <div className="w-44 h-44 rounded-xl border border-dashed border-slate-300 bg-white flex items-center justify-center text-xs text-slate-400 p-4">
+                Nhập BIN &amp; STK để xem trước QR
+              </div>
+            )}
           </div>
         </div>
 

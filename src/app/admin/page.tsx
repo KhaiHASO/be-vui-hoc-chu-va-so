@@ -44,6 +44,13 @@ interface OverviewResponse {
     pendingOrdersCount: number;
     paidOrdersCount: number;
   };
+  paymentStatus?: {
+    configured: boolean;
+    bank_name: string;
+    bank_account_no: string;
+    bank_account_name: string;
+    waitingConfirmCount: number;
+  };
   pendingOrders: Array<{
     id: number;
     order_code: string;
@@ -491,7 +498,49 @@ export default function AdminDashboardPage() {
                 </div>
 
                 <div className="lg:col-span-7 p-5 rounded-3xl bg-white border border-slate-200 shadow-2xs">
-                  <h2 className="text-sm font-black text-slate-800 mb-3">Đơn Hàng Cần Duyệt Nhanh</h2>
+                  <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <h2 className="text-sm font-black text-slate-800">Đơn Hàng Cần Duyệt Nhanh</h2>
+                    {overview.paymentStatus && (
+                      <button
+                        type="button"
+                        onClick={() => setSection("settings")}
+                        className={`px-3 py-1 rounded-full text-[11px] font-black border inline-flex items-center gap-1.5 ${
+                          overview.paymentStatus.configured
+                            ? "bg-emerald-50 text-emerald-800 border-emerald-200"
+                            : "bg-rose-50 text-rose-700 border-rose-200"
+                        }`}
+                      >
+                        <CreditCard className="w-3.5 h-3.5" />
+                        <span>
+                          {overview.paymentStatus.configured
+                            ? `VietQR: ${overview.paymentStatus.bank_name} · ${overview.paymentStatus.bank_account_no}`
+                            : "Chưa cấu hình VietQR"}
+                        </span>
+                      </button>
+                    )}
+                  </div>
+
+                  {overview.paymentStatus && (
+                    <div className="mb-3 p-3 rounded-2xl bg-slate-50 border border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs">
+                      <div className="min-w-0">
+                        <span className="font-black text-slate-800">Cổng Thu Phí VietQR: </span>
+                        <span className="text-slate-600">
+                          {overview.paymentStatus.bank_name} · {overview.paymentStatus.bank_account_no} ·{" "}
+                          {overview.paymentStatus.bank_account_name}
+                        </span>
+                      </div>
+                      {overview.paymentStatus.waitingConfirmCount > 0 && (
+                        <button
+                          type="button"
+                          onClick={() => setSection("orders")}
+                          className="px-2.5 py-1 rounded-full bg-rose-600 text-white font-black text-[11px] animate-pulse"
+                        >
+                          {overview.paymentStatus.waitingConfirmCount} đơn khách đã báo CK!
+                        </button>
+                      )}
+                    </div>
+                  )}
+
                   {overview.pendingOrders.length === 0 ? (
                     <div className="py-10 text-center text-xs text-slate-400">
                       Không có đơn hàng nào đang chờ xử lý.
@@ -522,6 +571,55 @@ export default function AdminDashboardPage() {
                   )}
                 </div>
               </div>
+
+              {/* Biểu đồ Doanh Thu & Đăng Ký 14 Ngày */}
+              {overview.dailySeries && overview.dailySeries.length > 0 && (() => {
+                const maxRev = Math.max(1, ...overview.dailySeries.map((d) => d.revenue));
+                const maxReg = Math.max(1, ...overview.dailySeries.map((d) => d.registrations));
+                return (
+                  <div className="p-5 rounded-3xl bg-white border border-slate-200 shadow-2xs space-y-4">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <h2 className="text-sm font-black text-slate-800">Biểu Đồ Doanh Thu &amp; Đăng Ký 14 Ngày</h2>
+                      <div className="flex items-center gap-4 text-[11px] font-bold text-slate-600">
+                        <span className="inline-flex items-center gap-1.5">
+                          <span className="w-2.5 h-2.5 rounded-sm bg-emerald-500 inline-block" />
+                          Doanh thu (VNĐ)
+                        </span>
+                        <span className="inline-flex items-center gap-1.5">
+                          <span className="w-2.5 h-2.5 rounded-sm bg-violet-500 inline-block" />
+                          Đăng ký mới
+                        </span>
+                      </div>
+                    </div>
+                    <div className="grid grid-cols-14 gap-1.5 items-end h-36 pt-4 border-b border-slate-100">
+                      {overview.dailySeries.map((d) => {
+                        const revH = d.revenue > 0 ? Math.max(10, Math.round((d.revenue / maxRev) * 100)) : 4;
+                        const regH = d.registrations > 0 ? Math.max(10, Math.round((d.registrations / maxReg) * 100)) : 4;
+                        const shortDate = d.date.slice(5);
+                        return (
+                          <div key={d.date} className="flex flex-col items-center justify-end h-full gap-1 min-w-0">
+                            <div className="w-full flex items-end justify-center gap-0.5 flex-1">
+                              <div
+                                title={`${d.date}: ${d.revenue.toLocaleString("vi-VN")}đ`}
+                                className={`w-1/2 rounded-t transition-all ${d.revenue > 0 ? "bg-emerald-500" : "bg-slate-200"}`}
+                                style={{ height: `${revH}%` }}
+                              />
+                              <div
+                                title={`${d.date}: ${d.registrations} học sinh mới`}
+                                className={`w-1/2 rounded-t transition-all ${d.registrations > 0 ? "bg-violet-500" : "bg-slate-200"}`}
+                                style={{ height: `${regH}%` }}
+                              />
+                            </div>
+                            <span className="text-[10px] font-bold text-slate-400 truncate w-full text-center">
+                              {shortDate}
+                            </span>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </div>
+                );
+              })()}
 
               {/* Bài thi vừa nộp gần đây */}
               <div className="p-5 rounded-3xl bg-white border border-slate-200 shadow-2xs">
