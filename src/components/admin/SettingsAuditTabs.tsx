@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { Copy, Save, ShieldAlert, Webhook } from "lucide-react";
+import { Copy, Play, Save, ShieldAlert, Webhook } from "lucide-react";
 
 export function SettingsConfigTab({ onSettingsUpdated }: { onSettingsUpdated?: () => void }) {
   const [settings, setSettings] = useState<Record<string, string>>({});
@@ -9,6 +9,16 @@ export function SettingsConfigTab({ onSettingsUpdated }: { onSettingsUpdated?: (
   const [saving, setSaving] = useState(false);
   const [savedMsg, setSavedMsg] = useState("");
   const [copied, setCopied] = useState("");
+  const [guideTab, setGuideTab] = useState<"sepay" | "casso" | "sms">("sepay");
+  const [smsSample, setSmsSample] = useState("Agribank: TK 5900205275181 +199,000 VND ND: BVH1001");
+  const [testingSms, setTestingSms] = useState(false);
+  const [testResult, setTestResult] = useState<{
+    source: string;
+    orderCode: string;
+    amountVnd: number;
+    transferType: string;
+    matchedOrder?: { order_code: string; student_name: string; amount_vnd: number; status: string } | null;
+  } | null>(null);
 
   useEffect(() => {
     fetch("/api/admin/settings", { cache: "no-store" })
@@ -273,6 +283,127 @@ export function SettingsConfigTab({ onSettingsUpdated }: { onSettingsUpdated?: (
               <span>{copied === "sec" ? "Đã chép" : "Copy Secret"}</span>
             </button>
           </div>
+          <div className="flex flex-wrap items-center justify-between gap-2 pt-1.5 border-t border-slate-800">
+            <span className="truncate max-w-full">
+              URL kèm Secret (SMS / iPhone):{" "}
+              <strong className="text-sky-300">{webhookUrl}?secret={settings.webhook_secret}</strong>
+            </span>
+            <button
+              type="button"
+              onClick={() => {
+                navigator.clipboard.writeText(`${webhookUrl}?secret=${settings.webhook_secret || ""}`);
+                setCopied("urlsec");
+                setTimeout(() => setCopied(""), 1500);
+              }}
+              className="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-[11px] flex items-center gap-1 shrink-0"
+            >
+              <Copy className="w-3 h-3" />
+              <span>{copied === "urlsec" ? "Đã chép" : "Copy URL + Secret"}</span>
+            </button>
+          </div>
+        </div>
+
+        {/* Hướng dẫn kết nối 3 kênh tự động */}
+        <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3 text-xs">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="font-black text-slate-800">Hướng dẫn kết nối tự động duyệt (Agribank 5900205275181)</span>
+            <div className="flex flex-wrap gap-1.5">
+              {[
+                { id: "sepay" as const, label: "1. SePay (my.sepay.vn)" },
+                { id: "casso" as const, label: "2. Casso (casso.vn)" },
+                { id: "sms" as const, label: "3. SMS Agribank (0đ)" },
+              ].map((t) => (
+                <button
+                  key={t.id}
+                  type="button"
+                  onClick={() => setGuideTab(t.id)}
+                  className={`min-h-[34px] px-3 rounded-xl font-black transition-all ${
+                    guideTab === t.id ? "bg-indigo-600 text-white" : "bg-white border border-slate-200 text-slate-600"
+                  }`}
+                >
+                  {t.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {guideTab === "sepay" && (
+            <ol className="list-decimal list-inside space-y-1 text-slate-700 leading-relaxed">
+              <li>Đăng nhập <strong>my.sepay.vn</strong> → Liên kết tài khoản <strong>Agribank 5900205275181</strong>.</li>
+              <li>Vào <strong>Tích hợp Webhooks → + Thêm Webhook</strong> → Dán <strong>Webhook URL</strong> ở trên.</li>
+              <li>Chọn sự kiện <strong>Có tiền vào</strong> → Kiểu xác thực chọn <strong>API Key</strong> (hoặc HMAC-SHA256) và dán <strong>Header Secret</strong> ở trên → Lưu.</li>
+            </ol>
+          )}
+
+          {guideTab === "casso" && (
+            <ol className="list-decimal list-inside space-y-1 text-slate-700 leading-relaxed">
+              <li>Đăng nhập <strong>casso.vn</strong> → Liên kết ngân hàng <strong>Agribank 5900205275181</strong>.</li>
+              <li>Vào <strong>Thiết lập → Webhook → Tạo mới</strong> → Dán <strong>Webhook URL</strong> ở trên.</li>
+              <li>Phần <strong>Secure Token</strong> dán đúng <strong>Header Secret</strong> ở trên → Kích hoạt.</li>
+            </ol>
+          )}
+
+          {guideTab === "sms" && (
+            <ol className="list-decimal list-inside space-y-1 text-slate-700 leading-relaxed">
+              <li>Trên <strong>iPhone (Phím tắt / Tự động hóa)</strong> hoặc <strong>Android (SMS Forwarder)</strong>, tạo rule khi nhận SMS/Thông báo từ <strong>Agribank</strong> có chứa chữ <code className="px-1 bg-white rounded border">BVH</code>.</li>
+              <li>Chọn hành động gửi HTTP <strong>POST (JSON)</strong> tới <strong>URL kèm Secret</strong> ở trên.</li>
+              <li>Body JSON: <code className="px-1.5 py-0.5 bg-white rounded border font-mono">{`{"text": "<Nội dung SMS>"}`}</code> — web tự bóc số tiền &amp; mã đơn để kích hoạt trong 2 giây.</li>
+            </ol>
+          )}
+
+          {/* Kiểm tra đọc tin nhắn Agribank (Dry-run) */}
+          <div className="pt-3 border-t border-slate-200 space-y-2">
+            <label className="block font-black text-slate-700">
+              Kiểm tra đọc tin nhắn Agribank (Dry-run — không sửa đơn thật)
+            </label>
+            <div className="flex flex-wrap gap-2">
+              <input
+                type="text"
+                value={smsSample}
+                onChange={(e) => setSmsSample(e.target.value)}
+                className="flex-1 min-w-[220px] min-h-[38px] px-3 rounded-xl border border-slate-300 bg-white font-mono text-xs"
+              />
+              <button
+                type="button"
+                disabled={testingSms}
+                onClick={async () => {
+                  setTestingSms(true);
+                  try {
+                    const r = await fetch("/api/admin/webhook-test", {
+                      method: "POST",
+                      headers: { "Content-Type": "application/json" },
+                      body: JSON.stringify({ sampleText: smsSample }),
+                    });
+                    const j = await r.json();
+                    if (j.success && Array.isArray(j.results) && j.results[0]) {
+                      setTestResult(j.results[0]);
+                    }
+                  } finally {
+                    setTestingSms(false);
+                  }
+                }}
+                className="min-h-[38px] px-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-black inline-flex items-center gap-1.5"
+              >
+                <Play className="w-3.5 h-3.5" />
+                <span>{testingSms ? "Đang thử..." : "Test đọc mẫu"}</span>
+              </button>
+            </div>
+            {testResult && (
+              <div className="p-2.5 rounded-xl bg-white border border-slate-200 flex flex-wrap items-center gap-3 text-[11px]">
+                <span>Nguồn: <strong>{testResult.source}</strong></span>
+                <span>Loại: <strong>{testResult.transferType === "in" ? "Tiền vào" : "Tiền ra"}</strong></span>
+                <span>Mã đơn: <strong className="text-indigo-700 font-mono">{testResult.orderCode || "(không thấy)"}</strong></span>
+                <span>Số tiền: <strong className="text-emerald-700">{testResult.amountVnd.toLocaleString("vi-VN")}đ</strong></span>
+                {testResult.matchedOrder ? (
+                  <span className="text-emerald-800 font-bold">
+                    ✓ Khớp đơn {testResult.matchedOrder.order_code} ({testResult.matchedOrder.student_name} · {testResult.matchedOrder.amount_vnd.toLocaleString("vi-VN")}đ · {testResult.matchedOrder.status})
+                  </span>
+                ) : (
+                  <span className="text-slate-500">Chưa khớp đơn nào trong DB</span>
+                )}
+              </div>
+            )}
+          </div>
         </div>
       </div>
 
@@ -394,6 +525,16 @@ export function TrafficAuditTab() {
     detail: string;
     created_at: number;
   }>>([]);
+  const [webhookLogs, setWebhookLogs] = useState<Array<{
+    id: number;
+    source: string;
+    order_code: string;
+    amount_vnd: number;
+    payment_ref: string;
+    status: string;
+    reason: string;
+    created_at: number;
+  }>>([]);
   const [traffic, setTraffic] = useState<{
     totalVisits: number;
     uniqueIpsCount: number;
@@ -409,6 +550,7 @@ export function TrafficAuditTab() {
       .then((json) => {
         if (json.success) {
           setAuditLogs(json.auditLogs || []);
+          setWebhookLogs(json.webhookLogs || []);
           setTraffic(json.trafficStats || null);
         }
       });
@@ -447,6 +589,61 @@ export function TrafficAuditTab() {
           </div>
         </div>
       )}
+
+      <div className="rounded-3xl bg-white border border-slate-200 overflow-hidden shadow-2xs">
+        <div className="p-4 border-b border-slate-100">
+          <h3 className="text-sm font-black text-slate-800">Nhật Ký Webhook Tự Động (SePay / Casso / SMS)</h3>
+        </div>
+        <div className="overflow-x-auto">
+          <table className="w-full text-left text-xs sm:text-sm">
+            <thead className="bg-slate-50 text-slate-500 text-xs uppercase border-b border-slate-200">
+              <tr>
+                <th className="p-3.5">Thời Gian</th>
+                <th className="p-3.5">Nguồn</th>
+                <th className="p-3.5">Mã Đơn</th>
+                <th className="p-3.5">Số Tiền</th>
+                <th className="p-3.5">Trạng Thái</th>
+                <th className="p-3.5">Lý Do</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-100">
+              {webhookLogs.map((wl) => (
+                <tr key={wl.id}>
+                  <td className="p-3.5 text-xs text-slate-500 whitespace-nowrap">
+                    {new Date(wl.created_at).toLocaleString("vi-VN")}
+                  </td>
+                  <td className="p-3.5 font-mono text-xs font-bold uppercase text-slate-700">{wl.source}</td>
+                  <td className="p-3.5 font-mono font-black text-indigo-700">{wl.order_code || "—"}</td>
+                  <td className="p-3.5 font-bold text-slate-800">
+                    {wl.amount_vnd > 0 ? `${wl.amount_vnd.toLocaleString("vi-VN")}đ` : "—"}
+                  </td>
+                  <td className="p-3.5">
+                    <span
+                      className={`px-2 py-0.5 rounded-full text-[11px] font-black ${
+                        wl.status === "approved"
+                          ? "bg-emerald-100 text-emerald-800"
+                          : wl.status === "underpaid" || wl.status === "unauthorized" || wl.status === "cancelled_order"
+                          ? "bg-rose-100 text-rose-700"
+                          : "bg-slate-100 text-slate-600"
+                      }`}
+                    >
+                      {wl.status}
+                    </span>
+                  </td>
+                  <td className="p-3.5 text-xs text-slate-600">{wl.reason}</td>
+                </tr>
+              ))}
+              {webhookLogs.length === 0 && (
+                <tr>
+                  <td colSpan={6} className="p-8 text-center text-xs text-slate-500">
+                    Chưa có tín hiệu Webhook nào được ghi nhận.
+                  </td>
+                </tr>
+              )}
+            </tbody>
+          </table>
+        </div>
+      </div>
 
       <div className="rounded-3xl bg-white border border-slate-200 overflow-hidden shadow-2xs">
         <div className="p-4 border-b border-slate-100">

@@ -171,6 +171,18 @@ function initSchemaAndSeed(db: DatabaseSync) {
       created_at INTEGER NOT NULL
     );
 
+    CREATE TABLE IF NOT EXISTS webhook_logs (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      source TEXT NOT NULL DEFAULT 'unknown',
+      order_code TEXT NOT NULL DEFAULT '',
+      amount_vnd INTEGER NOT NULL DEFAULT 0,
+      payment_ref TEXT NOT NULL DEFAULT '',
+      status TEXT NOT NULL DEFAULT 'ignored',
+      reason TEXT NOT NULL DEFAULT '',
+      raw_snippet TEXT NOT NULL DEFAULT '',
+      created_at INTEGER NOT NULL
+    );
+
     CREATE INDEX IF NOT EXISTS idx_questions_subject_level ON exam_questions(subject, level, is_active);
     CREATE INDEX IF NOT EXISTS idx_attempts_created ON exam_attempts(created_at DESC);
     CREATE INDEX IF NOT EXISTS idx_attempts_user ON exam_attempts(user_id);
@@ -178,6 +190,7 @@ function initSchemaAndSeed(db: DatabaseSync) {
     CREATE INDEX IF NOT EXISTS idx_orders_status ON orders(status, created_at DESC);
     CREATE INDEX IF NOT EXISTS idx_orders_user ON orders(user_id, created_at DESC);
     CREATE INDEX IF NOT EXISTS idx_usage_lookup ON usage_logs(feature, date_vn, user_id, client_ip);
+    CREATE INDEX IF NOT EXISTS idx_webhook_logs_created ON webhook_logs(created_at DESC);
   `);
 
   // Safe in-place migrations for existing users table (zero data loss)
@@ -368,6 +381,35 @@ export function logAdminAudit(adminId: number | null, adminUsername: string, act
     db.prepare(
       "INSERT INTO admin_audit_logs (admin_id, admin_username, action, target, detail, created_at) VALUES (?, ?, ?, ?, ?, ?)"
     ).run(adminId, adminUsername, action, target, detail, Date.now());
+  } catch {
+    // non-fatal
+  }
+}
+
+export function logWebhookEvent(entry: {
+  source: string;
+  orderCode?: string;
+  amountVnd?: number;
+  paymentRef?: string;
+  status: string;
+  reason: string;
+  rawSnippet?: string;
+}) {
+  try {
+    const db = getDb();
+    db.prepare(
+      `INSERT INTO webhook_logs (source, order_code, amount_vnd, payment_ref, status, reason, raw_snippet, created_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?)`
+    ).run(
+      String(entry.source || "unknown").slice(0, 40),
+      String(entry.orderCode || "").slice(0, 40),
+      Math.max(0, Math.round(Number(entry.amountVnd) || 0)),
+      String(entry.paymentRef || "").slice(0, 120),
+      String(entry.status || "ignored").slice(0, 40),
+      String(entry.reason || "").slice(0, 300),
+      String(entry.rawSnippet || "").slice(0, 300),
+      Date.now()
+    );
   } catch {
     // non-fatal
   }

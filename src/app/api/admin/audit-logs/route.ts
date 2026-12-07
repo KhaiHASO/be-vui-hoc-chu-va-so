@@ -13,11 +13,15 @@ export async function GET() {
   const auditLogs = db
     .prepare("SELECT * FROM admin_audit_logs ORDER BY created_at DESC LIMIT 100")
     .all();
+  const webhookLogs = db
+    .prepare("SELECT * FROM webhook_logs ORDER BY created_at DESC LIMIT 30")
+    .all();
   const { stats: trafficStats } = getRealStats();
 
   return NextResponse.json({
     success: true,
     auditLogs,
+    webhookLogs,
     trafficStats,
   });
 }
