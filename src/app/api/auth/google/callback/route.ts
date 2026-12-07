@@ -38,11 +38,14 @@ export async function GET(req: NextRequest) {
     });
 
     if (!tokenRes.ok) {
+      const errBody = await tokenRes.text().catch(() => "");
+      console.error("Google token exchange failed:", tokenRes.status, errBody.slice(0, 400));
       return NextResponse.redirect(`${origin}/?authError=google_token_failed`);
     }
 
     const tokenJson = (await tokenRes.json()) as { access_token?: string };
     if (!tokenJson.access_token) {
+      console.error("Google token response missing access_token");
       return NextResponse.redirect(`${origin}/?authError=google_token_failed`);
     }
 
@@ -51,6 +54,8 @@ export async function GET(req: NextRequest) {
     });
 
     if (!userInfoRes.ok) {
+      const errBody = await userInfoRes.text().catch(() => "");
+      console.error("Google userinfo failed:", userInfoRes.status, errBody.slice(0, 400));
       return NextResponse.redirect(`${origin}/?authError=google_profile_failed`);
     }
 

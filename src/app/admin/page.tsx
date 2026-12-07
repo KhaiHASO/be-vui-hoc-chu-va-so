@@ -473,7 +473,7 @@ export default function AdminDashboardPage() {
                       pct: 100,
                     },
                     {
-                      label: "2. Phụ huynh đăng ký SĐT",
+                      label: "2. Phụ huynh đăng ký tài khoản",
                       val: overview.userStats.studentsCount,
                       color: "bg-violet-600",
                       pct: Math.min(100, Math.round((overview.userStats.studentsCount / Math.max(1, overview.trafficStats.uniqueIpsCount)) * 100)),

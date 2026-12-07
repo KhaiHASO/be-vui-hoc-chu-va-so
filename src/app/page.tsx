@@ -522,6 +522,7 @@ export default function HomePage() {
                     <img
                       src={currentUser.avatar_url}
                       alt={currentUser.display_name}
+                      referrerPolicy="no-referrer"
                       className="w-5 h-5 rounded-full object-cover shrink-0"
                     />
                   ) : (

@@ -91,7 +91,7 @@ export async function GET(req: NextRequest) {
             code: user ? "VIP_REQUIRED" : "LOGIN_REQUIRED",
             error: user
               ? "Bé đã hoàn thành lượt ôn miễn phí hôm nay. Nâng cấp VIP để luyện thi không giới hạn mỗi ngày!"
-              : "Khách dùng thử đã hết lượt ôn miễn phí hôm nay. Đăng ký SĐT phụ huynh hoặc nâng cấp VIP để làm tiếp!",
+              : "Khách dùng thử đã hết lượt ôn miễn phí hôm nay. Đăng ký hoặc đăng nhập để làm tiếp!",
           },
           { status: 403 }
         );

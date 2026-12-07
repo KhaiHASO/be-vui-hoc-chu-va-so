@@ -75,7 +75,7 @@ export async function POST(req: NextRequest) {
       ).run(
         orderCode,
         user.id,
-        user.phone || user.username,
+        user.phone || user.email || user.username,
         user.display_name,
         `Mã kích hoạt ${voucher.code}`,
         voucher.duration_days,

@@ -37,7 +37,7 @@ export async function POST(req: NextRequest) {
   const user = await getCurrentUser();
   if (!user) {
     return NextResponse.json(
-      { success: false, error: "Vui lòng đăng nhập SĐT phụ huynh trước khi tạo đơn nâng cấp." },
+      { success: false, error: "Vui lòng đăng nhập tài khoản phụ huynh trước khi tạo đơn nâng cấp." },
       { status: 401 }
     );
   }
@@ -116,7 +116,7 @@ export async function POST(req: NextRequest) {
           .run(
             candidateCode,
             user.id,
-            user.phone || user.username,
+            user.phone || user.email || user.username,
             user.display_name,
             plan.id,
             plan.name,

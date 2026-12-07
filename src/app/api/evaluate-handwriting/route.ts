@@ -198,7 +198,7 @@ export async function POST(req: NextRequest) {
       if (!currentUser) {
         return NextResponse.json(
           {
-            error: "Vui lòng đăng nhập bằng SĐT phụ huynh để nhận ngay 2 lượt AI chấm bài viết tay miễn phí!",
+            error: "Vui lòng đăng nhập tài khoản phụ huynh để nhận ngay 2 lượt AI chấm chữ miễn phí!",
             code: "LOGIN_REQUIRED",
           },
           { status: 401 }

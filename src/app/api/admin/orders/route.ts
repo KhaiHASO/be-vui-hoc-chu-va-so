@@ -162,8 +162,8 @@ export async function POST(req: NextRequest) {
     }
 
     const targetUser = db
-      .prepare("SELECT id, username, phone, display_name FROM users WHERE id = ?")
-      .get(userId) as { id: number; username: string; phone: string; display_name: string } | undefined;
+      .prepare("SELECT id, username, phone, email, display_name FROM users WHERE id = ?")
+      .get(userId) as { id: number; username: string; phone: string; email: string; display_name: string } | undefined;
     if (!targetUser) {
       return NextResponse.json({ success: false, error: "Không tìm thấy tài khoản học sinh." }, { status: 404 });
     }
@@ -205,7 +205,7 @@ export async function POST(req: NextRequest) {
             .run(
               candidateCode,
               targetUser.id,
-              targetUser.phone || targetUser.username,
+              targetUser.phone || targetUser.email || targetUser.username,
               targetUser.display_name,
               plan.id,
               plan.name,
@@ -238,7 +238,7 @@ export async function POST(req: NextRequest) {
         admin.username,
         "MANUAL_ORDER",
         finalOrderCode,
-        `${targetUser.display_name} (${targetUser.phone || targetUser.username}) · ${plan.name} · ${plan.price_vnd.toLocaleString("vi-VN")}đ · ${markPaid ? "Đã kích hoạt VIP" : "Tạo đơn chờ"}`
+        `${targetUser.display_name} (${targetUser.phone || targetUser.email || targetUser.username}) · ${plan.name} · ${plan.price_vnd.toLocaleString("vi-VN")}đ · ${markPaid ? "Đã kích hoạt VIP" : "Tạo đơn chờ"}`
       );
       db.exec("COMMIT");
     } catch (err) {
