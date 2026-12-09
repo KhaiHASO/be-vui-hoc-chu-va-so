@@ -12,13 +12,23 @@ import {
   Play,
   Headphones,
   RotateCcw,
+  Crown,
 } from "lucide-react";
+import type { EntitlementsInfo } from "@/types/hk1";
 
 interface FlashcardViewProps {
   card: NumberCardData;
+  entitlements?: EntitlementsInfo | null;
+  onRequestUpgrade?: (reason: string) => void;
+  onRequestAuth?: () => void;
 }
 
-export const FlashcardView: React.FC<FlashcardViewProps> = ({ card }) => {
+export const FlashcardView: React.FC<FlashcardViewProps> = ({
+  card,
+  entitlements,
+  onRequestUpgrade,
+  onRequestAuth,
+}) => {
   const [isFlipped, setIsFlipped] = useState<boolean>(false);
   const [isPlaying, setIsPlaying] = useState<boolean>(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
@@ -62,7 +72,35 @@ export const FlashcardView: React.FC<FlashcardViewProps> = ({ card }) => {
   };
 
   return (
-    <div className="flex flex-col lg:flex-row items-center justify-center gap-8 py-6">
+    <div className="flex flex-col gap-4 py-4">
+      {entitlements?.paywallActive && !entitlements.isVip && (
+        <div className="w-full max-w-5xl mx-auto px-4 py-2.5 rounded-2xl bg-amber-50 border border-amber-200 flex flex-wrap items-center justify-between gap-2 text-xs font-bold">
+          <span className="text-amber-950">
+            ✨ Học thử <strong>{entitlements.allowedNumbers}/10</strong> con số · Mở trọn bộ 10 số &amp; 5 trò Toán Singapore
+          </span>
+          <div className="flex flex-wrap items-center gap-2">
+            {entitlements.effectiveTier === "guest" && onRequestAuth && (
+              <button
+                type="button"
+                onClick={onRequestAuth}
+                className="min-h-[36px] px-3 rounded-xl bg-white hover:bg-slate-50 border border-amber-300 text-amber-900 font-black active:scale-95"
+              >
+                Đăng nhập
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={() => onRequestUpgrade?.("Mở khóa trọn bộ 10 con số & 5 trò chơi Toán Singapore CPA cho bé!")}
+              className="min-h-[36px] px-3.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 text-white font-black inline-flex items-center gap-1 active:scale-95"
+            >
+              <Crown className="w-3.5 h-3.5" />
+              <span>Mở khóa VIP</span>
+            </button>
+          </div>
+        </div>
+      )}
+
+      <div className="flex flex-col lg:flex-row items-center justify-center gap-8 py-2">
       {/* Vùng Thẻ Học (Card Flip) */}
       <div className="w-full max-w-xl flex flex-col items-center">
         <div
@@ -234,6 +272,7 @@ export const FlashcardView: React.FC<FlashcardViewProps> = ({ card }) => {
             💡 {card.parent_tips.daily_activity}
           </p>
         </div>
+      </div>
       </div>
     </div>
   );

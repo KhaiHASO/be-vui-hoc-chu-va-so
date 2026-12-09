@@ -337,44 +337,80 @@ export function SidebarNav({
               </div>
             ) : letterMode === "strokes" && strokes ? (
               <div className="grid grid-cols-4 sm:grid-cols-6 gap-1.5 px-2">
-                {strokes.map((st, idx) => (
-                  <button
-                    key={st.id}
-                    onClick={() => {
-                      sound.playTone(500, 0.05);
-                      onSelectStroke?.(st);
-                    }}
-                    className={`min-h-[40px] px-1 py-1 rounded-xl font-bold text-xs transition-all active:scale-95 flex flex-col items-center justify-center ${
-                      currentStroke?.id === st.id
-                        ? "bg-amber-400 text-slate-900 shadow-md font-black ring-2 ring-amber-300 ring-offset-1 ring-offset-slate-900"
-                        : "bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-white"
-                    }`}
-                    title={st.name}
-                  >
-                    <span className="text-[10px] opacity-75">Nét {idx + 1}</span>
-                    <span className="truncate max-w-[50px] font-black">{st.name.replace("Nét ", "")}</span>
-                  </button>
-                ))}
+                {strokes.map((st, idx) => {
+                  const isLocked = Boolean(
+                    entitlements?.paywallActive &&
+                      !entitlements.isVip &&
+                      idx >= entitlements.allowedStrokes
+                  );
+                  return (
+                    <button
+                      key={st.id}
+                      onClick={() => {
+                        if (isLocked) {
+                          onRequestUpgrade?.(
+                            `"${st.name}" thuộc gói VIP. Nâng cấp để mở trọn bộ 11 nét viết cơ bản!`
+                          );
+                          return;
+                        }
+                        sound.playTone(500, 0.05);
+                        onSelectStroke?.(st);
+                      }}
+                      className={`relative min-h-[40px] px-1 py-1 rounded-xl font-bold text-xs transition-all active:scale-95 flex flex-col items-center justify-center ${
+                        currentStroke?.id === st.id
+                          ? "bg-amber-400 text-slate-900 shadow-md font-black ring-2 ring-amber-300 ring-offset-1 ring-offset-slate-900"
+                          : isLocked
+                          ? "bg-slate-800/50 text-slate-500 hover:bg-slate-800"
+                          : "bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-white"
+                      }`}
+                      title={isLocked ? `Nâng cấp VIP để mở ${st.name}` : st.name}
+                    >
+                      <span className="text-[10px] opacity-75">Nét {idx + 1}</span>
+                      <span className="truncate max-w-[50px] font-black">{st.name.replace("Nét ", "")}</span>
+                      {isLocked && (
+                        <Lock className="w-2.5 h-2.5 text-amber-400 absolute top-0.5 right-0.5" />
+                      )}
+                    </button>
+                  );
+                })}
               </div>
             ) : letterMode === "digraphs" && digraphs ? (
               <div className="grid grid-cols-4 sm:grid-cols-5 gap-1.5 px-2">
-                {digraphs.map((dg) => (
-                  <button
-                    key={dg.id}
-                    onClick={() => {
-                      sound.playTone(500, 0.05);
-                      onSelectDigraph?.(dg);
-                    }}
-                    className={`min-h-[40px] px-2 py-1 rounded-xl font-bold text-xs transition-all active:scale-95 flex items-center justify-center ${
-                      currentDigraph?.id === dg.id
-                        ? "bg-amber-400 text-slate-900 shadow-md font-black ring-2 ring-amber-300 ring-offset-1 ring-offset-slate-900"
-                        : "bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-white"
-                    }`}
-                    title={`${dg.name} (${dg.sample})`}
-                  >
-                    <span className="font-black text-sm">{dg.name}</span>
-                  </button>
-                ))}
+                {digraphs.map((dg, idx) => {
+                  const isLocked = Boolean(
+                    entitlements?.paywallActive &&
+                      !entitlements.isVip &&
+                      idx >= entitlements.allowedDigraphs
+                  );
+                  return (
+                    <button
+                      key={dg.id}
+                      onClick={() => {
+                        if (isLocked) {
+                          onRequestUpgrade?.(
+                            `Vần ghép "${dg.name}" thuộc gói VIP. Nâng cấp để mở trọn bộ 14 vần ghép & âm đôi!`
+                          );
+                          return;
+                        }
+                        sound.playTone(500, 0.05);
+                        onSelectDigraph?.(dg);
+                      }}
+                      className={`relative min-h-[40px] px-2 py-1 rounded-xl font-bold text-xs transition-all active:scale-95 flex items-center justify-center ${
+                        currentDigraph?.id === dg.id
+                          ? "bg-amber-400 text-slate-900 shadow-md font-black ring-2 ring-amber-300 ring-offset-1 ring-offset-slate-900"
+                          : isLocked
+                          ? "bg-slate-800/50 text-slate-500 hover:bg-slate-800"
+                          : "bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-white"
+                      }`}
+                      title={isLocked ? `Nâng cấp VIP để mở âm ${dg.name}` : `${dg.name} (${dg.sample})`}
+                    >
+                      <span className="font-black text-sm">{dg.name}</span>
+                      {isLocked && (
+                        <Lock className="w-2.5 h-2.5 text-amber-400 absolute top-0.5 right-0.5" />
+                      )}
+                    </button>
+                  );
+                })}
               </div>
             ) : (
               <div className="grid grid-cols-6 sm:grid-cols-7 gap-1.5 px-2">

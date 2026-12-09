@@ -13,7 +13,9 @@ import {
   CheckCircle,
   ArrowRight,
   CheckCircle2,
+  Lock,
 } from "lucide-react";
+import type { EntitlementsInfo } from "@/types/hk1";
 import { sound } from "@/utils/speech";
 import confetti from "canvas-confetti";
 import { BasketsGame } from "./bonds/BasketsGame";
@@ -23,9 +25,12 @@ import { RainbowPairsGame } from "./bonds/RainbowPairsGame";
 
 interface NumberBondsInteractiveProps {
   card: NumberCardData;
+  entitlements?: EntitlementsInfo | null;
+  onRequestUpgrade?: (reason: string) => void;
 }
 
 export type BondMode = "diagram" | "baskets" | "box" | "scale" | "rainbow";
+const VIP_BOND_MODES = new Set<BondMode>(["box", "scale", "rainbow"]);
 
 const BOND_MODES: {
   id: BondMode;
@@ -75,8 +80,20 @@ const BOND_MODES: {
   },
 ];
 
-export const NumberBondsInteractive: React.FC<NumberBondsInteractiveProps> = ({ card }) => {
+export const NumberBondsInteractive: React.FC<NumberBondsInteractiveProps> = ({
+  card,
+  entitlements,
+  onRequestUpgrade,
+}) => {
   const [activeTab, setActiveTab] = useState<BondMode>("diagram");
+  const isModeLocked = (id: BondMode) =>
+    Boolean(entitlements?.paywallActive && !entitlements.isVip && VIP_BOND_MODES.has(id));
+
+  useEffect(() => {
+    if (entitlements?.paywallActive && !entitlements.isVip && VIP_BOND_MODES.has(activeTab)) {
+      setActiveTab("diagram");
+    }
+  }, [entitlements, activeTab]);
   const [selectedBond, setSelectedBond] = useState<NumberBond>(card.all_bonds[1] || card.all_bonds[0]);
   const [quizMode, setQuizMode] = useState<boolean>(false);
   const [quizMissingBranch, setQuizMissingBranch] = useState<"a" | "b">("b");
@@ -131,22 +148,29 @@ export const NumberBondsInteractive: React.FC<NumberBondsInteractiveProps> = ({ 
         {BOND_MODES.map((mode) => {
           const Icon = mode.icon;
           const isActive = activeTab === mode.id;
+          const locked = isModeLocked(mode.id);
           return (
             <button
               key={mode.id}
               onClick={() => {
+                if (locked) {
+                  onRequestUpgrade?.("Nâng cấp VIP để mở khóa trọn bộ 5 trò chơi Tách - Gộp Số Toán Singapore!");
+                  return;
+                }
                 setActiveTab(mode.id);
                 sound.playCountTone(card.number);
               }}
               className={`relative flex items-center gap-2.5 px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-2xl min-h-[46px] shrink-0 font-bold text-xs sm:text-sm transition-all active:scale-95 cursor-pointer ${
                 isActive
                   ? "bg-gradient-to-r from-emerald-600 to-teal-600 text-white shadow-md shadow-emerald-200 ring-2 ring-emerald-300"
+                  : locked
+                  ? "bg-slate-50 hover:bg-amber-50 text-slate-400 border border-slate-200"
                   : "bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 shadow-xs"
               }`}
             >
               <div
                 className={`w-7 h-7 rounded-xl flex items-center justify-center shrink-0 ${
-                  isActive ? "bg-white/20 text-white" : "bg-emerald-50 text-emerald-600"
+                  isActive ? "bg-white/20 text-white" : locked ? "bg-amber-100 text-amber-600" : "bg-emerald-50 text-emerald-600"
                 }`}
               >
                 <Icon className="w-4 h-4" />
@@ -161,16 +185,23 @@ export const NumberBondsInteractive: React.FC<NumberBondsInteractiveProps> = ({ 
                   {mode.sublabel}
                 </div>
               </div>
-              {mode.badge && (
-                <span
-                  className={`text-[10px] font-black px-1.5 py-0.5 rounded-full shrink-0 ${
-                    isActive
-                      ? "bg-white/25 text-white"
-                      : mode.badgeColor || "bg-amber-100 text-amber-800"
-                  }`}
-                >
-                  {mode.badge}
+              {locked ? (
+                <span className="text-[10px] font-black px-2 py-0.5 rounded-full shrink-0 bg-amber-100 text-amber-900 inline-flex items-center gap-1">
+                  <Lock className="w-3 h-3" />
+                  <span>VIP</span>
                 </span>
+              ) : (
+                mode.badge && (
+                  <span
+                    className={`text-[10px] font-black px-1.5 py-0.5 rounded-full shrink-0 ${
+                      isActive
+                        ? "bg-white/25 text-white"
+                        : mode.badgeColor || "bg-amber-100 text-amber-800"
+                    }`}
+                  >
+                    {mode.badge}
+                  </span>
+                )
               )}
             </button>
           );

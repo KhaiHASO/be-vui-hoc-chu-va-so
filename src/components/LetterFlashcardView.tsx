@@ -24,7 +24,9 @@ import {
   Flame,
   HelpCircle,
   Columns,
+  Crown,
 } from "lucide-react";
+import type { EntitlementsInfo } from "@/types/hk1";
 import confetti from "canvas-confetti";
 import { sound } from "@/utils/speech";
 
@@ -33,6 +35,9 @@ interface LetterFlashcardViewProps {
   onNextLetter?: () => void;
   onPrevLetter?: () => void;
   onGoToWriting?: () => void;
+  entitlements?: EntitlementsInfo | null;
+  onRequestUpgrade?: (reason: string) => void;
+  onRequestAuth?: () => void;
 }
 
 export function LetterFlashcardView({
@@ -40,6 +45,9 @@ export function LetterFlashcardView({
   onNextLetter,
   onPrevLetter,
   onGoToWriting,
+  entitlements,
+  onRequestUpgrade,
+  onRequestAuth,
 }: LetterFlashcardViewProps) {
   const [isFlipped, setIsFlipped] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
@@ -245,6 +253,34 @@ export function LetterFlashcardView({
         onEnded={() => setIsPlaying(false)}
         onError={() => setIsPlaying(false)}
       />
+
+      {/* Thanh học thử tinh gọn */}
+      {entitlements?.paywallActive && !entitlements.isVip && (
+        <div className="w-full max-w-4xl mb-4 px-4 py-2.5 rounded-2xl bg-amber-50 border border-amber-200 flex flex-wrap items-center justify-between gap-2 text-xs font-bold">
+          <span className="text-amber-950">
+            ✨ Học thử <strong>{entitlements.allowedLetters}/29</strong> chữ cái · Mở trọn bộ 29 chữ, 11 nét &amp; 14 vần
+          </span>
+          <div className="flex flex-wrap items-center gap-2">
+            {entitlements.effectiveTier === "guest" && onRequestAuth && (
+              <button
+                type="button"
+                onClick={onRequestAuth}
+                className="min-h-[36px] px-3 rounded-xl bg-white hover:bg-slate-50 border border-amber-300 text-amber-900 font-black active:scale-95"
+              >
+                Đăng nhập
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={() => onRequestUpgrade?.("Mở khóa trọn bộ 29 chữ cái 3D, 11 nét viết & 14 vần ghép cho bé!")}
+              className="min-h-[36px] px-3.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 text-white font-black inline-flex items-center gap-1 active:scale-95"
+            >
+              <Crown className="w-3.5 h-3.5" />
+              <span>Mở khóa VIP</span>
+            </button>
+          </div>
+        </div>
+      )}
 
       {/* Top Header & Navigation */}
       <div className="w-full max-w-4xl flex items-center justify-between gap-3 mb-4">

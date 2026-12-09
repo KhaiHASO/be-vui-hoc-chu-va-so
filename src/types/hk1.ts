@@ -140,6 +140,8 @@ export interface EntitlementsInfo {
   tierExpiresAt: number | null;
   allowedLetters: number;
   allowedNumbers: number;
+  allowedStrokes: number;
+  allowedDigraphs: number;
   allowedWorkbookPages: number;
   canAccessLevel23: boolean;
   canAccessMockExam: boolean;

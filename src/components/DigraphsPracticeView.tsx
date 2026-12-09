@@ -13,18 +13,25 @@ import {
   RotateCcw,
   ChevronLeft,
   ChevronRight,
+  Lock,
+  Crown,
 } from "lucide-react";
+import type { EntitlementsInfo } from "@/types/hk1";
 import { sound } from "@/utils/speech";
 import confetti from "canvas-confetti";
 
 interface DigraphsPracticeViewProps {
   selectedDigraph?: DigraphData;
   onSelectDigraph?: (digraph: DigraphData) => void;
+  entitlements?: EntitlementsInfo | null;
+  onRequestUpgrade?: (reason: string) => void;
 }
 
 export function DigraphsPracticeView({
   selectedDigraph: propDigraph,
   onSelectDigraph: propOnSelect,
+  entitlements,
+  onRequestUpgrade,
 }: DigraphsPracticeViewProps = {}) {
   const digraphs: DigraphData[] = rawDigraphsData as DigraphData[];
   const [internalDigraph, setInternalDigraph] = useState<DigraphData>(digraphs[0]);
@@ -80,7 +87,14 @@ export function DigraphsPracticeView({
     }
   };
 
-  const handleSelect = (dg: DigraphData) => {
+  const isDigraphLocked = (idx: number) =>
+    Boolean(entitlements?.paywallActive && !entitlements.isVip && idx >= entitlements.allowedDigraphs);
+
+  const handleSelect = (dg: DigraphData, idx: number) => {
+    if (isDigraphLocked(idx)) {
+      onRequestUpgrade?.(`Vần ghép "${dg.name}" thuộc gói VIP. Nâng cấp để mở trọn bộ 14 vần ghép & âm đôi!`);
+      return;
+    }
     sound.playTone(440, 0.05);
     setSelectedDigraph(dg);
   };
@@ -102,6 +116,10 @@ export function DigraphsPracticeView({
     sound.playTone(523.25, 0.05);
     const idx = digraphs.findIndex((d) => d.id === selectedDigraph.id);
     const nextIdx = (idx + 1) % digraphs.length;
+    if (isDigraphLocked(nextIdx)) {
+      onRequestUpgrade?.("Nâng cấp VIP để mở trọn bộ 14 vần ghép & âm đôi cho bé!");
+      return;
+    }
     setSelectedDigraph(digraphs[nextIdx]);
   };
 
@@ -109,6 +127,10 @@ export function DigraphsPracticeView({
     sound.playTone(440, 0.05);
     const idx = digraphs.findIndex((d) => d.id === selectedDigraph.id);
     const prevIdx = (idx - 1 + digraphs.length) % digraphs.length;
+    if (isDigraphLocked(prevIdx)) {
+      onRequestUpgrade?.("Nâng cấp VIP để mở trọn bộ 14 vần ghép & âm đôi cho bé!");
+      return;
+    }
     setSelectedDigraph(digraphs[prevIdx]);
   };
 
@@ -135,21 +157,41 @@ export function DigraphsPracticeView({
         </p>
       </div>
 
+      {/* Thanh thông báo học thử gọn */}
+      {entitlements?.paywallActive && !entitlements.isVip && (
+        <div className="w-full max-w-4xl mb-4 px-4 py-2.5 rounded-2xl bg-amber-50 border border-amber-200 flex flex-wrap items-center justify-between gap-2 text-xs font-bold">
+          <span className="text-amber-950">
+            ✨ Đang học thử <strong>{entitlements.allowedDigraphs}/14</strong> vần ghép &amp; âm đôi
+          </span>
+          <button
+            type="button"
+            onClick={() => onRequestUpgrade?.("Nâng cấp VIP để mở khóa trọn bộ 14 vần ghép & âm đôi cho bé!")}
+            className="min-h-[36px] px-3.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 text-white font-black inline-flex items-center gap-1 active:scale-95"
+          >
+            <Crown className="w-3.5 h-3.5" />
+            <span>Mở khóa VIP</span>
+          </button>
+        </div>
+      )}
+
       {/* Dải chọn 14 âm ghép */}
       <div className="w-full max-w-4xl mb-4">
         <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none px-1">
-          {digraphs.map((dg) => {
+          {digraphs.map((dg, idx) => {
             const isSelected = selectedDigraph.id === dg.id;
+            const locked = isDigraphLocked(idx);
             return (
               <button
                 key={dg.id}
                 ref={(el) => {
                   buttonRefs.current[dg.id] = el;
                 }}
-                onClick={() => handleSelect(dg)}
+                onClick={() => handleSelect(dg, idx)}
                 className={`min-h-[44px] px-3.5 py-2 rounded-2xl font-bold text-xs sm:text-sm shrink-0 flex items-center gap-1.5 border transition-all active:scale-95 ${
                   isSelected
                     ? "bg-indigo-600 text-white border-indigo-600 shadow-md ring-2 ring-indigo-400 ring-offset-1 font-black"
+                    : locked
+                    ? "bg-slate-100 text-slate-400 border-slate-200 hover:bg-amber-50"
                     : "bg-white text-slate-700 border-slate-200 hover:bg-slate-50 shadow-xs"
                 }`}
               >
@@ -157,6 +199,7 @@ export function DigraphsPracticeView({
                 <span className={`text-[11px] ${isSelected ? "text-indigo-200" : "text-slate-400"}`}>
                   ({dg.sample})
                 </span>
+                {locked && <Lock className="w-3.5 h-3.5 text-amber-500 shrink-0" />}
               </button>
             );
           })}

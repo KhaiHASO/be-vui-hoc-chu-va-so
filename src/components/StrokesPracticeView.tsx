@@ -14,18 +14,25 @@ import {
   CheckCircle2,
   ChevronLeft,
   ChevronRight,
+  Lock,
+  Crown,
 } from "lucide-react";
+import type { EntitlementsInfo } from "@/types/hk1";
 import { sound } from "@/utils/speech";
 import confetti from "canvas-confetti";
 
 interface StrokesPracticeViewProps {
   selectedStroke?: BasicStroke;
   onSelectStroke?: (stroke: BasicStroke) => void;
+  entitlements?: EntitlementsInfo | null;
+  onRequestUpgrade?: (reason: string) => void;
 }
 
 export function StrokesPracticeView({
   selectedStroke: propStroke,
   onSelectStroke: propOnSelect,
+  entitlements,
+  onRequestUpgrade,
 }: StrokesPracticeViewProps = {}) {
   const strokes: BasicStroke[] = rawStrokesData as BasicStroke[];
   const [internalStroke, setInternalStroke] = useState<BasicStroke>(strokes[0]);
@@ -81,7 +88,14 @@ export function StrokesPracticeView({
     }
   };
 
-  const handleSelect = (st: BasicStroke) => {
+  const isStrokeLocked = (idx: number) =>
+    Boolean(entitlements?.paywallActive && !entitlements.isVip && idx >= entitlements.allowedStrokes);
+
+  const handleSelect = (st: BasicStroke, idx: number) => {
+    if (isStrokeLocked(idx)) {
+      onRequestUpgrade?.(`"${st.name}" thuộc gói VIP. Nâng cấp để mở trọn bộ 11 nét viết cơ bản!`);
+      return;
+    }
     sound.playTone(440, 0.05);
     setSelectedStroke(st);
   };
@@ -103,6 +117,10 @@ export function StrokesPracticeView({
     sound.playTone(523.25, 0.05);
     const idx = strokes.findIndex((s) => s.id === selectedStroke.id);
     const nextIdx = (idx + 1) % strokes.length;
+    if (isStrokeLocked(nextIdx)) {
+      onRequestUpgrade?.("Nâng cấp VIP để mở trọn bộ 11 nét viết cơ bản cho bé!");
+      return;
+    }
     setSelectedStroke(strokes[nextIdx]);
   };
 
@@ -110,6 +128,10 @@ export function StrokesPracticeView({
     sound.playTone(440, 0.05);
     const idx = strokes.findIndex((s) => s.id === selectedStroke.id);
     const prevIdx = (idx - 1 + strokes.length) % strokes.length;
+    if (isStrokeLocked(prevIdx)) {
+      onRequestUpgrade?.("Nâng cấp VIP để mở trọn bộ 11 nét viết cơ bản cho bé!");
+      return;
+    }
     setSelectedStroke(strokes[prevIdx]);
   };
 
@@ -136,21 +158,41 @@ export function StrokesPracticeView({
         </p>
       </div>
 
+      {/* Thanh thông báo học thử gọn */}
+      {entitlements?.paywallActive && !entitlements.isVip && (
+        <div className="w-full max-w-4xl mb-4 px-4 py-2.5 rounded-2xl bg-amber-50 border border-amber-200 flex flex-wrap items-center justify-between gap-2 text-xs font-bold">
+          <span className="text-amber-950">
+            ✨ Đang học thử <strong>{entitlements.allowedStrokes}/11</strong> nét viết cơ bản
+          </span>
+          <button
+            type="button"
+            onClick={() => onRequestUpgrade?.("Nâng cấp VIP để mở khóa trọn bộ 11 nét viết cơ bản cho bé!")}
+            className="min-h-[36px] px-3.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 text-white font-black inline-flex items-center gap-1 active:scale-95"
+          >
+            <Crown className="w-3.5 h-3.5" />
+            <span>Mở khóa VIP</span>
+          </button>
+        </div>
+      )}
+
       {/* Dải 11 nét viết (Touch-friendly ngang) */}
       <div className="w-full max-w-4xl mb-4">
         <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none px-1">
           {strokes.map((st, idx) => {
             const isSelected = selectedStroke.id === st.id;
+            const locked = isStrokeLocked(idx);
             return (
               <button
                 key={st.id}
                 ref={(el) => {
                   buttonRefs.current[st.id] = el;
                 }}
-                onClick={() => handleSelect(st)}
-                className={`min-h-[44px] px-3.5 py-2 rounded-2xl font-bold text-xs sm:text-sm shrink-0 flex items-center gap-2 border transition-all active:scale-95 ${
+                onClick={() => handleSelect(st, idx)}
+                className={`relative min-h-[44px] px-3.5 py-2 rounded-2xl font-bold text-xs sm:text-sm shrink-0 flex items-center gap-2 border transition-all active:scale-95 ${
                   isSelected
                     ? "bg-violet-600 text-white border-violet-600 shadow-md ring-2 ring-violet-400 ring-offset-1 font-black"
+                    : locked
+                    ? "bg-slate-100 text-slate-400 border-slate-200 hover:bg-amber-50"
                     : "bg-white text-slate-700 border-slate-200 hover:bg-slate-50 shadow-xs"
                 }`}
               >
@@ -164,6 +206,7 @@ export function StrokesPracticeView({
                   {idx + 1}
                 </span>
                 <span>{st.name}</span>
+                {locked && <Lock className="w-3.5 h-3.5 text-amber-500 shrink-0" />}
               </button>
             );
           })}

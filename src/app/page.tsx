@@ -259,6 +259,25 @@ export default function HomePage() {
   const isNumberIndexLocked = (idx: number) =>
     Boolean(entitlements?.paywallActive && !entitlements.isVip && idx >= entitlements.allowedNumbers);
 
+  const isStrokeIndexLocked = (idx: number) =>
+    Boolean(entitlements?.paywallActive && !entitlements.isVip && idx >= entitlements.allowedStrokes);
+
+  const isDigraphIndexLocked = (idx: number) =>
+    Boolean(entitlements?.paywallActive && !entitlements.isVip && idx >= entitlements.allowedDigraphs);
+
+  // Đưa về phần tử đầu tiên nếu đổi tài khoản / đăng xuất khiến phần tử đang xem bị khóa
+  useEffect(() => {
+    if (!entitlements?.paywallActive || entitlements.isVip) return;
+    const lIdx = letters.findIndex((l) => l.id === currentLetter.id);
+    if (lIdx >= entitlements.allowedLetters) setCurrentLetter(letters[0]);
+    const nIdx = numbers.findIndex((n) => n.id === currentNumber.id);
+    if (nIdx >= entitlements.allowedNumbers) setCurrentNumber(numbers[0]);
+    const sIdx = strokes.findIndex((s) => s.id === currentStroke.id);
+    if (sIdx >= entitlements.allowedStrokes) setCurrentStroke(strokes[0]);
+    const dIdx = digraphs.findIndex((d) => d.id === currentDigraph.id);
+    if (dIdx >= entitlements.allowedDigraphs) setCurrentDigraph(digraphs[0]);
+  }, [entitlements, currentLetter.id, currentNumber.id, currentStroke.id, currentDigraph.id]);
+
   // Điều hướng qua lại chữ cái tiếp theo/trước đó
   const handleNextLetter = () => {
     sound.playTone(523.25, 0.08);
@@ -287,6 +306,10 @@ export default function HomePage() {
     sound.playTone(523.25, 0.05);
     const currIdx = strokes.findIndex((s) => s.id === currentStroke.id);
     const nextIdx = (currIdx + 1) % strokes.length;
+    if (isStrokeIndexLocked(nextIdx)) {
+      handleOpenUpgrade("Mở khóa trọn bộ 11 nét viết cơ bản cho bé!");
+      return;
+    }
     setCurrentStroke(strokes[nextIdx]);
   };
 
@@ -294,6 +317,10 @@ export default function HomePage() {
     sound.playTone(440, 0.05);
     const currIdx = strokes.findIndex((s) => s.id === currentStroke.id);
     const prevIdx = (currIdx - 1 + strokes.length) % strokes.length;
+    if (isStrokeIndexLocked(prevIdx)) {
+      handleOpenUpgrade("Mở khóa trọn bộ 11 nét viết cơ bản cho bé!");
+      return;
+    }
     setCurrentStroke(strokes[prevIdx]);
   };
 
@@ -302,6 +329,10 @@ export default function HomePage() {
     sound.playTone(523.25, 0.05);
     const currIdx = digraphs.findIndex((d) => d.id === currentDigraph.id);
     const nextIdx = (currIdx + 1) % digraphs.length;
+    if (isDigraphIndexLocked(nextIdx)) {
+      handleOpenUpgrade("Mở khóa trọn bộ 14 vần ghép & âm đôi cho bé!");
+      return;
+    }
     setCurrentDigraph(digraphs[nextIdx]);
   };
 
@@ -309,6 +340,10 @@ export default function HomePage() {
     sound.playTone(440, 0.05);
     const currIdx = digraphs.findIndex((d) => d.id === currentDigraph.id);
     const prevIdx = (currIdx - 1 + digraphs.length) % digraphs.length;
+    if (isDigraphIndexLocked(prevIdx)) {
+      handleOpenUpgrade("Mở khóa trọn bộ 14 vần ghép & âm đôi cho bé!");
+      return;
+    }
     setCurrentDigraph(digraphs[prevIdx]);
   };
 
@@ -575,6 +610,9 @@ export default function HomePage() {
                     onNextLetter={handleNextLetter}
                     onPrevLetter={handlePrevLetter}
                     onGoToWriting={() => setLetterMode("writing")}
+                    entitlements={entitlements}
+                    onRequestUpgrade={handleOpenUpgrade}
+                    onRequestAuth={() => setIsAuthOpen(true)}
                   />
 
                   {/* Gợi ý khám phá nhanh các tính năng nổi bật (tăng tỉ lệ trải nghiệm AI & Toán) */}
@@ -642,6 +680,8 @@ export default function HomePage() {
                 <StrokesPracticeView
                   selectedStroke={currentStroke}
                   onSelectStroke={setCurrentStroke}
+                  entitlements={entitlements}
+                  onRequestUpgrade={handleOpenUpgrade}
                 />
               )}
 
@@ -649,6 +689,8 @@ export default function HomePage() {
                 <DigraphsPracticeView
                   selectedDigraph={currentDigraph}
                   onSelectDigraph={setCurrentDigraph}
+                  entitlements={entitlements}
+                  onRequestUpgrade={handleOpenUpgrade}
                 />
               )}
 
@@ -689,8 +731,14 @@ export default function HomePage() {
                   }}
                   onGoToStrokes={(strokeId) => {
                     if (strokeId && strokes) {
-                      const found = strokes.find((s) => s.id === strokeId);
-                      if (found) setCurrentStroke(found);
+                      const idx = strokes.findIndex((s) => s.id === strokeId);
+                      if (idx >= 0) {
+                        if (isStrokeIndexLocked(idx)) {
+                          handleOpenUpgrade("Mở khóa trọn bộ 11 nét viết cơ bản cho bé!");
+                          return;
+                        }
+                        setCurrentStroke(strokes[idx]);
+                      }
                     }
                     setLetterMode("strokes");
                   }}
@@ -705,7 +753,12 @@ export default function HomePage() {
           {mainCategory === "numbers" && (
             <>
               {numberMode === "card" && (
-                <FlashcardView card={currentNumber} />
+                <FlashcardView
+                  card={currentNumber}
+                  entitlements={entitlements}
+                  onRequestUpgrade={handleOpenUpgrade}
+                  onRequestAuth={() => setIsAuthOpen(true)}
+                />
               )}
 
               {numberMode === "counting" && (
@@ -717,7 +770,11 @@ export default function HomePage() {
               )}
 
               {numberMode === "bonds" && (
-                <NumberBondsInteractive card={currentNumber} />
+                <NumberBondsInteractive
+                  card={currentNumber}
+                  entitlements={entitlements}
+                  onRequestUpgrade={handleOpenUpgrade}
+                />
               )}
 
               {numberMode === "guide" && (
